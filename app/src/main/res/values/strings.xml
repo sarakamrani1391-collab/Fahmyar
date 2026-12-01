@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">کارآگاه یادگیری</string>
+    <string name="app_subtitle">همراه هوشمند یادگیری پایه نهم</string>
+    <string name="nav_home">خانه</string>
+    <string name="nav_subjects">درس‌ها</string>
+    <string name="nav_detective">کارآگاه</string>
+    <string name="nav_reports">گزارش من</string>
+    <string name="nav_profile">پروفایل</string>
+</resources>

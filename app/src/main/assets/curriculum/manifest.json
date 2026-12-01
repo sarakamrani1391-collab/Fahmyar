@@ -1,0 +1,14 @@
+{
+  "versionCode": 1,
+  "versionName": "1.0.0-grade9",
+  "releasedAt": "1405-09-09",
+  "notes": "بسته آفلاین پایه نهم مطابق سرفصل‌های رسمی کتاب‌های درسی (chap.sch.ir)",
+  "subjects": [
+    { "subjectId": "math", "fileName": "math_9.json", "sha256": "" },
+    { "subjectId": "science", "fileName": "science_9.json", "sha256": "" },
+    { "subjectId": "persian", "fileName": "persian_9.json", "sha256": "" },
+    { "subjectId": "arabic", "fileName": "arabic_9.json", "sha256": "" },
+    { "subjectId": "english", "fileName": "english_9.json", "sha256": "" },
+    { "subjectId": "social", "fileName": "social_9.json", "sha256": "" }
+  ]
+}

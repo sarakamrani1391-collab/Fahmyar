@@ -1,0 +1,1011 @@
+{
+  "versionCode": 1,
+  "subject": {
+    "id": "english",
+    "title": "زبان انگلیسی نهم",
+    "subtitle": "Prospect 3 (۶ درس رسمی) | Personality, Travel, Festivals, Services, Health, Media",
+    "accentColorHex": 4282277018,
+    "iconKey": "english",
+    "textbookReference": "کتاب رسمی انگلیسی پایه نهم - Prospect 3 (chap.sch.ir)",
+    "chapters": [
+      {
+        "id": "en_ch1",
+        "subjectId": "english",
+        "number": 1,
+        "title": "Lessons 1–3: Personality, Travel, Festivals & Ceremonies",
+        "description": "درس ۱ (شخصیت و صفات)، درس ۲ (سفر و آینده)، درس ۳ (جشن‌ها و آیین‌ها)",
+        "topics": [
+          {
+            "id": "en_l1",
+            "chapterId": "en_ch1",
+            "subjectId": "english",
+            "title": "Lesson 1: Personality (صفات شخصیتی و حال ساده در برابر استمراری)",
+            "summary": "واژگان شخصیت مثل hard-working, honest, generous و کاربرد فعل‌های کمکی و حال ساده",
+            "targetQuestionCount": 50,
+            "isVerifiedFromTextbook": true,
+            "prerequisiteTopicIds": [],
+            "lesson": {
+              "id": "lesson_en_l1",
+              "topicId": "en_l1",
+              "objectives": [
+                "معرفی ویژگی‌های شخصیتی افراد با صفات درس اول Prospect 3",
+                "پرسش درباره شخصیت با «What is he/she like?» و تمایز آن با «What does he/she look like?»",
+                "کاربرد صحیح افعال غیرتداومی (like, know, want) و حال ساده با ضمیر سوم شخص"
+              ],
+              "sections": [
+                {
+                  "heading": "1. Asking about Personality vs. Appearance",
+                  "body": "برای پرسش درباره ویژگی‌های شخصیتی و اخلاقی از «What is she like?» استفاده می‌کنیم (پاسخ: She is kind and patient). اما «What does she look like?» درباره ظاهر است (پاسخ: She is tall with brown eyes).",
+                  "formulaOrRule": "What is he like? (اخلاق و شخصیت)   |   What does he look like? (ظاهر)"
+                },
+                {
+                  "heading": "2. Present Simple vs. Present Continuous",
+                  "body": "برای عادت‌ها و ویژگی‌های همیشگی از حال ساده (با s/es سوم شخص مفرد) و برای کاری که همین لحظه در حال انجام است از حال استمراری (am/is/are + V-ing) استفاده می‌کنیم.",
+                  "formulaOrRule": "He always helps people.   |   Look! He is helping his friend now."
+                }
+              ],
+              "keyPoints": [
+                "واژه‌های مهم درس ۱: honest (راستگو)، generous (بخشنده)، hard-working (پرتلاش)، shy (خجالتی)، selfish (خودخواه)، nervous (عصبی/مضطرب).",
+                "فعل‌هایی مثل know, like, love, believe معمولاً با -ing نمی‌آیند!"
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex_en1_1",
+                  "title": "تمایز سؤال شخصیت و ظاهر",
+                  "problem": "در مکالمه زیر کدام سؤال درست است؟ A: _________? B: He is very funny and helpful.",
+                  "steps": [
+                    "پاسخ B درباره ویژگی‌های اخلاقی (funny and helpful) است.",
+                    "بنابراین باید بپرسیم: What is he like?"
+                  ],
+                  "finalAnswer": "What is he like?",
+                  "commonTrap": "اشتباه گرفتن What does he look like? (ظاهر) یا What does he like? (علاقه‌مندی) با What is he like? (شخصیت)!"
+                }
+              ],
+              "guidedQuestions": [
+                {
+                  "id": "en1_g1",
+                  "subjectId": "english",
+                  "chapterId": "en_ch1",
+                  "topicId": "en_l1",
+                  "difficulty": "EASY",
+                  "type": "LANGUAGE_IN_CONTEXT",
+                  "prompt": "پاسخ مناسب برای پرسش زیر کدام است؟\nA: What is your new classmate like?",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "He is polite and hard-working.",
+                      "misconceptionTypeIfSelected": null,
+                      "errorReason": null
+                    },
+                    {
+                      "id": "b",
+                      "text": "He likes playing football.",
+                      "misconceptionTypeIfSelected": "MISREAD_PROMPT",
+                      "errorReason": "عبارت «What is he like?» درباره شخصیت است نه علاقه‌مندی (What does he like?)."
+                    },
+                    {
+                      "id": "c",
+                      "text": "He is tall and wears glasses.",
+                      "misconceptionTypeIfSelected": "CONCEPTUAL",
+                      "errorReason": "ظاهر با «What does he look like?» پرسیده می‌شود."
+                    },
+                    {
+                      "id": "d",
+                      "text": "He is from Shiraz.",
+                      "misconceptionTypeIfSelected": "VOCABULARY_GAP",
+                      "errorReason": "محل تولد یا زندگی با «Where is he from?» پرسیده می‌شود."
+                    }
+                  ],
+                  "correctOptionId": "a",
+                  "explanation": "سؤال «What is ... like?» درباره اخلاق و شخصیت می‌پرسد؛ پس پاسخ شامل صفات شخصیتی (polite and hard-working) است.",
+                  "stepByStepSolution": {
+                    "steps": [
+                      "What is X like? ← درباره شخصیت و ویژگی درونی می‌پرسد."
+                    ],
+                    "finalAnswer": "He is polite and hard-working.",
+                    "keyRule": "is ... like = شخصیت | look like = ظاهر"
+                  },
+                  "misconceptionTags": [
+                    "personality_question"
+                  ],
+                  "stepHints": [
+                    "کلمه look در سؤال وجود ندارد!"
+                  ],
+                  "relatedPracticeIds": [
+                    "en1_i1"
+                  ],
+                  "isDiagnostic": true
+                }
+              ],
+              "independentQuestions": [
+                {
+                  "id": "en1_i1",
+                  "subjectId": "english",
+                  "chapterId": "en_ch1",
+                  "topicId": "en_l1",
+                  "difficulty": "MEDIUM",
+                  "type": "VOCABULARY_MEANING",
+                  "prompt": "جمله را با واژه درست کامل کنید:\n«Sara always shares her food and helps poor people. She is very _________.»",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "generous",
+                      "misconceptionTypeIfSelected": null,
+                      "errorReason": null
+                    },
+                    {
+                      "id": "b",
+                      "text": "selfish",
+                      "misconceptionTypeIfSelected": "VOCABULARY_GAP",
+                      "errorReason": "selfish به معنی خودخواه است که متضاد توصیف متن است."
+                    },
+                    {
+                      "id": "c",
+                      "text": "cruel",
+                      "misconceptionTypeIfSelected": "VOCABULARY_GAP",
+                      "errorReason": "cruel به معنی ظالم و بی‌رحم است."
+                    },
+                    {
+                      "id": "d",
+                      "text": "lazy",
+                      "misconceptionTypeIfSelected": "VOCABULARY_GAP",
+                      "errorReason": "lazy به معنی تنبل است."
+                    }
+                  ],
+                  "correctOptionId": "a",
+                  "explanation": "کسی که خوراکی خود را به اشتراک می‌گذارد و به نیازمندان کمک می‌کند، بخشنده (generous) است.",
+                  "stepByStepSolution": {
+                    "steps": [
+                      "shares her food + helps poor people = generous (بخشنده)."
+                    ],
+                    "finalAnswer": "generous",
+                    "keyRule": "generous = بخشنده، دست‌ودلباز"
+                  },
+                  "misconceptionTags": [
+                    "prospect3_vocab_l1"
+                  ],
+                  "stepHints": [
+                    "صفت مثبت مرتبط با بخشیدن و کمک به دیگران کدام است؟"
+                  ],
+                  "relatedPracticeIds": [
+                    "en1_i2"
+                  ]
+                },
+                {
+                  "id": "en1_i2",
+                  "subjectId": "english",
+                  "chapterId": "en_ch1",
+                  "topicId": "en_l1",
+                  "difficulty": "MEDIUM",
+                  "type": "GRAMMAR",
+                  "prompt": "گزینه درست را انتخاب کنید:\n«My brother _________ English very well, and he _________ to a podcast right now.»",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "knows / is listening",
+                      "misconceptionTypeIfSelected": null,
+                      "errorReason": null
+                    },
+                    {
+                      "id": "b",
+                      "text": "is knowing / listens",
+                      "misconceptionTypeIfSelected": "RULE_APPLICATION",
+                      "errorReason": "فعل know غیرتداومی است و ing نمی‌گیرد؛ همچنین قید right now زمان استمراری می‌خواهد."
+                    },
+                    {
+                      "id": "c",
+                      "text": "know / is listening",
+                      "misconceptionTypeIfSelected": "RULE_APPLICATION",
+                      "errorReason": "فاعل My brother سوم شخص مفرد است پس فعل حال ساده باید s بگیرد (knows)."
+                    },
+                    {
+                      "id": "d",
+                      "text": "knows / listen",
+                      "misconceptionTypeIfSelected": "RULE_APPLICATION",
+                      "errorReason": "قید right now (هم‌اکنون) نیازمند حال استمراری است."
+                    }
+                  ],
+                  "correctOptionId": "a",
+                  "explanation": "بخش اول دانش همیشگی (حال ساده + s سوم شخص: knows) و بخش دوم با قید right now حال استمراری (is listening) است.",
+                  "stepByStepSolution": {
+                    "steps": [
+                      "know حالت پایدار دارد ← knows",
+                      "right now نشانه حال استمراری است ← is listening"
+                    ],
+                    "finalAnswer": "knows / is listening",
+                    "keyRule": "s سوم شخص در حال ساده و قید right now در حال استمراری"
+                  },
+                  "misconceptionTags": [
+                    "present_simple_vs_continuous"
+                  ],
+                  "stepHints": [
+                    "به فاعل مفرد و قید right now دقت کن."
+                  ],
+                  "relatedPracticeIds": [
+                    "en1_g1"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "en_l2",
+            "chapterId": "en_ch1",
+            "subjectId": "english",
+            "title": "Lesson 2: Travel (سفر و بیان آینده با going to / will)",
+            "summary": "واژگان سفر، رزرو بلیت و هتل، و تفاوت برنامه قبلی (be going to) با تصمیم لحظه‌ای (will)",
+            "targetQuestionCount": 50,
+            "isVerifiedFromTextbook": true,
+            "prerequisiteTopicIds": [
+              "en_l1"
+            ],
+            "lesson": {
+              "id": "lesson_en_l2",
+              "topicId": "en_l2",
+              "objectives": [
+                "کاربرد صحیح ساختار آینده نزدیک (am/is/are + going to + V) برای برنامه‌ریزی قبلی",
+                "واژگان اصلی سفر در Lesson 2 (check in, passport, luggage, timetable)"
+              ],
+              "sections": [
+                {
+                  "heading": "1. Future with 'be going to'",
+                  "body": "وقتی از قبل برای سفری برنامه‌ریزی کرده‌ایم، از «فاعل + am/is/are + going to + شکل ساده فعل» استفاده می‌کنیم. در جمله پرسشی، am/is/are به ابتدای جمله می‌آید.",
+                  "formulaOrRule": "We are going to visit Mashhad next week.   |   Are you going to travel by train?"
+                }
+              ],
+              "keyPoints": [
+                "بعد از going to همیشه شکل ساده فعل (بدون ing و بدون to اضافه) می‌آید!"
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex_en2_1",
+                  "title": "اصلاح جمله آینده",
+                  "problem": "ایراد جمله «She going to travels by plane.» چیست؟",
+                  "steps": [
+                    "دو خطا دارد: ۱. فعل کمکی is جا افتاده. ۲. بعد از going to فعل باید ساده باشد (travel نه travels)."
+                  ],
+                  "finalAnswer": "She is going to travel by plane.",
+                  "commonTrap": "جا انداختن فعل to be قبل از going to یا اضافه کردن s به فعل اصلی."
+                }
+              ],
+              "guidedQuestions": [
+                {
+                  "id": "en2_g1",
+                  "subjectId": "english",
+                  "chapterId": "en_ch1",
+                  "topicId": "en_l2",
+                  "difficulty": "EASY",
+                  "type": "GRAMMAR",
+                  "prompt": "جمله درست را انتخاب کنید:\n«They bought their tickets yesterday. They _________ to Tabriz tomorrow.»",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "are going to fly",
+                      "misconceptionTypeIfSelected": null,
+                      "errorReason": null
+                    },
+                    {
+                      "id": "b",
+                      "text": "going to fly",
+                      "misconceptionTypeIfSelected": "RULE_APPLICATION",
+                      "errorReason": "فعل کمکی are قبل از going to جا افتاده است!"
+                    },
+                    {
+                      "id": "c",
+                      "text": "are going to flying",
+                      "misconceptionTypeIfSelected": "RULE_APPLICATION",
+                      "errorReason": "بعد از going to شکل ساده فعل (fly) می‌آید نه flying."
+                    },
+                    {
+                      "id": "d",
+                      "text": "flew",
+                      "misconceptionTypeIfSelected": "MISREAD_PROMPT",
+                      "errorReason": "قید زمان tomorrow مربوط به آینده است نه گذشته."
+                    }
+                  ],
+                  "correctOptionId": "a",
+                  "explanation": "چون بلیت‌ها دیروز خریداری شده (برنامه قبلی برای فردا)، از ساختار کامل are going to + شکل ساده فعل (fly) استفاده می‌کنیم.",
+                  "stepByStepSolution": {
+                    "steps": [
+                      "They + are + going to + fly."
+                    ],
+                    "finalAnswer": "are going to fly",
+                    "keyRule": "am/is/are + going to + base verb"
+                  },
+                  "misconceptionTags": [
+                    "be_going_to_structure"
+                  ],
+                  "stepHints": [
+                    "هم فعل to be لازم است و هم شکل ساده فعل بعد از to."
+                  ],
+                  "relatedPracticeIds": [
+                    "en2_i1"
+                  ],
+                  "isDiagnostic": true
+                }
+              ],
+              "independentQuestions": [
+                {
+                  "id": "en2_i1",
+                  "subjectId": "english",
+                  "chapterId": "en_ch1",
+                  "topicId": "en_l2",
+                  "difficulty": "MEDIUM",
+                  "type": "VOCABULARY_MEANING",
+                  "prompt": "برای تکمیل جمله در فرودگاه کدام کلمه مناسب‌تر است؟\n«Please show your _________ and boarding pass before getting on the plane.»",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "passport",
+                      "misconceptionTypeIfSelected": null,
+                      "errorReason": null
+                    },
+                    {
+                      "id": "b",
+                      "text": "receipt",
+                      "misconceptionTypeIfSelected": "VOCABULARY_GAP",
+                      "errorReason": "receipt به معنی رسید خرید است نه مدرک شناسایی پرواز."
+                    },
+                    {
+                      "id": "c",
+                      "text": "schedule",
+                      "misconceptionTypeIfSelected": "VOCABULARY_GAP",
+                      "errorReason": "schedule جدول زمان‌بندی است."
+                    },
+                    {
+                      "id": "d",
+                      "text": "dictionary",
+                      "misconceptionTypeIfSelected": "VOCABULARY_GAP",
+                      "errorReason": "dictionary فرهنگ لغت است."
+                    }
+                  ],
+                  "correctOptionId": "a",
+                  "explanation": "پیش از سوار شدن به هواپیما گذرنامه (passport) و کارت پرواز ارائه می‌شود.",
+                  "stepByStepSolution": {
+                    "steps": [
+                      "passport = گذرنامه."
+                    ],
+                    "finalAnswer": "passport",
+                    "keyRule": "واژگان کاربردی فرودگاه و سفر"
+                  },
+                  "misconceptionTags": [
+                    "prospect3_vocab_l2"
+                  ],
+                  "stepHints": [
+                    "مدرک هویتی سفر هوایی کدام است؟"
+                  ],
+                  "relatedPracticeIds": [
+                    "en2_g1"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "en_l3",
+            "chapterId": "en_ch1",
+            "subjectId": "english",
+            "title": "Lesson 3: Festivals and Ceremonies (جشن‌ها و آیین‌ها)",
+            "summary": "توصیف جشن‌های ملی و مذهبی مثل نوروز و یلدا، قیدهای تکرار و واژگان فرهنگی",
+            "targetQuestionCount": 50,
+            "isVerifiedFromTextbook": true,
+            "prerequisiteTopicIds": [
+              "en_l1"
+            ],
+            "lesson": {
+              "id": "lesson_en_l3",
+              "topicId": "en_l3",
+              "objectives": [
+                "توصیف آیین‌های ایرانی با واژگان انگلیسی Lesson 3 (ceremony, celebrate, set the table, relatives)",
+                "کاربرد صحیح حروف اضافه زمان (in, on, at) برای جشن‌ها و تاریخ‌ها"
+              ],
+              "sections": [
+                {
+                  "heading": "1. Prepositions of Time (in / on / at)",
+                  "body": "برای ساعت دقیق و عبارت‌هایی مثل at noon / at night از at، برای روزها و تاریخ‌های مشخص (on Friday, on Nowruz Day) از on و برای ماه‌ها و فصل‌ها و سال‌ها (in Farvardin, in spring) از in استفاده می‌کنیم.",
+                  "formulaOrRule": "at + ساعت | on + روز/تاریخ | in + ماه/فصل/سال"
+                }
+              ],
+              "keyPoints": [
+                "عبارت‌های کلیدی: set the Haft-Seen table, visit relatives, watch fireworks, buy new clothes."
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex_en3_1",
+                  "title": "انتخاب حرف اضافه زمان در جشن نوروز",
+                  "problem": "جمله «Nowruz begins ___ spring, usually ___ March 21st.» را کامل کنید.",
+                  "steps": [
+                    "قبل از فصل (spring) حرف اضافه in می‌آید.",
+                    "قبل از تاریخ دقیق (March 21st) حرف اضافه on می‌آید."
+                  ],
+                  "finalAnswer": "in / on",
+                  "commonTrap": "استفاده از in برای تاریخ روزدار مثل March 21st (باید on باشد!)."
+                }
+              ],
+              "guidedQuestions": [
+                {
+                  "id": "en3_g1",
+                  "subjectId": "english",
+                  "chapterId": "en_ch1",
+                  "topicId": "en_l3",
+                  "difficulty": "EASY",
+                  "type": "GRAMMAR",
+                  "prompt": "حرف اضافه مناسب چیست؟\n«Iranian families gather together _________ Yalda Night.»",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "on",
+                      "misconceptionTypeIfSelected": null,
+                      "errorReason": null
+                    },
+                    {
+                      "id": "b",
+                      "text": "in",
+                      "misconceptionTypeIfSelected": "RULE_APPLICATION",
+                      "errorReason": "برای یک شب یا روز خاص تقویمی از on استفاده می‌کنیم نه in."
+                    },
+                    {
+                      "id": "c",
+                      "text": "at",
+                      "misconceptionTypeIfSelected": "RULE_APPLICATION",
+                      "errorReason": "اگر فقط night بود at می‌آمد، اما نام شب خاصی مثل Yalda Night یا Friday night باشد on می‌گیرد."
+                    },
+                    {
+                      "id": "d",
+                      "text": "to",
+                      "misconceptionTypeIfSelected": "RULE_APPLICATION",
+                      "errorReason": "to حرف اضافه مکان/مقصد است نه زمان."
+                    }
+                  ],
+                  "correctOptionId": "a",
+                  "explanation": "برای روزها و شب‌های مشخص تقویمی (مثل Yalda Night / Friday evening) از on استفاده می‌کنیم.",
+                  "stepByStepSolution": {
+                    "steps": [
+                      "Yalda Night یک تاریخ/مناسبت مشخص است ← on."
+                    ],
+                    "finalAnswer": "on",
+                    "keyRule": "on + نام روز یا مناسبت خاص"
+                  },
+                  "misconceptionTags": [
+                    "time_prepositions"
+                  ],
+                  "stepHints": [
+                    "آیا Yalda Night یک شب خاص مشخص است یا فصل؟"
+                  ],
+                  "relatedPracticeIds": [
+                    "en3_i1"
+                  ],
+                  "isDiagnostic": true
+                }
+              ],
+              "independentQuestions": [
+                {
+                  "id": "en3_i1",
+                  "subjectId": "english",
+                  "chapterId": "en_ch1",
+                  "topicId": "en_l3",
+                  "difficulty": "MEDIUM",
+                  "type": "VOCABULARY_MEANING",
+                  "prompt": "معنای مناسب برای جای خالی کدام است؟\n«Before Nowruz, we _________ our house and buy new clothes.»",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "clean",
+                      "misconceptionTypeIfSelected": null,
+                      "errorReason": null
+                    },
+                    {
+                      "id": "b",
+                      "text": "forget",
+                      "misconceptionTypeIfSelected": "VOCABULARY_GAP",
+                      "errorReason": "forget به معنی فراموش کردن است."
+                    },
+                    {
+                      "id": "c",
+                      "text": "break",
+                      "misconceptionTypeIfSelected": "VOCABULARY_GAP",
+                      "errorReason": "break به معنی شکستن است."
+                    },
+                    {
+                      "id": "d",
+                      "text": "hide",
+                      "misconceptionTypeIfSelected": "VOCABULARY_GAP",
+                      "errorReason": "hide به معنی پنهان کردن است."
+                    }
+                  ],
+                  "correctOptionId": "a",
+                  "explanation": "پیش از نوروز خانه‌تکانی (clean our house) انجام می‌شود.",
+                  "stepByStepSolution": {
+                    "steps": [
+                      "clean = تمیز کردن."
+                    ],
+                    "finalAnswer": "clean",
+                    "keyRule": "واژگان نوروز در Prospect 3"
+                  },
+                  "misconceptionTags": [
+                    "prospect3_vocab_l3"
+                  ],
+                  "stepHints": [
+                    "کاری که پیش از عید در خانه انجام می‌دهیم چیست؟"
+                  ],
+                  "relatedPracticeIds": [
+                    "en3_g1"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "en_ch2",
+        "subjectId": "english",
+        "number": 2,
+        "title": "Lessons 4–6: Services, Health & Injuries, Media",
+        "description": "درس ۴ (خدمات شهری)، درس ۵ (سلامتی و آسیب‌ها)، درس ۶ (رسانه)",
+        "topics": [
+          {
+            "id": "en_l4",
+            "chapterId": "en_ch2",
+            "subjectId": "english",
+            "title": "Lesson 4: Services (خدمات شهری و درخواست‌های مؤدبانه)",
+            "summary": "مکان‌های خدماتی (post office, bank, fire station) و کاربرد Can / Could / May و حروف اضافه مکان",
+            "targetQuestionCount": 50,
+            "isVerifiedFromTextbook": true,
+            "prerequisiteTopicIds": [
+              "en_l1"
+            ],
+            "lesson": {
+              "id": "lesson_en_l4",
+              "topicId": "en_l4",
+              "objectives": [
+                "شناخت خدمات شهری و نهادهای امدادی و بانکی",
+                "بیان درخواست و پرسش محترمانه با Could / May"
+              ],
+              "sections": [
+                {
+                  "heading": "1. Polite Requests & Services",
+                  "body": "برای درخواست محترمانه در مکان‌های خدماتی (اداره پست، بانک، ایستگاه آتش‌نشانی) از «Could you ...?» یا «May I ...?» به همراه شکل ساده فعل استفاده می‌کنیم.",
+                  "formulaOrRule": "Could you help me? / May I open the window? (فعل پس از آن‌ها همیشه ساده است)"
+                }
+              ],
+              "keyPoints": [
+                "واژگان مهم: fire station, police station, post office, donate blood, emergency, ATM."
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex_en4_1",
+                  "title": "انتخاب مکان خدماتی درست",
+                  "problem": "Where can you send a parcel or buy stamps? — At the _________.",
+                  "steps": [
+                    "فرستادن بسته (parcel) و خرید تمبر (stamps) مربوط به اداره پست است."
+                  ],
+                  "finalAnswer": "post office",
+                  "commonTrap": "اشتباه گرفتن post office با police station."
+                }
+              ],
+              "guidedQuestions": [
+                {
+                  "id": "en4_g1",
+                  "subjectId": "english",
+                  "chapterId": "en_ch2",
+                  "topicId": "en_l4",
+                  "difficulty": "EASY",
+                  "type": "VOCABULARY_MEANING",
+                  "prompt": "اگر در خیابان تصادفی رخ دهد و آتش‌سوزی شود، به کدام مرکز زنگ می‌زنیم؟",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "fire station",
+                      "misconceptionTypeIfSelected": null,
+                      "errorReason": null
+                    },
+                    {
+                      "id": "b",
+                      "text": "post office",
+                      "misconceptionTypeIfSelected": "VOCABULARY_GAP",
+                      "errorReason": "post office اداره پست است."
+                    },
+                    {
+                      "id": "c",
+                      "text": "library",
+                      "misconceptionTypeIfSelected": "VOCABULARY_GAP",
+                      "errorReason": "library کتابخانه است."
+                    },
+                    {
+                      "id": "d",
+                      "text": "bakery",
+                      "misconceptionTypeIfSelected": "VOCABULARY_GAP",
+                      "errorReason": "bakery نانوایی است."
+                    }
+                  ],
+                  "correctOptionId": "a",
+                  "explanation": "ایستگاه آتش‌نشانی (fire station) برای مهار آتش و امداد است.",
+                  "stepByStepSolution": {
+                    "steps": [
+                      "fire = آتش ← fire station = آتش‌نشانی."
+                    ],
+                    "finalAnswer": "fire station",
+                    "keyRule": "نام مراکز خدمات شهری"
+                  },
+                  "misconceptionTags": [
+                    "prospect3_vocab_l4"
+                  ],
+                  "stepHints": [
+                    "کلمه fire به معنی آتش را در گزینه‌ها پیدا کن."
+                  ],
+                  "relatedPracticeIds": [
+                    "en4_i1"
+                  ],
+                  "isDiagnostic": true
+                }
+              ],
+              "independentQuestions": [
+                {
+                  "id": "en4_i1",
+                  "subjectId": "english",
+                  "chapterId": "en_ch2",
+                  "topicId": "en_l4",
+                  "difficulty": "MEDIUM",
+                  "type": "GRAMMAR",
+                  "prompt": "کدام پرسش محترمانه از نظر گرامری کاملاً درست است؟",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "Could you tell me where the nearest bank is?",
+                      "misconceptionTypeIfSelected": null,
+                      "errorReason": null
+                    },
+                    {
+                      "id": "b",
+                      "text": "Could you to tell me where the bank is?",
+                      "misconceptionTypeIfSelected": "RULE_APPLICATION",
+                      "errorReason": "پس از افعال کمکی (can, could, may) هرگز از to استفاده نمی‌کنیم!"
+                    },
+                    {
+                      "id": "c",
+                      "text": "Could you telling me where the bank is?",
+                      "misconceptionTypeIfSelected": "RULE_APPLICATION",
+                      "errorReason": "پس از could شکل ساده فعل می‌آید نه -ing."
+                    },
+                    {
+                      "id": "d",
+                      "text": "May you tells me where the bank is?",
+                      "misconceptionTypeIfSelected": "RULE_APPLICATION",
+                      "errorReason": "فعل بعد از modal s نمی‌گیرد و May معمولاً با I/we می‌آید."
+                    }
+                  ],
+                  "correctOptionId": "a",
+                  "explanation": "پس از فعل کمکی Could فعل به صورت ساده (tell) می‌آید.",
+                  "stepByStepSolution": {
+                    "steps": [
+                      "Could + you + tell (فعل ساده)."
+                    ],
+                    "finalAnswer": "Could you tell me where the nearest bank is?",
+                    "keyRule": "Modal + base verb (بدون to و s و ing)"
+                  },
+                  "misconceptionTags": [
+                    "modal_verbs"
+                  ],
+                  "stepHints": [
+                    "بعد از could فعل باید کاملاً ساده باشد."
+                  ],
+                  "relatedPracticeIds": [
+                    "en4_g1"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "en_l5",
+            "chapterId": "en_ch2",
+            "subjectId": "english",
+            "title": "Lesson 5: Health and Injuries (سلامتی، آسیب‌ها و ضمایر انعکاسی)",
+            "summary": "نام آسیب‌ها و بیماری‌ها (burn, cut, bruise, headache) و ضمایر انعکاسی (myself, himself...)",
+            "targetQuestionCount": 50,
+            "isVerifiedFromTextbook": true,
+            "prerequisiteTopicIds": [
+              "en_l1"
+            ],
+            "lesson": {
+              "id": "lesson_en_l5",
+              "topicId": "en_l5",
+              "objectives": [
+                "کاربرد ضمایر انعکاسی متناسب با فاعل جمله (myself, yourself, himself, herself, itself, ourselves, themselves)",
+                "استفاده از واژگان آسیب‌ها و کمک‌های اولیه"
+              ],
+              "sections": [
+                {
+                  "heading": "1. Reflexive Pronouns",
+                  "body": "وقتی فاعل و مفعول جمله یک نفر باشند (مثلاً کار را به خودمان انجام دهیم: دستم را بریدم)، از ضمیر انعکاسی استفاده می‌کنیم: I → myself, he → himself, she → herself, they → themselves.",
+                  "formulaOrRule": "Be careful! You might hurt yourself."
+                }
+              ],
+              "keyPoints": [
+                "تفاوت مفرد و جمع: yourself (برای یک نفر) و yourselves (برای چند نفر)."
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex_en5_1",
+                  "title": "انتخاب ضمیر انعکاسی مطابق فاعل",
+                  "problem": "جمله «Ali fell off his bike and hurt _________.» را کامل کنید.",
+                  "steps": [
+                    "فاعل جمله Ali (مفرد مذکر = he) است.",
+                    "ضمیر انعکاسی متناظر با he برابر himself است."
+                  ],
+                  "finalAnswer": "himself",
+                  "commonTrap": "نوشتن hisself به جای himself! شکل درست himself است."
+                }
+              ],
+              "guidedQuestions": [
+                {
+                  "id": "en5_g1",
+                  "subjectId": "english",
+                  "chapterId": "en_ch2",
+                  "topicId": "en_l5",
+                  "difficulty": "EASY",
+                  "type": "GRAMMAR",
+                  "prompt": "ضمایر انعکاسی را درست انتخاب کنید:\n«Maryam was cooking dinner when she burned _________.»",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "herself",
+                      "misconceptionTypeIfSelected": null,
+                      "errorReason": null
+                    },
+                    {
+                      "id": "b",
+                      "text": "himself",
+                      "misconceptionTypeIfSelected": "CARELESSNESS",
+                      "errorReason": "Maryam مؤنث است (she) پس ضمیر انعکاسی herself می‌شود."
+                    },
+                    {
+                      "id": "c",
+                      "text": "her",
+                      "misconceptionTypeIfSelected": "RULE_APPLICATION",
+                      "errorReason": "وقتی فاعل و مفعول یک نفرند (مریم دست خودش را سوزاند)، به جای مفعولی ساده از ضمیر انعکاسی (herself) استفاده می‌کنیم."
+                    },
+                    {
+                      "id": "d",
+                      "text": "themselves",
+                      "misconceptionTypeIfSelected": "RULE_APPLICATION",
+                      "errorReason": "فاعل مفرد است نه جمع."
+                    }
+                  ],
+                  "correctOptionId": "a",
+                  "explanation": "فاعل she است و مفعول نیز خودش است؛ بنابراین ضمیر انعکاسی herself صحیح است.",
+                  "stepByStepSolution": {
+                    "steps": [
+                      "فاعل: Maryam (she) ← ضمیر انعکاسی: herself."
+                    ],
+                    "finalAnswer": "herself",
+                    "keyRule": "she → herself | he → himself"
+                  },
+                  "misconceptionTags": [
+                    "reflexive_pronouns"
+                  ],
+                  "stepHints": [
+                    "ضمیر فاعلی مریم چیست؟"
+                  ],
+                  "relatedPracticeIds": [
+                    "en5_i1"
+                  ],
+                  "isDiagnostic": true
+                }
+              ],
+              "independentQuestions": [
+                {
+                  "id": "en5_i1",
+                  "subjectId": "english",
+                  "chapterId": "en_ch2",
+                  "topicId": "en_l5",
+                  "difficulty": "MEDIUM",
+                  "type": "VOCABULARY_MEANING",
+                  "prompt": "گزینه درست برای جمله زیر کدام است؟\n«If you touch the hot kettle, you will _________ your hand.»",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "burn",
+                      "misconceptionTypeIfSelected": null,
+                      "errorReason": null
+                    },
+                    {
+                      "id": "b",
+                      "text": "freeze",
+                      "misconceptionTypeIfSelected": "VOCABULARY_GAP",
+                      "errorReason": "freeze یعنی یخ زدن که با کتری داغ (hot kettle) سازگار نیست."
+                    },
+                    {
+                      "id": "c",
+                      "text": "bandage",
+                      "misconceptionTypeIfSelected": "VOCABULARY_GAP",
+                      "errorReason": "bandage به معنی پانسمان کردن است نه آسیب دیدن."
+                    },
+                    {
+                      "id": "d",
+                      "text": "cure",
+                      "misconceptionTypeIfSelected": "VOCABULARY_GAP",
+                      "errorReason": "cure به معنی درمان کردن است."
+                    }
+                  ],
+                  "correctOptionId": "a",
+                  "explanation": "لمس کتری داغ باعث سوختن (burn) دست می‌شود.",
+                  "stepByStepSolution": {
+                    "steps": [
+                      "hot kettle (کتری داغ) → burn (سوزاندن)."
+                    ],
+                    "finalAnswer": "burn",
+                    "keyRule": "واژگان آسیب در Lesson 5"
+                  },
+                  "misconceptionTags": [
+                    "prospect3_vocab_l5"
+                  ],
+                  "stepHints": [
+                    "کتری داغ چه آسیبی می‌زند؟"
+                  ],
+                  "relatedPracticeIds": [
+                    "en5_g1"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "en_l6",
+            "chapterId": "en_ch2",
+            "subjectId": "english",
+            "title": "Lesson 6: Media (رسانه و گذشته ساده در برابر استمراری)",
+            "summary": "واژگان رسانه (newspaper, website, interview, broadcast) و ترکیب گذشته ساده و استمراری با when/while",
+            "targetQuestionCount": 50,
+            "isVerifiedFromTextbook": true,
+            "prerequisiteTopicIds": [
+              "en_l5"
+            ],
+            "lesson": {
+              "id": "lesson_en_l6",
+              "topicId": "en_l6",
+              "objectives": [
+                "کاربرد صحیح گذشته استمراری (was/were + V-ing) و گذشته ساده در یک جمله با when و while",
+                "شناخت واژگان رسانه‌ای درس ششم Prospect 3"
+              ],
+              "sections": [
+                {
+                  "heading": "1. Past Continuous vs. Past Simple",
+                  "body": "وقتی کاری در گذشته در جریان بود (گذشته استمراری: was/were + V-ing) و اتفاق ناگهانی دیگری آن را قطع کرد (گذشته ساده)، پس از while معمولاً گذشته استمراری و پس از when معمولاً گذشته ساده می‌آید.",
+                  "formulaOrRule": "I was reading the newspaper when my friend called."
+                }
+              ],
+              "keyPoints": [
+                "گذشته افعال بی‌قاعده مهم: read → read، write → wrote، speak → spoke، broadcast → broadcast."
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex_en6_1",
+                  "title": "ترکیب when و while در گذشته",
+                  "problem": "جمله «While we _________ the news on TV, the electricity went out.» را کامل کنید.",
+                  "steps": [
+                    "عملِ در حال جریان «تماشا کردن اخبار» است (پس از While و فاعل جمع we) ← were watching."
+                  ],
+                  "finalAnswer": "were watching",
+                  "commonTrap": "استفاده از was برای فاعل we (باید were باشد!)."
+                }
+              ],
+              "guidedQuestions": [
+                {
+                  "id": "en6_g1",
+                  "subjectId": "english",
+                  "chapterId": "en_ch2",
+                  "topicId": "en_l6",
+                  "difficulty": "MEDIUM",
+                  "type": "GRAMMAR",
+                  "prompt": "گزینه صحیح را انتخاب کنید:\n«Reza _________ an email when his computer suddenly turned off.»",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "was writing",
+                      "misconceptionTypeIfSelected": null,
+                      "errorReason": null
+                    },
+                    {
+                      "id": "b",
+                      "text": "were writing",
+                      "misconceptionTypeIfSelected": "RULE_APPLICATION",
+                      "errorReason": "فاعل رضا مفرد است و با was می‌آید نه were."
+                    },
+                    {
+                      "id": "c",
+                      "text": "is writing",
+                      "misconceptionTypeIfSelected": "RULE_APPLICATION",
+                      "errorReason": "بخش دوم جمله گذشته است (turned off) پس بخش اول هم باید در گذشته باشد."
+                    },
+                    {
+                      "id": "d",
+                      "text": "writes",
+                      "misconceptionTypeIfSelected": "RULE_APPLICATION",
+                      "errorReason": "این اتفاق در گذشته و در حال جریان بوده است."
+                    }
+                  ],
+                  "correctOptionId": "a",
+                  "explanation": "عمل در حال جریان در گذشته برای فاعل مفرد (Reza) به صورت was writing بیان می‌شود.",
+                  "stepByStepSolution": {
+                    "steps": [
+                      "Reza (مفرد) + گذشته در حال جریان = was writing."
+                    ],
+                    "finalAnswer": "was writing",
+                    "keyRule": "was/were + V-ing برای عمل در حال انجام در گذشته"
+                  },
+                  "misconceptionTags": [
+                    "past_continuous_vs_simple"
+                  ],
+                  "stepHints": [
+                    "فاعل مفرد است و اتفاق در گذشته رخ داده."
+                  ],
+                  "relatedPracticeIds": [
+                    "en6_i1"
+                  ],
+                  "isDiagnostic": true
+                }
+              ],
+              "independentQuestions": [
+                {
+                  "id": "en6_i1",
+                  "subjectId": "english",
+                  "chapterId": "en_ch2",
+                  "topicId": "en_l6",
+                  "difficulty": "MEDIUM",
+                  "type": "VOCABULARY_MEANING",
+                  "prompt": "کدام واژه با جمله زیر هم‌خوانی دارد؟\n«A famous reporter _________ the football coach after the match.»",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "interviewed",
+                      "misconceptionTypeIfSelected": null,
+                      "errorReason": null
+                    },
+                    {
+                      "id": "b",
+                      "text": "invented",
+                      "misconceptionTypeIfSelected": "VOCABULARY_GAP",
+                      "errorReason": "invent به معنی اختراع کردن است نه مصاحبه کردن."
+                    },
+                    {
+                      "id": "c",
+                      "text": "repaired",
+                      "misconceptionTypeIfSelected": "VOCABULARY_GAP",
+                      "errorReason": "repair به معنی تعمیر کردن است."
+                    },
+                    {
+                      "id": "d",
+                      "text": "baked",
+                      "misconceptionTypeIfSelected": "VOCABULARY_GAP",
+                      "errorReason": "bake به معنی پختن است."
+                    }
+                  ],
+                  "correctOptionId": "a",
+                  "explanation": "خبرنگار (reporter) پس از مسابقه با مربی مصاحبه کرد (interviewed).",
+                  "stepByStepSolution": {
+                    "steps": [
+                      "interview = مصاحبه کردن."
+                    ],
+                    "finalAnswer": "interviewed",
+                    "keyRule": "واژگان رسانه در Lesson 6"
+                  },
+                  "misconceptionTags": [
+                    "prospect3_vocab_l6"
+                  ],
+                  "stepHints": [
+                    "خبرنگار با مربی چه کاری انجام می‌دهد؟"
+                  ],
+                  "relatedPracticeIds": [
+                    "en6_g1"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

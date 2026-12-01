@@ -1,0 +1,6 @@
+{
+  "name": "کارآگاه یادگیری",
+  "description": "اپلیکیشن آموزشی آفلاین پایه نهم با دستیار کارآگاه، تشخیص هوشمند اشتباهات، یادگیری تطبیقی و اتاق پرونده‌ها",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

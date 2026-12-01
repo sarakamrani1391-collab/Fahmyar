@@ -1,0 +1,1434 @@
+{
+  "versionCode": 1,
+  "subject": {
+    "id": "science",
+    "title": "علوم تجربی نهم",
+    "subtitle": "۱۵ فصل رسمی | شیمی، فیزیک، زمین‌شناسی و زیست‌شناسی پایه نهم",
+    "accentColorHex": 4281039435,
+    "iconKey": "science",
+    "textbookReference": "کتاب رسمی علوم تجربی پایه نهم (chap.sch.ir - کد ۹۰۶)",
+    "chapters": [
+      {
+        "id": "sci_ch1",
+        "subjectId": "science",
+        "number": 1,
+        "title": "فصل ۱: مواد و نقش آن‌ها در زندگی",
+        "description": "طبقه‌بندی مواد، فلزها و نافلزها، آلیاژها، بسپارها (پلیمرها) و کاربرد مواد",
+        "topics": [
+          {
+            "id": "sci_ch1_t1",
+            "chapterId": "sci_ch1",
+            "subjectId": "science",
+            "title": "فلزها، نافلزها، آلیاژها و بسپارها",
+            "summary": "ویژگی‌های فیزیکی و شیمیایی فلزها و نافلزها، ساخت آلیاژ و تفاوت بسپار طبیعی و مصنوعی",
+            "targetQuestionCount": 50,
+            "isVerifiedFromTextbook": true,
+            "prerequisiteTopicIds": [],
+            "lesson": {
+              "id": "lesson_sci_ch1_t1",
+              "topicId": "sci_ch1_t1",
+              "objectives": [
+                "تفاوت فلزها و نافلزها از نظر رسانایی، چکش‌خواری و جلا",
+                "شناخت آلیاژهایی مانند فولاد، برنز و مفرغ و علت ساخت آن‌ها",
+                "تشخیص بسپارهای طبیعی (سلولز، نشاسته، پروتئین) و مصنوعی (پلاستیک‌ها)"
+              ],
+              "sections": [
+                {
+                  "heading": "۱. فلزها و نافلزها",
+                  "body": "فلزها معمولاً جامد (به جز جیوه)، رساناهای خوب گرما و برق، چکش‌خوار و دارای جلای فلزی هستند. نافلزها (مانند گوگرد و کربن و اکسیژن) در حالت جامد شکننده‌اند و رسانای خوب نیستند (به جز گرافیت که کربن رسانا است).",
+                  "formulaOrRule": "گرافیت یک نافلز (شکل بلوری کربن) است اما رسانای جریان برق است!"
+                },
+                {
+                  "heading": "۲. آلیاژ و بسپار (پلیمر)",
+                  "body": "آلیاژ مخلوط همگنی از چند فلز یا فلز با نافلز (مثل آهن + کربن = فولاد) است که استحکام و مقاومت در برابر زنگ‌زدگی را افزایش می‌دهد. بسپار مولکول غول‌پیکری از تکرار واحدهای کوچک (تکپار/مونومر) است.",
+                  "formulaOrRule": "مونومرهای اتن ← پلی‌اتن (پلیمر مصنوعی) | گلوکز ← نشاسته و سلولز (پلیمر طبیعی)"
+                }
+              ],
+              "keyPoints": [
+                "اکسید فلزی در آب محلول بازی (قلیایی) می‌سازد (کاغذ pH آبی)، اما اکسید نافلزی محلول اسیدی می‌سازد.",
+                "آهن خالص نرم است؛ با افزودن مقدار کمی کربن، فولاد سخت به دست می‌آید.",
+                "پلاستیک‌ها (بسپارهای مصنوعی) تجزیه‌پذیری دشواری دارند و بازیافت آن‌ها حیاتی است."
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex_s1_1",
+                  "title": "تحلیل آزمایش شناسایی فلز و نافلز با pH",
+                  "problem": "عنصر X با اکسیژن می‌سوزد و محصول آن در آب حل می‌شود. اگر کاغذ pH در این محلول قرمز شود، X فلز است یا نافلز؟",
+                  "steps": [
+                    "قرمز شدن کاغذ pH نشانه خاصیت اسیدی محلول است.",
+                    "اکسید نافلزها در آب خاصیت اسیدی ایجاد می‌کند (مانند دی‌اکسید گوگرد یا دی‌اکسید کربن).",
+                    "بنابراین عنصر X یک نافلز است."
+                  ],
+                  "finalAnswer": "نافلز",
+                  "commonTrap": "اشتباه گرفتن رنگ کاغذ تورنسل/pH برای اسید و باز (قرمز=اسید، آبی=باز)."
+                }
+              ],
+              "guidedQuestions": [
+                {
+                  "id": "s1_g1",
+                  "subjectId": "science",
+                  "chapterId": "sci_ch1",
+                  "topicId": "sci_ch1_t1",
+                  "difficulty": "EASY",
+                  "type": "CONCEPTUAL",
+                  "prompt": "کدام عنصر با وجود نافلز بودن، رسانای جریان الکتریسیته است؟",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "کربن (در ساختار گرافیت)",
+                      "misconceptionTypeIfSelected": null,
+                      "errorReason": null
+                    },
+                    {
+                      "id": "b",
+                      "text": "گوگرد",
+                      "misconceptionTypeIfSelected": "CONCEPTUAL",
+                      "errorReason": "گوگرد یک نافلز نارسانا و شکننده است."
+                    },
+                    {
+                      "id": "c",
+                      "text": "جیوه",
+                      "misconceptionTypeIfSelected": "CONCEPTUAL",
+                      "errorReason": "جیوه فلز است (تنها فلز مایع در دمای اتاق)، نه نافلز."
+                    },
+                    {
+                      "id": "d",
+                      "text": "مس",
+                      "misconceptionTypeIfSelected": "CONCEPTUAL",
+                      "errorReason": "مس یک فلز است."
+                    }
+                  ],
+                  "correctOptionId": "a",
+                  "explanation": "گرافیت (کربن موجود در مغز مداد) تنها نافلز جامد است که جریان برق را عبور می‌دهد.",
+                  "stepByStepSolution": {
+                    "steps": [
+                      "در میان گزینه‌ها فقط کربن و گوگرد نافلزند؛ گرافیت رساناست."
+                    ],
+                    "finalAnswer": "کربن (گرافیت)",
+                    "keyRule": "استثنای نافلزها: گرافیت رسانای الکتریسیته است."
+                  },
+                  "misconceptionTags": [
+                    "metal_vs_nonmetal"
+                  ],
+                  "stepHints": [
+                    "به مغز مداد فکر کن که هم سیاه است و هم برق را عبور می‌دهد."
+                  ],
+                  "relatedPracticeIds": [
+                    "s1_i1",
+                    "s1_i2"
+                  ],
+                  "isDiagnostic": true
+                }
+              ],
+              "independentQuestions": [
+                {
+                  "id": "s1_i1",
+                  "subjectId": "science",
+                  "chapterId": "sci_ch1",
+                  "topicId": "sci_ch1_t1",
+                  "difficulty": "EASY",
+                  "type": "CONCEPTUAL",
+                  "prompt": "کدام‌یک از بسپارهای (پلیمرهای) زیر طبیعی است؟",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "سلولز موجود در پنبه و چوب",
+                      "misconceptionTypeIfSelected": null,
+                      "errorReason": null
+                    },
+                    {
+                      "id": "b",
+                      "text": "پلی‌اتن (نایلون خرید)",
+                      "misconceptionTypeIfSelected": "CONCEPTUAL",
+                      "errorReason": "پلی‌اتن از فراورده‌های نفتی و به شکل مصنوعی ساخته می‌شود."
+                    },
+                    {
+                      "id": "c",
+                      "text": "پلی‌وینیل کلرید (PVC)",
+                      "misconceptionTypeIfSelected": "CONCEPTUAL",
+                      "errorReason": "PVC یک پلاستیک مصنوعی است."
+                    },
+                    {
+                      "id": "d",
+                      "text": "تفلون",
+                      "misconceptionTypeIfSelected": "CONCEPTUAL",
+                      "errorReason": "تفلون یک بسپار مصنوعی است."
+                    }
+                  ],
+                  "correctOptionId": "a",
+                  "explanation": "سلولز، نشاسته و پروتئین (ابریشم/پشم) از بسپارهای طبیعی هستند.",
+                  "stepByStepSolution": {
+                    "steps": [
+                      "سلولز در گیاهان تولید می‌شود و طبیعی است."
+                    ],
+                    "finalAnswer": "سلولز",
+                    "keyRule": "بسپار طبیعی در طبیعت توسط جانداران ساخته می‌شود."
+                  },
+                  "misconceptionTags": [
+                    "polymers"
+                  ],
+                  "stepHints": [
+                    "کدام مورد از گیاهان به دست می‌آید؟"
+                  ],
+                  "relatedPracticeIds": [
+                    "s1_i2"
+                  ]
+                },
+                {
+                  "id": "s1_i2",
+                  "subjectId": "science",
+                  "chapterId": "sci_ch1",
+                  "topicId": "sci_ch1_t1",
+                  "difficulty": "MEDIUM",
+                  "type": "CAUSE_EFFECT",
+                  "prompt": "چرا در ساخت بدنه هواپیما و رینگ خودرو به جای فلز خالص آلومینیوم یا آهن، از آلیاژها استفاده می‌کنند؟",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "زیرا آلیاژها سختی، استحکام و مقاومت بهتری در برابر خوردگی دارند.",
+                      "misconceptionTypeIfSelected": null,
+                      "errorReason": null
+                    },
+                    {
+                      "id": "b",
+                      "text": "زیرا تمام آلیاژها ارزان‌تر از آهن خالص هستند.",
+                      "misconceptionTypeIfSelected": "CONCEPTUAL",
+                      "errorReason": "تولید آلیاژها معمولاً فرآیند مهندسی دقیق‌تری دارد و هدف اصلی بهبود خواص مکانیکی است."
+                    },
+                    {
+                      "id": "c",
+                      "text": "زیرا آلیاژها رسانایی گرمایی را به صفر می‌رسانند.",
+                      "misconceptionTypeIfSelected": "CONCEPTUAL",
+                      "errorReason": "آلیاژهای فلزی همچنان رسانا هستند."
+                    },
+                    {
+                      "id": "d",
+                      "text": "زیرا فلز خالص نمی‌تواند جامد بماند.",
+                      "misconceptionTypeIfSelected": "CONCEPTUAL",
+                      "errorReason": "تمام فلزها به جز جیوه در دمای محیط جامدند."
+                    }
+                  ],
+                  "correctOptionId": "a",
+                  "explanation": "ترکیب کردن فلزها در آلیاژ باعث چیدمان منظم‌تر و جلوگیری از لغزش لایه‌های اتمی و در نتیجه افزایش استحکام می‌شود.",
+                  "stepByStepSolution": {
+                    "steps": [
+                      "هدف آلیاژسازی بهبود ویژگی‌هایی مانند استحکام، سختی و مقاومت در برابر زنگ‌زدگی است."
+                    ],
+                    "finalAnswer": "افزایش سختی، استحکام و مقاومت در برابر خوردگی",
+                    "keyRule": "آلیاژ خواصی بهتر از اجزای خالص خود دارد."
+                  },
+                  "misconceptionTags": [
+                    "alloys"
+                  ],
+                  "stepHints": [
+                    "به مقایسه آهن نرم و فولاد محکم فکر کن."
+                  ],
+                  "relatedPracticeIds": [
+                    "s1_i3"
+                  ]
+                },
+                {
+                  "id": "s1_i3",
+                  "subjectId": "science",
+                  "chapterId": "sci_ch1",
+                  "topicId": "sci_ch1_t1",
+                  "difficulty": "HARD",
+                  "type": "EXPERIMENT_ANALYSIS",
+                  "prompt": "در آزمایش واکنش چند فلز با محلول اسیدکلریدریک (HCl) با غلظت یکسان: فلز A حباب‌های بسیار سریع تولید می‌کند، فلز B حباب‌های آرام می‌سازد و فلز C هیچ حبابی نمی‌سازد. ترتیب واکنش‌پذیری از بیشترین به کمترین کدام است؟",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "A > B > C",
+                      "misconceptionTypeIfSelected": null,
+                      "errorReason": null
+                    },
+                    {
+                      "id": "b",
+                      "text": "C > B > A",
+                      "misconceptionTypeIfSelected": "MISREAD_PROMPT",
+                      "errorReason": "سؤال ترتیب از «بیشترین» به «کمترین» واکنش‌پذیری را خواسته است."
+                    },
+                    {
+                      "id": "c",
+                      "text": "B > A > C",
+                      "misconceptionTypeIfSelected": "CONCEPTUAL",
+                      "errorReason": "سرعت بیشتر تولید گاز هیدروژن نشانه واکنش‌پذیری بالاتر فلز است."
+                    },
+                    {
+                      "id": "d",
+                      "text": "همه واکنش‌پذیری یکسان دارند",
+                      "misconceptionTypeIfSelected": "CONCEPTUAL",
+                      "errorReason": "اختلاف سرعت خروج حباب دقیقاً تفاوت واکنش‌پذیری فلزها را نشان می‌دهد."
+                    }
+                  ],
+                  "correctOptionId": "a",
+                  "explanation": "هرچه سرعت آزاد شدن گاز در واکنش با اسید بیشتر باشد، فلز واکنش‌پذیرتر است (مثلاً منیزیم > آهن > مس).",
+                  "stepByStepSolution": {
+                    "steps": [
+                      "تولید حباب سریع‌تر = واکنش‌پذیری بیشتر ← A > B > C."
+                    ],
+                    "finalAnswer": "A > B > C",
+                    "keyRule": "در آزمایش اسید، سرعت تشکیل حباب شاخص واکنش‌پذیری فلز است."
+                  },
+                  "misconceptionTags": [
+                    "metal_reactivity"
+                  ],
+                  "stepHints": [
+                    "سرعت حباب گاز را با ترتیب گزینه‌ها مطابقت بده."
+                  ],
+                  "relatedPracticeIds": [
+                    "s1_g1"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "sci_ch2",
+        "subjectId": "science",
+        "number": 2,
+        "title": "فصل ۲: رفتار اتم‌ها با یکدیگر",
+        "description": "پیوند یونی، پیوند کووالانسی، قانون پایستگی جرم و موازنه شیمیایی ساده",
+        "topics": [
+          {
+            "id": "sci_ch2_t1",
+            "chapterId": "sci_ch2",
+            "subjectId": "science",
+            "title": "پیوند یونی، پیوند کووالانسی و رسانایی محلول‌ها",
+            "summary": "نحوه دادوستد الکترون در ترکیب یونی، اشتراک الکترون در ترکیب مولکولی و قانون پایستگی جرم",
+            "targetQuestionCount": 50,
+            "isVerifiedFromTextbook": true,
+            "prerequisiteTopicIds": [
+              "sci_ch1_t1"
+            ],
+            "lesson": {
+              "id": "lesson_sci_ch2_t1",
+              "topicId": "sci_ch2_t1",
+              "objectives": [
+                "تمایز ترکیب‌های یونی (فلز + نافلز، انتقال الکترون) و مولکولی (نافلز + نافلز، اشتراک الکترون)",
+                "پیش‌بینی رسانایی جریان برق در محلول آب نمک در برابر آب شکر",
+                "کاربرد قانون پایستگی جرم در واکنش‌های شیمیایی"
+              ],
+              "sections": [
+                {
+                  "heading": "۱. پیوند یونی در برابر کووالانسی",
+                  "body": "وقتی فلز الکترون می‌دهد و کاتیون (+) می‌شود و نافلز الکترون می‌گیرد و آنیون (−) می‌شود، جاذبه الکتریکی بین یون‌ها پیوند یونی می‌سازد (مثل نمک خوراکی NaCl). اما وقتی دو نافلز الکترون به اشتراک می‌گذارند، پیوند کووالانسی و مولکول شکل می‌گیرد (مثل آب H₂O و شکر).",
+                  "formulaOrRule": "دادوستد الکترون ← ترکیب یونی   |   اشتراک الکترون ← ترکیب مولکولی (کووالانسی)"
+                },
+                {
+                  "heading": "۲. قانون پایستگی جرم",
+                  "body": "در یک واکنش شیمیایی درون ظرف بسته، اتم‌ها نه به وجود می‌آیند و نه از بین می‌روند؛ بنابراین مجموع جرم واکنش‌دهنده‌ها دقیقاً برابر مجموع جرم فراورده‌هاست.",
+                  "formulaOrRule": "مجموع جرم واکنش‌دهنده‌ها = مجموع جرم فراورده‌ها"
+                }
+              ],
+              "keyPoints": [
+                "محلول ترکیب یونی در آب (مثل آب‌نمک) به خاطر وجود یون‌های آزاد، رسانای جریان برق است.",
+                "محلول ترکیب مولکولی در آب (مثل آب‌شکر یا الکل) یون آزاد ندارد و نارساناست.",
+                "اتم‌ها با از دست دادن الکترون به یون مثبت (کاتیون) و با گرفتن الکترون به یون منفی (آنیون) تبدیل می‌شوند."
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex_s2_1",
+                  "title": "محاسبه جرم بر اساس قانون پایستگی جرم",
+                  "problem": "اگر ۲۴ گرم منیزیم با ۱۶ گرم اکسیژن به‌طور کامل واکنش دهد، چند گرم منیزیم اکسید تولید می‌شود؟",
+                  "steps": [
+                    "بر اساس قانون پایستگی جرم، جرم کل ثابت می‌ماند.",
+                    "جرم فراورده = 24 + 16 = 40 گرم."
+                  ],
+                  "finalAnswer": "۴۰ گرم",
+                  "commonTrap": "در ظرف باز اگر گازی خارج شود جرم ظاهری ظرف کم می‌شود، اما جرم کل سیستم با گاز خارج‌شده همچنان برابر است."
+                }
+              ],
+              "guidedQuestions": [
+                {
+                  "id": "s2_g1",
+                  "subjectId": "science",
+                  "chapterId": "sci_ch2",
+                  "topicId": "sci_ch2_t1",
+                  "difficulty": "EASY",
+                  "type": "CONCEPTUAL",
+                  "prompt": "وقتی اتم سدیم (Na) یک الکترون از دست می‌دهد، چه ذره‌ای می‌سازد؟",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "یون مثبت (کاتیون Na⁺)",
+                      "misconceptionTypeIfSelected": null,
+                      "errorReason": null
+                    },
+                    {
+                      "id": "b",
+                      "text": "یون منفی (آنیون Na⁻)",
+                      "misconceptionTypeIfSelected": "CONCEPTUAL",
+                      "errorReason": "الکترون بار منفی دارد! از دست دادن بار منفی باعث مثبت شدن ذره می‌شود نه منفی شدن."
+                    },
+                    {
+                      "id": "c",
+                      "text": "اتم خنثی باقی می‌ماند",
+                      "misconceptionTypeIfSelected": "CONCEPTUAL",
+                      "errorReason": "با تغییر تعداد الکترون، تعادل پروتون و الکترون به هم می‌خورد."
+                    },
+                    {
+                      "id": "d",
+                      "text": "تبدیل به عنصر دیگری می‌شود",
+                      "misconceptionTypeIfSelected": "PREREQUISITE_GAP",
+                      "errorReason": "تغییر عنصر فقط با تغییر تعداد پروتون‌ها رخ می‌دهد نه الکترون‌ها."
+                    }
+                  ],
+                  "correctOptionId": "a",
+                  "explanation": "الکترون بار منفی دارد؛ با خروج ۱ الکترون، تعداد پروتون‌ها یکی بیشتر از الکترون‌ها می‌شود و کاتیون Na⁺ تشکیل می‌شود.",
+                  "stepByStepSolution": {
+                    "steps": [
+                      "از دست دادن الکترون (−) = کاهش بار منفی = مثبت شدن بار خالص."
+                    ],
+                    "finalAnswer": "کاتیون Na⁺",
+                    "keyRule": "از دست دادن الکترون ← یون مثبت | گرفتن الکترون ← یون منفی"
+                  },
+                  "misconceptionTags": [
+                    "ion_charge"
+                  ],
+                  "stepHints": [
+                    "بار الکترون مثبت است یا منفی؟"
+                  ],
+                  "relatedPracticeIds": [
+                    "s2_i1"
+                  ],
+                  "isDiagnostic": true
+                }
+              ],
+              "independentQuestions": [
+                {
+                  "id": "s2_i1",
+                  "subjectId": "science",
+                  "chapterId": "sci_ch2",
+                  "topicId": "sci_ch2_t1",
+                  "difficulty": "MEDIUM",
+                  "type": "EXPERIMENT_ANALYSIS",
+                  "prompt": "چرا لامپ مدار آزمایش در محلول آب‌نمک روشن می‌شود اما در آب‌شکر روشن نمی‌شود؟",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "آب‌نمک یون‌های متحرک Na⁺ و Cl⁻ دارد اما شکر به صورت مولکول خنثی حل می‌شود.",
+                      "misconceptionTypeIfSelected": null,
+                      "errorReason": null
+                    },
+                    {
+                      "id": "b",
+                      "text": "شکر اصلاً در آب حل نمی‌شود.",
+                      "misconceptionTypeIfSelected": "CONCEPTUAL",
+                      "errorReason": "شکر در آب حل می‌شود اما به یون تفکیک نمی‌شود."
+                    },
+                    {
+                      "id": "c",
+                      "text": "نمک با اشتراک الکترون به آب پیوند می‌خورد.",
+                      "misconceptionTypeIfSelected": "CONCEPTUAL",
+                      "errorReason": "نمک ترکیب یونی است نه اشتراکی."
+                    },
+                    {
+                      "id": "d",
+                      "text": "آب مقطر خودش رسانای بسیار قوی است.",
+                      "misconceptionTypeIfSelected": "CONCEPTUAL",
+                      "errorReason": "آب مقطر خالص تقریباً نارساناست."
+                    }
+                  ],
+                  "correctOptionId": "a",
+                  "explanation": "عبور جریان برق در محلول نیازمند یون‌های آزاد باردار است که در محلول یونی نمک وجود دارند.",
+                  "stepByStepSolution": {
+                    "steps": [
+                      "نمک خوراکی ترکیب یونی است ← در آب یون آزاد می‌سازد ← رساناست."
+                    ],
+                    "finalAnswer": "وجود یون‌های آزاد در آب‌نمک",
+                    "keyRule": "محلول ترکیبات یونی رسانا و محلول ترکیبات مولکولی نارساناست."
+                  },
+                  "misconceptionTags": [
+                    "ionic_vs_covalent"
+                  ],
+                  "stepHints": [
+                    "تفاوت نوع پیوند نمک و شکر چیست؟"
+                  ],
+                  "relatedPracticeIds": [
+                    "s2_g1"
+                  ]
+                },
+                {
+                  "id": "s2_i2",
+                  "subjectId": "science",
+                  "chapterId": "sci_ch2",
+                  "topicId": "sci_ch2_t1",
+                  "difficulty": "MEDIUM",
+                  "type": "DATA_INTERPRETATION",
+                  "prompt": "۱۲ گرم کربن با ۳۲ گرم اکسیژن در یک ظرف در بسته واکنش داده و کربن دی‌اکسید می‌سازد. در پایان واکنش هیچ کربن و اکسیژنی باقی نمی‌ماند. جرم کربن دی‌اکسید تولیدشده چند گرم است؟",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "۴۴ گرم",
+                      "misconceptionTypeIfSelected": null,
+                      "errorReason": null
+                    },
+                    {
+                      "id": "b",
+                      "text": "۲۰ گرم",
+                      "misconceptionTypeIfSelected": "WRONG_METHOD",
+                      "errorReason": "در واکنش ترکیبی جرم‌ها با هم جمع می‌شوند نه تفریق."
+                    },
+                    {
+                      "id": "c",
+                      "text": "۳۲ گرم",
+                      "misconceptionTypeIfSelected": "CONCEPTUAL",
+                      "errorReason": "کربن هم بخشی از مولکول CO₂ شده و جرمش اضافه می‌شود."
+                    },
+                    {
+                      "id": "d",
+                      "text": "۲۲ گرم",
+                      "misconceptionTypeIfSelected": "COMPUTATIONAL",
+                      "errorReason": "12 + 32 = 44 گرم."
+                    }
+                  ],
+                  "correctOptionId": "a",
+                  "explanation": "طبق قانون پایستگی جرم در ظرف بسته: 12 + 32 = 44 گرم.",
+                  "stepByStepSolution": {
+                    "steps": [
+                      "مجموع جرم واکنش‌دهنده‌ها = 12 + 32 = 44 گرم."
+                    ],
+                    "finalAnswer": "۴۴ گرم",
+                    "keyRule": "قانون پایستگی جرم لاوازیه"
+                  },
+                  "misconceptionTags": [
+                    "conservation_of_mass"
+                  ],
+                  "stepHints": [
+                    "جرم قبل و بعد از واکنش در ظرف بسته برابر است."
+                  ],
+                  "relatedPracticeIds": [
+                    "s2_i1"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "sci_ch3",
+        "subjectId": "science",
+        "number": 3,
+        "title": "فصل ۳: به دنبال محیطی بهتر برای زندگی",
+        "description": "سوخت‌های فسیلی، هیدروکربن‌ها، پالایش نفت خام، چرخه کربن و انرژی‌های پاک",
+        "topics": [
+          {
+            "id": "sci_ch3_t1",
+            "chapterId": "sci_ch3",
+            "subjectId": "science",
+            "title": "نفت خام، هیدروکربن‌ها و تقطیر جزءبه‌جزء",
+            "summary": "جداسازی برش‌های نفتی بر اساس تفاوت نقطه جوش و اثر گلخانه‌ای (سرفصل رسمی فصل ۳)",
+            "targetQuestionCount": 50,
+            "isVerifiedFromTextbook": true,
+            "prerequisiteTopicIds": [
+              "sci_ch2_t1"
+            ],
+            "lesson": null
+          }
+        ]
+      },
+      {
+        "id": "sci_ch4",
+        "subjectId": "science",
+        "number": 4,
+        "title": "فصل ۴: حرکت چیست؟",
+        "description": "مسافت و جابه‌جایی، تندی و سرعت، حرکت یکنواخت و شتاب متوسط",
+        "topics": [
+          {
+            "id": "sci_ch4_t1",
+            "chapterId": "sci_ch4",
+            "subjectId": "science",
+            "title": "مسافت، جابه‌جایی، تندی، سرعت و شتاب",
+            "summary": "تفاوت کلیدی مسافت و جابه‌جایی، تندی متوسط و سرعت متوسط و شتاب",
+            "targetQuestionCount": 50,
+            "isVerifiedFromTextbook": true,
+            "prerequisiteTopicIds": [],
+            "lesson": {
+              "id": "lesson_sci_ch4_t1",
+              "topicId": "sci_ch4_t1",
+              "objectives": [
+                "تمایز دقیق مسافت پیموده‌شده (مسیر واقعی) و بردار جابه‌جایی (فاصله مستقیم مبدا تا مقصد)",
+                "محاسبه تندی متوسط و سرعت متوسط با واحدهای استاندارد m/s و km/h",
+                "درک مفهوم شتاب به عنوان نرخ تغییر سرعت در واحد زمان"
+              ],
+              "sections": [
+                {
+                  "heading": "۱. مسافت در برابر جابه‌جایی",
+                  "body": "مسافت (l) کل طول مسیری است که متحرک طی می‌کند و همیشه مثبت یا صفر است. جابه‌جایی (d) کوتاه‌ترین فاصله مستقیم از نقطه شروع به نقطه پایان است که جهت هم دارد. اگر متحرک به نقطه اول برگردد، جابه‌جایی صفر می‌شود اما مسافت صفر نیست!",
+                  "formulaOrRule": "تندی متوسط = مسافت / زمان   |   سرعت متوسط = جابه‌جایی / زمان"
+                },
+                {
+                  "heading": "۲. شتاب متوسط",
+                  "body": "وقتی سرعت متحرک تغییر کند (تندتر شود، کندتر شود یا جهتش عوض شود)، حرکت شتاب‌دار است.",
+                  "formulaOrRule": "a = (v₂ − v₁) / t   (واحد: m/s²)   |   تبدیل واحد: km/h ÷ 3.6 = m/s"
+                }
+              ],
+              "keyPoints": [
+                "تبدیل سریع: 72 km/h ÷ 3.6 = 20 m/s و برعکس: 10 m/s × 3.6 = 36 km/h.",
+                "در حرکت روی خط راست و بدون تغییر جهت، اندازه جابه‌جایی با مسافت برابر است.",
+                "کیلومترشمار خودرو تندی لحظه‌ای را نشان می‌دهد."
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex_s4_1",
+                  "title": "حرکت رفت و برگشت: مسافت در برابر جابه‌جایی",
+                  "problem": "دوچرخه‌سواری ۸۰ متر به سمت شرق و سپس ۲۰ متر به سمت غرب در مجموع ۱۰ ثانیه رکاب می‌زند. تندی متوسط و سرعت متوسط او چقدر است؟",
+                  "steps": [
+                    "مسافت کل = 80 + 20 = 100 متر ← تندی متوسط = 100 / 10 = 10 m/s.",
+                    "جابه‌جایی = 80 − 20 = 60 متر به سمت شرق ← سرعت متوسط = 60 / 10 = 6 m/s به سمت شرق."
+                  ],
+                  "finalAnswer": "تندی متوسط 10 m/s و اندازه سرعت متوسط 6 m/s",
+                  "commonTrap": "جمع کردن ۸۰ و ۲۰ برای جابه‌جایی به جای کم کردن حرکت در جهت مخالف!"
+                }
+              ],
+              "guidedQuestions": [
+                {
+                  "id": "s4_g1",
+                  "subjectId": "science",
+                  "chapterId": "sci_ch4",
+                  "topicId": "sci_ch4_t1",
+                  "difficulty": "MEDIUM",
+                  "type": "CONCEPTUAL",
+                  "prompt": "دونده‌ای یک دور کامل دور یک پیست دایره‌ای به محیط ۴۰۰ متر می‌دود و به نقطه شروع برمی‌گردد. اندازه مسافت و جابه‌جایی او به ترتیب کدام است؟",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "مسافت ۴۰۰ متر و جابه‌جایی ۰ متر",
+                      "misconceptionTypeIfSelected": null,
+                      "errorReason": null
+                    },
+                    {
+                      "id": "b",
+                      "text": "مسافت ۴۰۰ متر و جابه‌جایی ۴۰۰ متر",
+                      "misconceptionTypeIfSelected": "CONCEPTUAL",
+                      "errorReason": "مبدأ و مقصد بر هم منطبق شده‌اند! فاصله مستقیم مبدأ تا مقصد صفر است."
+                    },
+                    {
+                      "id": "c",
+                      "text": "مسافت ۰ متر و جابه‌جایی ۴۰۰ متر",
+                      "misconceptionTypeIfSelected": "CONCEPTUAL",
+                      "errorReason": "جای مسافت و جابه‌جایی برعکس شده است."
+                    },
+                    {
+                      "id": "d",
+                      "text": "هر دو صفر",
+                      "misconceptionTypeIfSelected": "CONCEPTUAL",
+                      "errorReason": "دونده ۴۰۰ متر مسیر واقعی را دویده پس مسافت صفر نیست."
+                    }
+                  ],
+                  "correctOptionId": "a",
+                  "explanation": "طول مسیر واقعی ۴۰۰ متر است اما چون نقطه پایان همان نقطه شروع است، جابه‌جایی صفر می‌شود.",
+                  "stepByStepSolution": {
+                    "steps": [
+                      "طول مسیر طی‌شده = ۴۰۰ متر",
+                      "فاصله شروع تا پایان = ۰ متر"
+                    ],
+                    "finalAnswer": "مسافت ۴۰۰ متر و جابه‌جایی ۰ متر",
+                    "keyRule": "بازگشت به نقطه شروع ⇐ جابه‌جایی = صفر"
+                  },
+                  "misconceptionTags": [
+                    "distance_vs_displacement"
+                  ],
+                  "stepHints": [
+                    "نقطه پایان کجاست؟ چقدر با نقطه شروع فاصله دارد؟"
+                  ],
+                  "relatedPracticeIds": [
+                    "s4_i1"
+                  ],
+                  "isDiagnostic": true
+                }
+              ],
+              "independentQuestions": [
+                {
+                  "id": "s4_i1",
+                  "subjectId": "science",
+                  "chapterId": "sci_ch4",
+                  "topicId": "sci_ch4_t1",
+                  "difficulty": "MEDIUM",
+                  "type": "SCIENCE_APPLICATION",
+                  "prompt": "خودرویی در ۴ ثانیه سرعت خود را از 10 m/s به 30 m/s می‌رساند. شتاب متوسط آن چند متر بر مجذور ثانیه است؟",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "5 m/s²",
+                      "misconceptionTypeIfSelected": null,
+                      "errorReason": null
+                    },
+                    {
+                      "id": "b",
+                      "text": "10 m/s²",
+                      "misconceptionTypeIfSelected": "COMPUTATIONAL",
+                      "errorReason": "تغییر سرعت (30 − 10 = 20) باید بر زمان (۴ ثانیه) تقسیم شود نه بر ۲."
+                    },
+                    {
+                      "id": "c",
+                      "text": "7.5 m/s²",
+                      "misconceptionTypeIfSelected": "RULE_APPLICATION",
+                      "errorReason": "به جای تفاضل سرعت‌ها، فقط سرعت نهایی (۳۰) بر ۴ تقسیم شده است!"
+                    },
+                    {
+                      "id": "d",
+                      "text": "20 m/s²",
+                      "misconceptionTypeIfSelected": "RULE_APPLICATION",
+                      "errorReason": "۲۰ تغییر سرعت است؛ شتاب تقسیم بر زمان هم دارد."
+                    }
+                  ],
+                  "correctOptionId": "a",
+                  "explanation": "a = (30 − 10) / 4 = 20 / 4 = 5 m/s².",
+                  "stepByStepSolution": {
+                    "steps": [
+                      "Δv = 30 − 10 = 20 m/s",
+                      "a = 20 / 4 = 5 m/s²"
+                    ],
+                    "finalAnswer": "5 m/s²",
+                    "keyRule": "a = (v₂ − v₁) / t"
+                  },
+                  "misconceptionTags": [
+                    "acceleration_formula"
+                  ],
+                  "stepHints": [
+                    "ابتدا تغییر سرعت را پیدا کن، بعد بر زمان تقسیم کن."
+                  ],
+                  "relatedPracticeIds": [
+                    "s4_i2"
+                  ]
+                },
+                {
+                  "id": "s4_i2",
+                  "subjectId": "science",
+                  "chapterId": "sci_ch4",
+                  "topicId": "sci_ch4_t1",
+                  "difficulty": "HARD",
+                  "type": "DATA_INTERPRETATION",
+                  "prompt": "قطاری با تندی ثابت 90 km/h حرکت می‌کند. این قطار در مدت ۲ دقیقه چند متر مسافت طی می‌کند؟",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "۳۰۰۰ متر",
+                      "misconceptionTypeIfSelected": null,
+                      "errorReason": null
+                    },
+                    {
+                      "id": "b",
+                      "text": "۱۸۰ متر",
+                      "misconceptionTypeIfSelected": "RULE_APPLICATION",
+                      "errorReason": "یکاها هم‌خوان نیستند! ۹۰ کیلومتر بر ساعت باید به متر بر ثانیه و ۲ دقیقه به ۱۲۰ ثانیه تبدیل شود."
+                    },
+                    {
+                      "id": "c",
+                      "text": "۲۵ متر",
+                      "misconceptionTypeIfSelected": "MISREAD_PROMPT",
+                      "errorReason": "25 m/s تندی قطار است، اما سؤال مسافت طی‌شده در ۲ دقیقه (۱۲۰ ثانیه) را خواسته."
+                    },
+                    {
+                      "id": "d",
+                      "text": "۵۰ متر",
+                      "misconceptionTypeIfSelected": "RULE_APPLICATION",
+                      "errorReason": "دقیقه به ثانیه تبدیل نشده (25 × 2 به جای 25 × 120)."
+                    }
+                  ],
+                  "correctOptionId": "a",
+                  "explanation": "v = 90 ÷ 3.6 = 25 m/s و زمان t = 2 × 60 = 120 s؛ پس مسافت = 25 × 120 = 3000 متر.",
+                  "stepByStepSolution": {
+                    "steps": [
+                      "تبدیل سرعت: 90 ÷ 3.6 = 25 m/s",
+                      "تبدیل زمان: 2 دقیقه = 120 ثانیه",
+                      "مسافت: 25 × 120 = 3000 متر"
+                    ],
+                    "finalAnswer": "۳۰۰۰ متر",
+                    "keyRule": "همیشه قبل از ضرب و تقسیم، یکاها را هم‌جنس کن (m/s و s)."
+                  },
+                  "misconceptionTags": [
+                    "unit_conversion"
+                  ],
+                  "stepHints": [
+                    "90 km/h را بر 3.6 تقسیم کن تا بر حسب m/s شود."
+                  ],
+                  "relatedPracticeIds": [
+                    "s4_i1"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "sci_ch5",
+        "subjectId": "science",
+        "number": 5,
+        "title": "فصل ۵: نیرو",
+        "description": "نیروهای متوازن و نامتوازن، قوانین نیوتن، اصطکاک و وزن و جرم",
+        "topics": [
+          {
+            "id": "sci_ch5_t1",
+            "chapterId": "sci_ch5",
+            "subjectId": "science",
+            "title": "قوانین حرکت نیوتن، جرم و وزن، و نیروی اصطکاک",
+            "summary": "قانون اول، دوم (F=ma) و سوم نیوتن، تفاوت جرم و وزن و عوامل مؤثر بر اصطکاک",
+            "targetQuestionCount": 50,
+            "isVerifiedFromTextbook": true,
+            "prerequisiteTopicIds": [
+              "sci_ch4_t1"
+            ],
+            "lesson": {
+              "id": "lesson_sci_ch5_t1",
+              "topicId": "sci_ch5_t1",
+              "objectives": [
+                "تمایز جرم (ثابت و بر حسب کیلوگرم) از وزن (وابسته به گرانش و بر حسب نیوتن)",
+                "کاربرد قانون دوم نیوتن F = m × a",
+                "تحلیل نیروی کنش و واکنش (قانون سوم) روی دو جسم متفاوت"
+              ],
+              "sections": [
+                {
+                  "heading": "۱. سه قانون نیوتن",
+                  "body": "قانون اول (لختی): اگر برآیند نیروهای وارد بر جسم صفر باشد، جسم ساکن می‌ماند یا با سرعت ثابت روی خط راست حرکت می‌کند. قانون دوم: شتاب با نیروی خالص نسبت مستقیم و با جرم نسبت عکس دارد (F = m × a). قانون سوم: هر کنشی واکنشی هم‌اندازه و در خلاف جهت دارد که بر دو جسم مختلف وارد می‌شوند.",
+                  "formulaOrRule": "F = m × a   |   W = m × g   (روی زمین g ≈ 9.8 یا 10 N/kg)"
+                }
+              ],
+              "keyPoints": [
+                "نیروهای کنش و واکنش هیچ‌گاه یکدیگر را خنثی نمی‌کنند، چون بر دو جسم متفاوت وارد می‌شوند!",
+                "اگر جسمی به ماه برده شود جرمش تغییر نمی‌کند، اما وزنش یک‌ششم می‌شود."
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex_s5_1",
+                  "title": "نیروی اصطکاک در حرکت با سرعت ثابت",
+                  "problem": "جعبه‌ای را با نیروی افقی ۳۰ نیوتن روی زمین با سرعت ثابت هل می‌دهیم. نیروی اصطکاک جنبشی چقدر است؟",
+                  "steps": [
+                    "چون سرعت ثابت است، شتاب صفر بوده و برآیند نیروها صفر است (قانون اول نیوتن).",
+                    "بنابراین نیروی اصطکاک دقیقاً هم‌اندازه و خلاف جهت نیروی هل دادن یعنی ۳۰ نیوتن است."
+                  ],
+                  "finalAnswer": "۳۰ نیوتن",
+                  "commonTrap": "تصور اینکه برای حرکت با سرعت ثابت باید نیروی هل بیشتر از اصطکاک باشد!"
+                }
+              ],
+              "guidedQuestions": [
+                {
+                  "id": "s5_g1",
+                  "subjectId": "science",
+                  "chapterId": "sci_ch5",
+                  "topicId": "sci_ch5_t1",
+                  "difficulty": "EASY",
+                  "type": "CONCEPTUAL",
+                  "prompt": "فضانوردی با جرم ۶۰ کیلوگرم از زمین به کره ماه می‌رود (شتاب گرانش ماه یک‌ششم زمین است). جرم و وزن او روی ماه چگونه است؟",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "جرم همچنان ۶۰ کیلوگرم، اما وزن یک‌ششم زمین (حدود ۱۰۰ نیوتن)",
+                      "misconceptionTypeIfSelected": null,
+                      "errorReason": null
+                    },
+                    {
+                      "id": "b",
+                      "text": "جرم ۱۰ کیلوگرم و وزن ۶۰۰ نیوتن",
+                      "misconceptionTypeIfSelected": "CONCEPTUAL",
+                      "errorReason": "جرم مقدار ماده است و با تغییر مکان عوض نمی‌شود؛ این وزن است که کاهش می‌یابد."
+                    },
+                    {
+                      "id": "c",
+                      "text": "هر دو یک‌ششم می‌شوند",
+                      "misconceptionTypeIfSelected": "CONCEPTUAL",
+                      "errorReason": "فقط وزن (نیروی گرانش) به مکان بستگی دارد."
+                    },
+                    {
+                      "id": "d",
+                      "text": "هر دو بدون تغییر می‌مانند",
+                      "misconceptionTypeIfSelected": "CONCEPTUAL",
+                      "errorReason": "جاذبه ماه ضعیف‌تر است پس وزن کمتر می‌شود."
+                    }
+                  ],
+                  "correctOptionId": "a",
+                  "explanation": "جرم به مقدار ماده جسم بستگی دارد و ثابت است (۶۰ کیلوگرم)، اما وزن W = mg متناسب با گرانش ماه به حدود ۱۰۰ نیوتن کاهش می‌یابد.",
+                  "stepByStepSolution": {
+                    "steps": [
+                      "جرم ثابت = 60 kg",
+                      "وزن روی زمین ≈ 600 N ← روی ماه ≈ 600 ÷ 6 = 100 N"
+                    ],
+                    "finalAnswer": "جرم ۶۰ کیلوگرم، وزن حدود ۱۰۰ نیوتن",
+                    "keyRule": "جرم ثابت است؛ وزن تابع گرانش محل است."
+                  },
+                  "misconceptionTags": [
+                    "mass_vs_weight"
+                  ],
+                  "stepHints": [
+                    "آیا مقدار ماده بدن فضانورد در ماه کم می‌شود؟"
+                  ],
+                  "relatedPracticeIds": [
+                    "s5_i1"
+                  ],
+                  "isDiagnostic": true
+                }
+              ],
+              "independentQuestions": [
+                {
+                  "id": "s5_i1",
+                  "subjectId": "science",
+                  "chapterId": "sci_ch5",
+                  "topicId": "sci_ch5_t1",
+                  "difficulty": "MEDIUM",
+                  "type": "SCIENCE_APPLICATION",
+                  "prompt": "به جسمی به جرم ۴ کیلوگرم، دو نیروی هم‌راستا اما در خلاف جهت به اندازه‌های ۲۲ نیوتن (به راست) و ۱۰ نیوتن (به چپ) وارد می‌شود. شتاب حرکت جسم کدام است؟",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "3 m/s² به راست",
+                      "misconceptionTypeIfSelected": null,
+                      "errorReason": null
+                    },
+                    {
+                      "id": "b",
+                      "text": "8 m/s² به راست",
+                      "misconceptionTypeIfSelected": "WRONG_METHOD",
+                      "errorReason": "نیروهای خلاف جهت از هم کم می‌شوند نه جمع! (22 − 10 = 12، نه 32)."
+                    },
+                    {
+                      "id": "c",
+                      "text": "12 m/s² به راست",
+                      "misconceptionTypeIfSelected": "RULE_APPLICATION",
+                      "errorReason": "۱۲ نیوتن نیروی خالص است؛ برای یافتن شتاب باید بر جرم (۴) تقسیم شود."
+                    },
+                    {
+                      "id": "d",
+                      "text": "3 m/s² به چپ",
+                      "misconceptionTypeIfSelected": "CARELESSNESS",
+                      "errorReason": "جهت حرکت هم‌جهت نیروی بزرگ‌تر (راست) است."
+                    }
+                  ],
+                  "correctOptionId": "a",
+                  "explanation": "نیروی خالص = 22 − 10 = 12 نیوتن به راست؛ شتاب a = 12 / 4 = 3 m/s² به راست.",
+                  "stepByStepSolution": {
+                    "steps": [
+                      "F_net = 22 − 10 = 12 N",
+                      "a = F_net / m = 12 / 4 = 3 m/s²"
+                    ],
+                    "finalAnswer": "3 m/s² به راست",
+                    "keyRule": "ابتدا برآیند نیروها را بیاب، سپس بر جرم تقسیم کن."
+                  },
+                  "misconceptionTags": [
+                    "newton_second_law"
+                  ],
+                  "stepHints": [
+                    "نیروهای خلاف جهت از هم کم می‌شوند."
+                  ],
+                  "relatedPracticeIds": [
+                    "s5_g1"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "sci_ch6",
+        "subjectId": "science",
+        "number": 6,
+        "title": "فصل ۶: زمین‌ساخت ورقه‌ای",
+        "description": "ساختار درونی زمین، حرکت ورقه‌های سنگ‌کره، زمین‌لرزه و آتشفشان (سرفصل رسمی)",
+        "topics": [
+          {
+            "id": "sci_ch6_t1",
+            "chapterId": "sci_ch6",
+            "subjectId": "science",
+            "title": "ورقه‌های سنگ‌کره و پیامدهای حرکت آن‌ها",
+            "summary": "واگرایی، هم‌گرایی و لغزش ورقه‌ها بر روی نرم‌کره و خاستگاه زلزله (سرفصل رسمی فصل ۶)",
+            "targetQuestionCount": 50,
+            "isVerifiedFromTextbook": true,
+            "prerequisiteTopicIds": [],
+            "lesson": null
+          }
+        ]
+      },
+      {
+        "id": "sci_ch7",
+        "subjectId": "science",
+        "number": 7,
+        "title": "فصل ۷: آثاری از گذشته زمین",
+        "description": "فسیل‌ها، شرایط تشکیل فسیل و تعیین سن نسبی لایه‌های رسوبی (سرفصل رسمی)",
+        "topics": [
+          {
+            "id": "sci_ch7_t1",
+            "chapterId": "sci_ch7",
+            "subjectId": "science",
+            "title": "تشکیل فسیل‌ها و تاریخچه زمین",
+            "summary": "انواع فسیل، فسیل‌های راهنما و قانون روی‌هم‌قرارگیری لایه‌ها (سرفصل رسمی فصل ۷)",
+            "targetQuestionCount": 50,
+            "isVerifiedFromTextbook": true,
+            "prerequisiteTopicIds": [],
+            "lesson": null
+          }
+        ]
+      },
+      {
+        "id": "sci_ch8",
+        "subjectId": "science",
+        "number": 8,
+        "title": "فصل ۸: فشار و آثار آن",
+        "description": "فشار در جامدات، فشار در مایعات، اصل پاسکال و فشار هوا",
+        "topics": [
+          {
+            "id": "sci_ch8_t1",
+            "chapterId": "sci_ch8",
+            "subjectId": "science",
+            "title": "فشار در جامدات، مایعات و هوا",
+            "summary": "رابطه P = F/A، عوامل مؤثر بر فشار شاره (عمق و چگالی) و کاربرد اصل پاسکال",
+            "targetQuestionCount": 50,
+            "isVerifiedFromTextbook": true,
+            "prerequisiteTopicIds": [
+              "sci_ch5_t1"
+            ],
+            "lesson": {
+              "id": "lesson_sci_ch8_t1",
+              "topicId": "sci_ch8_t1",
+              "objectives": [
+                "محاسبه فشار جامدات با توجه به نسبت نیرو به مساحت سطح تماس",
+                "تشخیص اینکه فشار مایع فقط به چگالی، عمق و گرانش بستگی دارد (نه شکل ظرف!)",
+                "درک کارکرد بالابر هیدرولیکی بر اساس اصل پاسکال"
+              ],
+              "sections": [
+                {
+                  "heading": "۱. فشار در جامدات و مایعات",
+                  "body": "فشار برابر نیروی عمودی وارد بر واحد سطح است (P = F / A، واحد پاسکال). هرچه سطح تماس کوچک‌تر باشد، فشار بیشتر است (مثل تیغه تیز چاقو). در مایعات ساکن، فشار در یک عمق معین فقط به عمق (ارتفاع ستون مایع) و چگالی مایع بستگی دارد و به شکل و پهنای ظرف ربطی ندارد!",
+                  "formulaOrRule": "P = F / A (پاسکال)   |   در مایعات: هرچه عمق یا چگالی بیشتر، فشار بیشتر"
+                }
+              ],
+              "keyPoints": [
+                "سوراخ پایین‌تر در بطری آب، آب را با فشار و برد بیشتری به بیرون پرتاب می‌کند.",
+                "بالابر هیدرولیکی با استفاده از تراکم‌ناپذیری مایعات (اصل پاسکال) نیروی کم روی پیستون کوچک را به نیروی زیاد روی پیستون بزرگ تبدیل می‌کند."
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex_s8_1",
+                  "title": "تاثیر سطح تماس بر فشار آجر",
+                  "problem": "آجری به وزن ۲۰ نیوتن را یک بار روی سطح پهن (مساحت ۰.۰۲ مترمربع) و بار دیگر روی سطح باریک (۰.۰۱ مترمربع) می‌گذاریم. فشار در حالت دوم چند برابر حالت اول است؟",
+                  "steps": [
+                    "نیروی وزن در هر دو حالت ۲۰ نیوتن و ثابت است.",
+                    "حالت اول: P₁ = 20 / 0.02 = 1000 Pa.",
+                    "حالت دوم: P₂ = 20 / 0.01 = 2000 Pa ← دو برابر حالت اول."
+                  ],
+                  "finalAnswer": "۲ برابر",
+                  "commonTrap": "تصور اینکه با چرخاندن آجر وزنش هم تغییر می‌کند!"
+                }
+              ],
+              "guidedQuestions": [
+                {
+                  "id": "s8_g1",
+                  "subjectId": "science",
+                  "chapterId": "sci_ch8",
+                  "topicId": "sci_ch8_t1",
+                  "difficulty": "MEDIUM",
+                  "type": "CONCEPTUAL",
+                  "prompt": "سه ظرف با شکل‌های متفاوت (استوانه باریک، قیف پهن و ظرف کج) تا ارتفاع مساوی ۲۰ سانتی‌متر از آب پر شده‌اند. فشار آب در کف کدام ظرف بیشتر است؟",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "فشار در کف هر سه ظرف برابر است.",
+                      "misconceptionTypeIfSelected": null,
+                      "errorReason": null
+                    },
+                    {
+                      "id": "b",
+                      "text": "ظرف قیف پهن چون حجم آب بیشتری دارد.",
+                      "misconceptionTypeIfSelected": "CONCEPTUAL",
+                      "errorReason": "فشار مایع به حجم یا مساحت کف ظرف ربطی ندارد، بلکه فقط به عمق و چگالی مایع وابسته است!"
+                    },
+                    {
+                      "id": "c",
+                      "text": "استوانه باریک چون سطح کمتری دارد.",
+                      "misconceptionTypeIfSelected": "WRONG_METHOD",
+                      "errorReason": "فرمول P=F/A در اینجا با تغییر وزن آب متناسب با مساحت، در نهایت فقط به ارتفاع وابسته می‌شود."
+                    },
+                    {
+                      "id": "d",
+                      "text": "ظرف کج",
+                      "misconceptionTypeIfSelected": "CONCEPTUAL",
+                      "errorReason": "کج بودن دیواره در فشار نقطه‌ای کف تأثیری ندارد وقتی ارتفاع عمودی برابر است."
+                    }
+                  ],
+                  "correctOptionId": "a",
+                  "explanation": "در هر سه ظرف مایع یکسان (آب) و عمق عمودی یکسان (۲۰ سانتی‌متر) داریم؛ پس فشار در کف برابر است.",
+                  "stepByStepSolution": {
+                    "steps": [
+                      "فشار مایع = تابع چگالی مایع و عمق عمودی.",
+                      "هر دو در هر سه ظرف یکسان‌اند ← فشارها برابرند."
+                    ],
+                    "finalAnswer": "فشار در کف هر سه ظرف برابر است.",
+                    "keyRule": "پارادوکس هیدرواستاتیک: فشار مایع مستقل از شکل ظرف است."
+                  },
+                  "misconceptionTags": [
+                    "liquid_pressure_shape"
+                  ],
+                  "stepHints": [
+                    "فشار مایع به چه دو عاملی بستگی دارد؟"
+                  ],
+                  "relatedPracticeIds": [
+                    "s8_i1"
+                  ],
+                  "isDiagnostic": true
+                }
+              ],
+              "independentQuestions": [
+                {
+                  "id": "s8_i1",
+                  "subjectId": "science",
+                  "chapterId": "sci_ch8",
+                  "topicId": "sci_ch8_t1",
+                  "difficulty": "MEDIUM",
+                  "type": "SCIENCE_APPLICATION",
+                  "prompt": "شخصی به وزن ۶۰۰ نیوتن روی دو پا ایستاده است و مساحت کف هر دو کفش او روی هم ۰.۰۴ مترمربع است. فشار وارد از طرف او به زمین چند پاسکال است؟",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "۱۵۰۰۰ پاسکال",
+                      "misconceptionTypeIfSelected": null,
+                      "errorReason": null
+                    },
+                    {
+                      "id": "b",
+                      "text": "۲۴ پاسکال",
+                      "misconceptionTypeIfSelected": "WRONG_METHOD",
+                      "errorReason": "به جای تقسیم نیرو بر مساحت (P = F/A)، نیرو در مساحت ضرب شده است!"
+                    },
+                    {
+                      "id": "c",
+                      "text": "۳۰۰۰۰ پاسکال",
+                      "misconceptionTypeIfSelected": "MISREAD_PROMPT",
+                      "errorReason": "۳۰۰۰۰ پاسکال مربوط به ایستادن روی یک پا است؛ صورت سؤال مساحت هر دو کفش روی هم را ۰.۰۴ داده است."
+                    },
+                    {
+                      "id": "d",
+                      "text": "۱۵۰۰ پاسکال",
+                      "misconceptionTypeIfSelected": "COMPUTATIONAL",
+                      "errorReason": "600 / 0.04 = 60000 / 4 = 15000."
+                    }
+                  ],
+                  "correctOptionId": "a",
+                  "explanation": "P = 600 / 0.04 = 60000 / 4 = 15000 پاسکال.",
+                  "stepByStepSolution": {
+                    "steps": [
+                      "P = F / A = 600 / 0.04 = 15000 Pa"
+                    ],
+                    "finalAnswer": "۱۵۰۰۰ پاسکال",
+                    "keyRule": "P = F / A"
+                  },
+                  "misconceptionTags": [
+                    "solid_pressure_formula"
+                  ],
+                  "stepHints": [
+                    "صورت و مخرج کسر 600 / 0.04 را در ۱۰۰ ضرب کن."
+                  ],
+                  "relatedPracticeIds": [
+                    "s8_g1"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "sci_ch9",
+        "subjectId": "science",
+        "number": 9,
+        "title": "فصل ۹: ماشین‌ها",
+        "description": "ماشین‌های ساده، اهرم‌ها، قرقره‌ها، سطح شیب‌دار و مزیت مکانیکی (سرفصل رسمی)",
+        "topics": [
+          {
+            "id": "sci_ch9_t1",
+            "chapterId": "sci_ch9",
+            "subjectId": "science",
+            "title": "مزیت مکانیکی اهرم‌ها، قرقره و چرخ‌دنده‌ها",
+            "summary": "محاسبه مزیت مکانیکی واقعی و ایدئال و بازده ماشین‌ها (سرفصل رسمی فصل ۹)",
+            "targetQuestionCount": 50,
+            "isVerifiedFromTextbook": true,
+            "prerequisiteTopicIds": [
+              "sci_ch5_t1"
+            ],
+            "lesson": null
+          }
+        ]
+      },
+      {
+        "id": "sci_ch10",
+        "subjectId": "science",
+        "number": 10,
+        "title": "فصل ۱۰: نگاهی به فضا",
+        "description": "منظومه شمسی، سیارات درونی و بیرونی، ستارگان، کهکشان راه شیری (سرفصل رسمی)",
+        "topics": [
+          {
+            "id": "sci_ch10_t1",
+            "chapterId": "sci_ch10",
+            "subjectId": "science",
+            "title": "منظومه شمسی، سال نوری و شناخت کیهان",
+            "summary": "ویژگی سیاره‌ها، قمرها، سیارک‌ها و واحد سال نوری (سرفصل رسمی فصل ۱۰)",
+            "targetQuestionCount": 50,
+            "isVerifiedFromTextbook": true,
+            "prerequisiteTopicIds": [],
+            "lesson": null
+          }
+        ]
+      },
+      {
+        "id": "sci_ch11",
+        "subjectId": "science",
+        "number": 11,
+        "title": "فصل ۱۱: گوناگونی جانداران",
+        "description": "طبقه‌بندی جانداران، کلید شناسایی دوراهی، ویروس‌ها، باکتری‌ها، آغازیان و قارچ‌ها",
+        "topics": [
+          {
+            "id": "sci_ch11_t1",
+            "chapterId": "sci_ch11",
+            "subjectId": "science",
+            "title": "رده‌بندی جانداران، کلید دوراهی و ریزجانداران",
+            "summary": "مراتب رده‌بندی (سلسله تا گونه)، تفاوت یوکاریوت و پروکاریوت، ویروس، باکتری، آغازی و قارچ",
+            "targetQuestionCount": 50,
+            "isVerifiedFromTextbook": true,
+            "prerequisiteTopicIds": [],
+            "lesson": {
+              "id": "lesson_sci_ch11_t1",
+              "topicId": "sci_ch11_t1",
+              "objectives": [
+                "مرتب‌سازی سطوح رده‌بندی جانداران از سلسله تا گونه",
+                "تشخیص تفاوت باکتری‌ها (پروکاریوت) از آغازیان و قارچ‌ها (یوکاریوت)",
+                "درک علت غیرسلولی بودن ویروس‌ها و وابستگی آن‌ها به میزبان"
+              ],
+              "sections": [
+                {
+                  "heading": "۱. سطوح رده‌بندی و کلید دوراهی",
+                  "body": "دانشمندان جانداران را در ۷ سطح رده‌بندی می‌کنند: سلسله ← شاخه ← رده ← راسته ← تیره ← جنس ← گونه. هرچه به سمت «گونه» پایین‌تر بیاییم، شباهت جانداران بیشتر و تعدادشان کمتر می‌شود. اعضای یک گونه می‌توانند با هم زادوولد کرده و فرزندان زایایی تولید کنند.",
+                  "formulaOrRule": "سلسله (بیشترین تنوع) ← ... ← گونه (بیشترین شباهت)"
+                },
+                {
+                  "heading": "۲. ریزجانداران و ویروس‌ها",
+                  "body": "باکتری‌ها تک‌سلولی‌های بدون هسته مشخص (پروکاریوت) هستند. آغازیان و قارچ‌ها هسته مشخص (یوکاریوت) دارند. قارچ‌ها کلروفیل ندارند و فتوسنتز نمی‌کنند. ویروس‌ها ساختار سلولی ندارند و فقط درون سلول میزبان زنده فعالیت و تکثیر می‌کنند.",
+                  "formulaOrRule": "قارچ‌ها گیاه نیستند و غذاسازی نمی‌کنند (دگرپروردند)."
+                }
+              ],
+              "keyPoints": [
+                "باکتری‌ها پروکاریوتند، اما آغازیان (مثل آمیب، اوگلنا و جلبک‌ها) یوکاریوتند.",
+                "آنتی‌بیوتیک‌ها روی باکتری‌ها مؤثرند اما بر ویروس‌ها اثری ندارند!"
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex_s11_1",
+                  "title": "تشخیص قرابت جانداران از روی رده‌بندی",
+                  "problem": "شیر و ببر در یک «جنس» (Panthera) هستند، اما شیر و گربه خانگی در یک «تیره» مشترک قرار دارند. کدام دو جاندار شباهت بیشتری دارند؟",
+                  "steps": [
+                    "ترتیب سطوح: تیره ← جنس ← گونه.",
+                    "جنس سطح پایین‌تری نسبت به تیره است، بنابراین شباهت شیر و ببر بیشتر از شیر و گربه خانگی است."
+                  ],
+                  "finalAnswer": "شیر و ببر",
+                  "commonTrap": "اشتباه گرفتن ترتیب «رده»، «راسته»، «تیره» و «جنس»."
+                }
+              ],
+              "guidedQuestions": [
+                {
+                  "id": "s11_g1",
+                  "subjectId": "science",
+                  "chapterId": "sci_ch11",
+                  "topicId": "sci_ch11_t1",
+                  "difficulty": "EASY",
+                  "type": "CONCEPTUAL",
+                  "prompt": "کدام ویژگی باعث می‌شود قارچ‌ها در سلسله گیاهان قرار نگیرند؟",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "نداشتن کلروفیل (سبزینه) و ناتوانی در فتوسنتز",
+                      "misconceptionTypeIfSelected": null,
+                      "errorReason": null
+                    },
+                    {
+                      "id": "b",
+                      "text": "نداشتن هسته در سلول",
+                      "misconceptionTypeIfSelected": "CONCEPTUAL",
+                      "errorReason": "سلول‌های قارچ هسته واقعی (یوکاریوت) دارند."
+                    },
+                    {
+                      "id": "c",
+                      "text": "نداشتن دیواره سلولی",
+                      "misconceptionTypeIfSelected": "CONCEPTUAL",
+                      "errorReason": "قارچ‌ها دیواره سلولی دارند (اما جنسش با گیاهان فرق دارد)."
+                    },
+                    {
+                      "id": "d",
+                      "text": "تک‌سلولی بودن همه قارچ‌ها",
+                      "misconceptionTypeIfSelected": "CONCEPTUAL",
+                      "errorReason": "بسیاری از قارچ‌ها مثل قارچ چتری پرسلولی هستند."
+                    }
+                  ],
+                  "correctOptionId": "a",
+                  "explanation": "گیاهان با کلروفیل فتوسنتز می‌کنند (تولیدکننده‌اند)، اما قارچ‌ها کلروفیل ندارند و تغذیه جذب‌کنندگی دارند.",
+                  "stepByStepSolution": {
+                    "steps": [
+                      "تفاوت اصلی تغذیه‌ای: گیاهان فتوسنتزکننده و قارچ‌ها مصرف‌کننده/تجزیه‌کننده‌اند."
+                    ],
+                    "finalAnswer": "نداشتن کلروفیل و ناتوانی در فتوسنتز",
+                    "keyRule": "قارچ = یوکاریوت بدون کلروفیل"
+                  },
+                  "misconceptionTags": [
+                    "fungi_vs_plants"
+                  ],
+                  "stepHints": [
+                    "آیا قارچ می‌تواند مثل گیاه سبز نور خورشید را به غذا تبدیل کند؟"
+                  ],
+                  "relatedPracticeIds": [
+                    "s11_i1"
+                  ],
+                  "isDiagnostic": true
+                }
+              ],
+              "independentQuestions": [
+                {
+                  "id": "s11_i1",
+                  "subjectId": "science",
+                  "chapterId": "sci_ch11",
+                  "topicId": "sci_ch11_t1",
+                  "difficulty": "MEDIUM",
+                  "type": "CONCEPTUAL",
+                  "prompt": "چرا مصرف آنتی‌بیوتیک برای درمان سرماخوردگی ویروسی بی‌فایده است؟",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "زیرا آنتی‌بیوتیک فقط به ساختار سلولی باکتری‌ها آسیب می‌زند و ویروس ساختار سلولی ندارد.",
+                      "misconceptionTypeIfSelected": null,
+                      "errorReason": null
+                    },
+                    {
+                      "id": "b",
+                      "text": "زیرا ویروس‌ها فقط در گیاهان زندگی می‌کنند.",
+                      "misconceptionTypeIfSelected": "CONCEPTUAL",
+                      "errorReason": "ویروس‌ها انگل جانوران، گیاهان و حتی باکتری‌ها هم هستند."
+                    },
+                    {
+                      "id": "c",
+                      "text": "زیرا ویروس‌ها خودشان آنتی‌بیوتیک می‌سازند.",
+                      "misconceptionTypeIfSelected": "CONCEPTUAL",
+                      "errorReason": "برخی قارچ‌ها (مثل پنی‌سیلیوم) و باکتری‌ها آنتی‌بیوتیک می‌سازند نه ویروس‌ها."
+                    },
+                    {
+                      "id": "d",
+                      "text": "زیرا ویروس‌ها اندازه‌ای بزرگ‌تر از باکتری‌ها دارند.",
+                      "misconceptionTypeIfSelected": "CONCEPTUAL",
+                      "errorReason": "ویروس‌ها بسیار کوچک‌تر از باکتری‌ها هستند."
+                    }
+                  ],
+                  "correctOptionId": "a",
+                  "explanation": "آنتی‌بیوتیک‌ها دیواره یا فرآیندهای سلولی باکتری‌ها را هدف می‌گیرند که در ویروس‌های غیرسلولی وجود ندارد.",
+                  "stepByStepSolution": {
+                    "steps": [
+                      "ویروس ساختار سلولی ندارد ← آنتی‌بیوتیک روی آن بی‌اثر است."
+                    ],
+                    "finalAnswer": "ویروس ساختار سلولی ندارد.",
+                    "keyRule": "آنتی‌بیوتیک ضد باکتری است، نه ضد ویروس."
+                  },
+                  "misconceptionTags": [
+                    "virus_vs_bacteria"
+                  ],
+                  "stepHints": [
+                    "تفاوت ساختاری ویروس و باکتری چیست؟"
+                  ],
+                  "relatedPracticeIds": [
+                    "s11_g1"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "sci_ch12",
+        "subjectId": "science",
+        "number": 12,
+        "title": "فصل ۱۲: دنیای گیاهان",
+        "description": "گیاهان بدون دانه، بازدانگان و نهان‌دانگان، آوندها و تولیدمثل گیاهان (سرفصل رسمی)",
+        "topics": [
+          {
+            "id": "sci_ch12_t1",
+            "chapterId": "sci_ch12",
+            "subjectId": "science",
+            "title": "خزه‌ها، سرخس‌ها، بازدانگان و نهان‌دانگان",
+            "summary": "تقسیم‌بندی گیاهان آوندی و بدون آوند و تک‌لپه و دولپه (سرفصل رسمی فصل ۱۲)",
+            "targetQuestionCount": 50,
+            "isVerifiedFromTextbook": true,
+            "prerequisiteTopicIds": [
+              "sci_ch11_t1"
+            ],
+            "lesson": null
+          }
+        ]
+      },
+      {
+        "id": "sci_ch13",
+        "subjectId": "science",
+        "number": 13,
+        "title": "فصل ۱۳: جانوران بی‌مهره",
+        "description": "اسفنج‌ها، کیسه‌تنان، کرم‌ها، نرم‌تنان، بندپایان و خارپوستان (سرفصل رسمی)",
+        "topics": [
+          {
+            "id": "sci_ch13_t1",
+            "chapterId": "sci_ch13",
+            "subjectId": "science",
+            "title": "گروه‌های اصلی بی‌مهرگان",
+            "summary": "ویژگی‌ها و نقش زیست‌محیطی شاخه‌های بی‌مهره (سرفصل رسمی فصل ۱۳)",
+            "targetQuestionCount": 50,
+            "isVerifiedFromTextbook": true,
+            "prerequisiteTopicIds": [
+              "sci_ch11_t1"
+            ],
+            "lesson": null
+          }
+        ]
+      },
+      {
+        "id": "sci_ch14",
+        "subjectId": "science",
+        "number": 14,
+        "title": "فصل ۱۴: جانوران مهره‌دار",
+        "description": "ماهی‌ها، دوزیستان، خزندگان، پرندگان و پستانداران (سرفصل رسمی)",
+        "topics": [
+          {
+            "id": "sci_ch14_t1",
+            "chapterId": "sci_ch14",
+            "subjectId": "science",
+            "title": "پنج رده مهره‌داران و سازگاری‌های زیستی",
+            "summary": "خونسرد و خونگرم، نوع تنفس و قلب در مهره‌داران (سرفصل رسمی فصل ۱۴)",
+            "targetQuestionCount": 50,
+            "isVerifiedFromTextbook": true,
+            "prerequisiteTopicIds": [
+              "sci_ch11_t1"
+            ],
+            "lesson": null
+          }
+        ]
+      },
+      {
+        "id": "sci_ch15",
+        "subjectId": "science",
+        "number": 15,
+        "title": "فصل ۱۵: باهم زیستن",
+        "description": "بوم‌سازگان (اکوسیستم)، زنجیره غذایی، روابط هم‌زیستی و حفظ محیط زیست (سرفصل رسمی)",
+        "topics": [
+          {
+            "id": "sci_ch15_t1",
+            "chapterId": "sci_ch15",
+            "subjectId": "science",
+            "title": "روابط تغذیه‌ای، هم‌زیستی و پایداری اکوسیستم",
+            "summary": "تولیدکننده، مصرف‌کننده، تجزیه‌کننده و هم‌یاری، هم‌سفرگی و انگلی (سرفصل رسمی فصل ۱۵)",
+            "targetQuestionCount": 50,
+            "isVerifiedFromTextbook": true,
+            "prerequisiteTopicIds": [
+              "sci_ch11_t1"
+            ],
+            "lesson": null
+          }
+        ]
+      }
+    ]
+  }
+}

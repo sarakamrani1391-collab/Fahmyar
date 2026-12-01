@@ -1,0 +1,684 @@
+{
+  "versionCode": 1,
+  "subject": {
+    "id": "persian",
+    "title": "فارسی نهم",
+    "subtitle": "ستایش + ۶ فصل رسمی | دستور زبان، آرایه‌های ادبی، املا، واژگان و درک مطلب",
+    "accentColorHex": 4289219164,
+    "iconKey": "persian",
+    "textbookReference": "کتاب رسمی فارسی پایه نهم (chap.sch.ir)",
+    "chapters": [
+      {
+        "id": "fa_ch1",
+        "subjectId": "persian",
+        "number": 1,
+        "title": "ستایش و فصل ۱: زیبایی آفرینش",
+        "description": "ستایش (به نام خداوند جان و خرد)، درس ۱: آفرینش همه تنبیه خداوند دل است، درس ۲: عجایب صنع حق تعالی",
+        "topics": [
+          {
+            "id": "fa_ch1_t1",
+            "chapterId": "fa_ch1",
+            "subjectId": "persian",
+            "title": "درس ۱: آفرینش همه تنبیه خداوند دل است (دستور و آرایه‌ها)",
+            "summary": "مفهوم بیت‌ها، آرایه‌های تشبیه و تشخیص و کنایه، واژگان هم‌آوا و جمله‌های چهار جزئی",
+            "targetQuestionCount": 50,
+            "isVerifiedFromTextbook": true,
+            "prerequisiteTopicIds": [],
+            "lesson": {
+              "id": "lesson_fa_ch1_t1",
+              "topicId": "fa_ch1_t1",
+              "objectives": [
+                "درک مفهوم کلیدی شعر سعدی درباره نشانه بودن پدیده‌های هستی",
+                "تشخیص آرایه‌های تشخیص (جان‌بخشی)، تشبیه و جناس و تناسب",
+                "شناخت اجزای جمله (نهاد، مفعول، متمم، مسند، فعل)"
+              ],
+              "sections": [
+                {
+                  "heading": "۱. آرایه‌های ادبی کلیدی درس اول",
+                  "body": "در شعرهای فصل زیبایی آفرینش، شاعران برای توصیف شکوه طبیعت از تشبیه (مانند کردن چیزی به چیز دیگر)، تشخیص (نسبت دادن رفتار انسانی به اشیا و پدیده‌های طبیعت) و مراعات نظیر (آوردن واژه‌های هم‌خانواده معنایی مثل ابر، باد، مه، خورشید) بهره می‌برند.",
+                  "formulaOrRule": "تشخیص: نسبت دادن صفت یا کنش انسانی به غیرانسان (مثلاً: برگ‌ها به تسبیح ایستاده‌اند)"
+                },
+                {
+                  "heading": "۲. دستور زبان پایه نهم: وابسته و هسته / اجزای جمله",
+                  "body": "فعل‌های اسنادی (است، بود، شد، گشت، گردید) به جای مفعول، «مسند» می‌گیرند؛ مانند: «آسمان آبی است» که «آبی» مسند است. اما فعل‌های گذرا مفعول (همراه با «را»ی نشانه یا قابلیت گرفتن آن) می‌پذیرند.",
+                  "formulaOrRule": "نهاد + مسند + فعل اسنادی   |   نهاد + مفعول + فعل گذرا"
+                }
+              ],
+              "keyPoints": [
+                "تفاوت مهم: «سراسر» قید است نه صفت! و «برگ درختان سبز» دارای دو مضاف‌الیه و صفت است.",
+                "در «برگ درختان سبز در نظر هوشیار / هر ورقش دفتری‌ست معرفت کردگار»، دفتر به برگ تشبیه شده است.",
+                "املای واژه‌های هم‌آوا: «صُنع» (آفرینش)، «تَنبیه» (بیدار کردن و آگاه ساختن در متن سعدی، نه مجازات امروز)."
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex_fa1_1",
+                  "title": "تشخیص مسند از مفعول و قید",
+                  "problem": "در جمله «ابر و باد و مه و خورشید در کارند تا تو نانی به کف آری»، نقش واژه «نانی» چیست؟",
+                  "steps": [
+                    "فعل جمله «به کف آری» (به دست آوری) از نوع گذرا به مفعول است.",
+                    "می‌توانیم بپرسیم: چه چیزی را به دست آوری؟ پاسخ: «نانی».",
+                    "بنابراین «نانی» مفعول جمله است (هرچند نشانه «را» به دلیل نکره بودن حذف شده)."
+                  ],
+                  "finalAnswer": "مفعول",
+                  "commonTrap": "ندیدن «را» و گمان کردن اینکه حتماً اگر «را» نباشد مفعول نیست!"
+                }
+              ],
+              "guidedQuestions": [
+                {
+                  "id": "fa1_g1",
+                  "subjectId": "persian",
+                  "chapterId": "fa_ch1",
+                  "topicId": "fa_ch1_t1",
+                  "difficulty": "EASY",
+                  "type": "VOCABULARY_MEANING",
+                  "prompt": "در مصراع «آفرینش همه تنبیه خداوندِ دل است»، واژه «تنبیه» در ادبیات کهن چه معنایی دارد؟",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "آگاه کردن و بیدار ساختن",
+                      "misconceptionTypeIfSelected": null,
+                      "errorReason": null
+                    },
+                    {
+                      "id": "b",
+                      "text": "مجازات و جریمه کردن",
+                      "misconceptionTypeIfSelected": "VOCABULARY_GAP",
+                      "errorReason": "«تنبیه» در کاربرد امروزی به معنی مجازات است، اما در نثر و نظم کهن به معنی آگاهاندن و بیدار کردن است."
+                    },
+                    {
+                      "id": "c",
+                      "text": "توصیف زیبایی ظاهری",
+                      "misconceptionTypeIfSelected": "VOCABULARY_GAP",
+                      "errorReason": "ریشه «نَبَهَ» به معنی بیداری و هوشیاری است."
+                    },
+                    {
+                      "id": "d",
+                      "text": "آفرینش جدید",
+                      "misconceptionTypeIfSelected": "CONCEPTUAL",
+                      "errorReason": "خود واژه آفرینش پیش از آن در مصراع آمده است."
+                    }
+                  ],
+                  "correctOptionId": "a",
+                  "explanation": "سعدی می‌گوید سراسر آفرینش برای بیدار کردن و آگاه ساختن صاحبان دل و اندیشه است.",
+                  "stepByStepSolution": {
+                    "steps": [
+                      "معنای قدیمی تنبیه = بیدار کردن و هشدار دادن؛ خداوند دل = صاحب دل و بصیرت."
+                    ],
+                    "finalAnswer": "آگاه کردن و بیدار ساختن",
+                    "keyRule": "در خوانش متون کهن، به تغییر معنای تاریخی واژگان دقت کن."
+                  },
+                  "misconceptionTags": [
+                    "classical_vocabulary"
+                  ],
+                  "stepHints": [
+                    "تفاوت معنای قدیمی و امروزی کلمه تنبیه را یادت بیاور."
+                  ],
+                  "relatedPracticeIds": [
+                    "fa1_i1"
+                  ],
+                  "isDiagnostic": true
+                }
+              ],
+              "independentQuestions": [
+                {
+                  "id": "fa1_i1",
+                  "subjectId": "persian",
+                  "chapterId": "fa_ch1",
+                  "topicId": "fa_ch1_t1",
+                  "difficulty": "MEDIUM",
+                  "type": "LITERARY_DEVICES",
+                  "prompt": "در کدام گزینه آرایه «تشخیص» (جان‌بخشی) به کار رفته است؟",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "برگ درختان سبز به شکرانه نعمت حق زبان گشوده‌اند.",
+                      "misconceptionTypeIfSelected": null,
+                      "errorReason": null
+                    },
+                    {
+                      "id": "b",
+                      "text": "ابر و باد و مه و خورشید در آسمان هستند.",
+                      "misconceptionTypeIfSelected": "CONCEPTUAL",
+                      "errorReason": "این جمله خبری ساده است و ویژگی انسانی به عناصر طبیعت نداده."
+                    },
+                    {
+                      "id": "c",
+                      "text": "هر ورقش چون دفتری پرمعناست.",
+                      "misconceptionTypeIfSelected": "RULE_APPLICATION",
+                      "errorReason": "این آرایه تشبیه است (برگ مانند دفتر است)، نه تشخیص."
+                    },
+                    {
+                      "id": "d",
+                      "text": "همه ذرات جهان مخلوق پروردگارند.",
+                      "misconceptionTypeIfSelected": "CONCEPTUAL",
+                      "errorReason": "جمله مستقیم است و جان‌بخشی ادبی ندارد."
+                    }
+                  ],
+                  "correctOptionId": "a",
+                  "explanation": "«زبان گشودن و شکرگزاری کردن» ویژگی انسان است که به برگ درختان نسبت داده شده؛ پس آرایه تشخیص دارد.",
+                  "stepByStepSolution": {
+                    "steps": [
+                      "نسبت دادن «زبان گشودن» به برگ درختان ← تشخیص."
+                    ],
+                    "finalAnswer": "برگ درختان سبز به شکرانه نعمت حق زبان گشوده‌اند.",
+                    "keyRule": "تشخیص = کنش انسانی برای غیرانسان"
+                  },
+                  "misconceptionTags": [
+                    "literary_personification"
+                  ],
+                  "stepHints": [
+                    "در کدام گزینه پدیده غیرانسان کار انسان را انجام می‌دهد؟"
+                  ],
+                  "relatedPracticeIds": [
+                    "fa1_i2"
+                  ]
+                },
+                {
+                  "id": "fa1_i2",
+                  "subjectId": "persian",
+                  "chapterId": "fa_ch1",
+                  "topicId": "fa_ch1_t1",
+                  "difficulty": "MEDIUM",
+                  "type": "SPELLING",
+                  "prompt": "در کدام جمله غلط املایی وجود دارد؟",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "از تفرج در بوستان‌های خرم حظّ فراوان بردیم.",
+                      "misconceptionTypeIfSelected": "VOCABULARY_GAP",
+                      "errorReason": "املای «تفرج»، «خرم» و «حظّ» (بهره) همگی درست است."
+                    },
+                    {
+                      "id": "b",
+                      "text": "انسان هوشیار در اسرار صنع الهی تامل می‌کند.",
+                      "misconceptionTypeIfSelected": "VOCABULARY_GAP",
+                      "errorReason": "اسرار و صنع و تامل املای درستی دارند."
+                    },
+                    {
+                      "id": "c",
+                      "text": "خداوند حکیم، خالق کلّ کاینات و مظهر رحمت است.",
+                      "misconceptionTypeIfSelected": "VOCABULARY_GAP",
+                      "errorReason": "همه واژه‌ها درست نوشته شده‌اند."
+                    },
+                    {
+                      "id": "d",
+                      "text": "دانشمند با دقت در غوامض هستی به حقایق پی برد که نباید به غفلت بگذرد و هرگز از صپاسگزاری باز نایستد.",
+                      "misconceptionTypeIfSelected": null,
+                      "errorReason": null
+                    }
+                  ],
+                  "correctOptionId": "d",
+                  "explanation": "واژه «سپاسگزاری» با حرف «س» نوشته می‌شود نه «ص»؛ بنابراین «صپاسگزاری» غلط املایی دارد.",
+                  "stepByStepSolution": {
+                    "steps": [
+                      "«سپاسگزاری» یک واژه فارسی با «س» است نه «ص»."
+                    ],
+                    "finalAnswer": "صپاسگزاری (غلط) ← سپاسگزاری (صحیح)",
+                    "keyRule": "حروف خاص عربی (ص، ض، ط، ظ، ع، غ، ح، ث، ذ، ق) معمولاً در واژه‌های اصیل فارسی نمی‌آیند."
+                  },
+                  "misconceptionTags": [
+                    "persian_spelling"
+                  ],
+                  "stepHints": [
+                    "واژه «سپاسگزاری» را در گزینه چهارم با دقت بخوان."
+                  ],
+                  "relatedPracticeIds": [
+                    "fa1_g1"
+                  ]
+                },
+                {
+                  "id": "fa1_i3",
+                  "subjectId": "persian",
+                  "chapterId": "fa_ch1",
+                  "topicId": "fa_ch1_t1",
+                  "difficulty": "HARD",
+                  "type": "GRAMMAR",
+                  "prompt": "در جمله «هوای بهاری امروز بسیار دل‌پذیر گشت»، نقش واژه‌های «امروز» و «دل‌پذیر» به ترتیب چیست؟",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "قید زمان و مسند",
+                      "misconceptionTypeIfSelected": null,
+                      "errorReason": null
+                    },
+                    {
+                      "id": "b",
+                      "text": "نهاد و مفعول",
+                      "misconceptionTypeIfSelected": "RULE_APPLICATION",
+                      "errorReason": "فعل «گشت» (معادل شد) اسنادی است و مفعول نمی‌گیرد؛ نهاد جمله «هوای بهاری» است."
+                    },
+                    {
+                      "id": "c",
+                      "text": "متمم و مسند",
+                      "misconceptionTypeIfSelected": "RULE_APPLICATION",
+                      "errorReason": "«امروز» حرف اضافه ندارد که متمم باشد؛ قید زمان است."
+                    },
+                    {
+                      "id": "d",
+                      "text": "صفت و مفعول",
+                      "misconceptionTypeIfSelected": "RULE_APPLICATION",
+                      "errorReason": "«دل‌پذیر» پس از فعل اسنادی «گشت» قرار گرفته پس نقش مسند دارد."
+                    }
+                  ],
+                  "correctOptionId": "a",
+                  "explanation": "«امروز» زمان وقوع را نشان می‌دهد (قید زمان) و «دل‌پذیر» حالت نهاد را پیش از فعل اسنادی «گشت» بیان می‌کند (مسند).",
+                  "stepByStepSolution": {
+                    "steps": [
+                      "هوای بهاری: نهاد",
+                      "امروز: قید زمان",
+                      "بسیار: قید مقدار",
+                      "دل‌پذیر: مسند",
+                      "گشت: فعل اسنادی"
+                    ],
+                    "finalAnswer": "قید زمان و مسند",
+                    "keyRule": "افعال اسنادی (است، بود، شد، گشت، گردید) مسند می‌گیرند."
+                  },
+                  "misconceptionTags": [
+                    "persian_syntax_mosnad"
+                  ],
+                  "stepHints": [
+                    "فعل «گشت» اسنادی است یا گذرا؟"
+                  ],
+                  "relatedPracticeIds": [
+                    "fa1_i1"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "fa_ch2",
+        "subjectId": "persian",
+        "number": 2,
+        "title": "فصل ۲: شکفتن (دروس ۳ و ۴ و درس آزاد ۵)",
+        "description": "درس ۳: مثل آیینه (کار و شایستگی)، درس ۴: همنشین، درس ۵: ادبیات بومی ۱",
+        "topics": [
+          {
+            "id": "fa_ch2_t1",
+            "chapterId": "fa_ch2",
+            "subjectId": "persian",
+            "title": "درس ۳: مثل آیینه (کار و شایستگی) و ساخت واژه",
+            "summary": "واژگان، پیام متن و تفاوت کلمات ساده، مشتق و مرکب",
+            "targetQuestionCount": 50,
+            "isVerifiedFromTextbook": true,
+            "prerequisiteTopicIds": [
+              "fa_ch1_t1"
+            ],
+            "lesson": {
+              "id": "lesson_fa_ch2_t1",
+              "topicId": "fa_ch2_t1",
+              "objectives": [
+                "تشخیص ساختمان واژه (ساده، مشتق، مرکب، مشتق‌مرکب)",
+                "درک مفهوم تلاش و شایستگی در درس مثل آیینه"
+              ],
+              "sections": [
+                {
+                  "heading": "۱. ساختمان واژه",
+                  "body": "واژه ساده تنها یک تکواژ مستقل دارد (مثل: آیینه، کار). واژه مشتق از یک بن/واژه + یک یا چند وند ساخته می‌شود (مثل: شایستگی = شایسته + گی). واژه مرکب از ترکیب دو یا چند واژه مستقل است (مثل: جوانمرد = جوان + مرد).",
+                  "formulaOrRule": "ساده = ۱ واژه | مشتق = واژه + وند | مرکب = واژه + واژه"
+                }
+              ],
+              "keyPoints": [
+                "نشانه‌های جمع (ها، ان)، علامت‌های فعل و «تر/ترین» ساختمان واژه را تغییر نمی‌دهند!"
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex_fa2_1",
+                  "title": "تشخیص ساختمان واژه دانشمند و دانش‌آموز",
+                  "problem": "ساختمان «دانشمند» و «دانش‌آموز» چه تفاوتی دارند؟",
+                  "steps": [
+                    "«دانشمند» از دانش (واژه) + مند (پسوند) ساخته شده ← مشتق (در صورت درنظر گرفتن بن دان + ش + مند باز هم مشتق است).",
+                    "«دانش‌آموز» از دو بن/واژه مستقل «دانش» و «آموز» (بن مضارع آموختن) ساخته شده ← مرکب (مشتق‌مرکب)."
+                  ],
+                  "finalAnswer": "دانشمند: مشتق | دانش‌آموز: مرکب (یا مشتق‌مرکب)",
+                  "commonTrap": "گمان کردن اینکه پسوند «مند» یک کلمه مستقل است!"
+                }
+              ],
+              "guidedQuestions": [
+                {
+                  "id": "fa2_g1",
+                  "subjectId": "persian",
+                  "chapterId": "fa_ch2",
+                  "topicId": "fa_ch2_t1",
+                  "difficulty": "MEDIUM",
+                  "type": "GRAMMAR",
+                  "prompt": "ساختمان واژه «کتابخانه» کدام است؟",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "مرکب (کتاب + خانه)",
+                      "misconceptionTypeIfSelected": null,
+                      "errorReason": null
+                    },
+                    {
+                      "id": "b",
+                      "text": "مشتق",
+                      "misconceptionTypeIfSelected": "CONCEPTUAL",
+                      "errorReason": "«خانه» یک واژه مستقل است نه پسوند! ترکیب دو واژه مستقل مرکب می‌شود."
+                    },
+                    {
+                      "id": "c",
+                      "text": "ساده",
+                      "misconceptionTypeIfSelected": "CONCEPTUAL",
+                      "errorReason": "این واژه دو جزء معنادار دارد."
+                    },
+                    {
+                      "id": "d",
+                      "text": "فعل",
+                      "misconceptionTypeIfSelected": "RULE_APPLICATION",
+                      "errorReason": "کتابخانه اسم مکان است نه فعل."
+                    }
+                  ],
+                  "correctOptionId": "a",
+                  "explanation": "از ترکیب دو اسم مستقل «کتاب» و «خانه» ساخته شده پس مرکب است.",
+                  "stepByStepSolution": {
+                    "steps": [
+                      "کتاب (مستقل) + خانه (مستقل) = مرکب."
+                    ],
+                    "finalAnswer": "مرکب",
+                    "keyRule": "اگر هر دو بخش به‌تنهایی معنی مستقل داشته باشند، واژه مرکب است."
+                  },
+                  "misconceptionTags": [
+                    "word_structure"
+                  ],
+                  "stepHints": [
+                    "آیا «خانه» به تنهایی یک کلمه کامل است یا پسوند؟"
+                  ],
+                  "relatedPracticeIds": [
+                    "fa2_i1"
+                  ],
+                  "isDiagnostic": true
+                }
+              ],
+              "independentQuestions": [
+                {
+                  "id": "fa2_i1",
+                  "subjectId": "persian",
+                  "chapterId": "fa_ch2",
+                  "topicId": "fa_ch2_t1",
+                  "difficulty": "MEDIUM",
+                  "type": "GRAMMAR",
+                  "prompt": "ساختمان واژه «درختان» کدام است؟",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "ساده",
+                      "misconceptionTypeIfSelected": null,
+                      "errorReason": null
+                    },
+                    {
+                      "id": "b",
+                      "text": "مشتق",
+                      "misconceptionTypeIfSelected": "RULE_APPLICATION",
+                      "errorReason": "نشانه جمع «ان» و «ها» وند واژه‌ساز نیست و کلمه را مشتق نمی‌کند!"
+                    },
+                    {
+                      "id": "c",
+                      "text": "مرکب",
+                      "misconceptionTypeIfSelected": "CONCEPTUAL",
+                      "errorReason": "«ان» کلمه مستقل نیست."
+                    },
+                    {
+                      "id": "d",
+                      "text": "مشتق‌مرکب",
+                      "misconceptionTypeIfSelected": "CONCEPTUAL",
+                      "errorReason": "تنها یک واژه ساده + علامت جمع داریم."
+                    }
+                  ],
+                  "correctOptionId": "a",
+                  "explanation": "نشانه‌های جمع «ها» و «ان» واژه جدید نمی‌سازند؛ بنابراین «درختان» همچنان ساده است.",
+                  "stepByStepSolution": {
+                    "steps": [
+                      "«ان» علامت جمع است و در تعیین ساختمان واژه نادیده گرفته می‌شود."
+                    ],
+                    "finalAnswer": "ساده",
+                    "keyRule": "نشانه‌های جمع و تر/ترین ساختمان واژه را تغییر نمی‌دهند."
+                  },
+                  "misconceptionTags": [
+                    "word_structure"
+                  ],
+                  "stepHints": [
+                    "«ان» پسوند واژه‌ساز است یا علامت جمع؟"
+                  ],
+                  "relatedPracticeIds": [
+                    "fa2_g1"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "fa_ch3",
+        "subjectId": "persian",
+        "number": 3,
+        "title": "فصل ۳: سبک زندگی (دروس ۶ تا ۸)",
+        "description": "درس ۶: آداب زندگانی، درس ۷: پرتو امید، درس ۸: هم‌زیستی با مام میهن",
+        "topics": [
+          {
+            "id": "fa_ch3_t1",
+            "chapterId": "fa_ch3",
+            "subjectId": "persian",
+            "title": "درس ۶: آداب زندگانی (سخن‌وری، ادب و آرایه‌های نثر)",
+            "summary": "آیین سخن گفتن در قابوس‌نامه و گلستان، کنایه و جناس (سرفصل رسمی فصل ۳)",
+            "targetQuestionCount": 50,
+            "isVerifiedFromTextbook": true,
+            "prerequisiteTopicIds": [
+              "fa_ch1_t1"
+            ],
+            "lesson": null
+          }
+        ]
+      },
+      {
+        "id": "fa_ch4",
+        "subjectId": "persian",
+        "number": 4,
+        "title": "فصل ۴: نام‌ها و یادها (دروس ۹ تا ۱۱)",
+        "description": "درس ۹: راز موفقیت، درس ۱۰: آرشی دیگر، درس ۱۱: زن پارسا",
+        "topics": [
+          {
+            "id": "fa_ch4_t1",
+            "chapterId": "fa_ch4",
+            "subjectId": "persian",
+            "title": "درس ۱۰: آرشی دیگر (شعر حماسی، اغراق و تلمیح)",
+            "summary": "شناخت ادبیات حماسی و آرایه‌های تلمیح و اغراق (سرفصل رسمی فصل ۴)",
+            "targetQuestionCount": 50,
+            "isVerifiedFromTextbook": true,
+            "prerequisiteTopicIds": [
+              "fa_ch1_t1"
+            ],
+            "lesson": null
+          }
+        ]
+      },
+      {
+        "id": "fa_ch5",
+        "subjectId": "persian",
+        "number": 5,
+        "title": "فصل ۵: اسلام و انقلاب اسلامی (دروس ۱۲ تا ۱۵)",
+        "description": "درس ۱۲: پیام‌آور رحمت، درس ۱۳: آشنای غریبان، درس ۱۴: پیدای پنهان، درس ۱۵: درس آزاد ۲",
+        "topics": [
+          {
+            "id": "fa_ch5_t1",
+            "chapterId": "fa_ch5",
+            "subjectId": "persian",
+            "title": "درس ۱۲: پیام‌آور رحمت و سیرت سلمان",
+            "summary": "تحلیل متن دینی و تاریخی و واج‌آرایی (سرفصل رسمی فصل ۵)",
+            "targetQuestionCount": 50,
+            "isVerifiedFromTextbook": true,
+            "prerequisiteTopicIds": [],
+            "lesson": null
+          }
+        ]
+      },
+      {
+        "id": "fa_ch6",
+        "subjectId": "persian",
+        "number": 6,
+        "title": "فصل ۶: ادبیات جهان (دروس ۱۶ و ۱۷)",
+        "description": "درس ۱۶: آرزو، درس ۱۷: شازده کوچولو",
+        "topics": [
+          {
+            "id": "fa_ch6_t1",
+            "chapterId": "fa_ch6",
+            "subjectId": "persian",
+            "title": "درس ۱۷: شازده کوچولو (ادبیات داستانی و نمادپردازی)",
+            "summary": "مفهوم «اهلی کردن»، مسئولیت‌پذیری و درک مطلب داستانی",
+            "targetQuestionCount": 50,
+            "isVerifiedFromTextbook": true,
+            "prerequisiteTopicIds": [
+              "fa_ch1_t1"
+            ],
+            "lesson": {
+              "id": "lesson_fa_ch6_t1",
+              "topicId": "fa_ch6_t1",
+              "objectives": [
+                "درک مفهوم کلیدی «اهلی کردن» و پیوند عاطفی در داستان شازده کوچولو",
+                "تحلیل نمادها در گفت‌وگوی روباه و شازده کوچولو"
+              ],
+              "sections": [
+                {
+                  "heading": "۱. پیام داستان شازده کوچولو",
+                  "body": "روباه به شازده کوچولو می‌آموزد که «اهلی کردن» یعنی «علاقه‌مند ساختن و پیوند ایجاد کردن». تنها با چشم دل می‌توان حقیقت را دید، زیرا آنچه اصل است از دیده پنهان می‌ماند.",
+                  "formulaOrRule": "تو تا ابد مسئول کسی هستی که اهلی‌اش کرده‌ای."
+                }
+              ],
+              "keyPoints": [
+                "نویسنده شازده کوچولو «آنتوان دو سنت‌اگزوپری» و مترجم بخش معروف کتاب فارسی نهم از متون ادبی جهان است.",
+                "منظور از «چشم دل» بینش و درک درونی و عاطفی است نه نگاه سطحی."
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex_fa6_1",
+                  "title": "تحلیل جمله معروف روباه",
+                  "problem": "منظور روباه از «تنها با دل است که می‌توان خوب دید» چیست؟",
+                  "steps": [
+                    "چشم ظاهر فقط شکل بیرونی چیزها (مثلاً یک گل سرخ معمولی) را می‌بیند.",
+                    "ارزش واقعی افراد و پدیده‌ها به خاطر وقت و عشقی است که برایشان می‌گذاریم که تنها با دل و احساس درک می‌شود."
+                  ],
+                  "finalAnswer": "ارزش واقعی روابط و اشیا را با احساس و درک عمیق درونی می‌فهمیم، نه با ظاهر.",
+                  "commonTrap": "برداشت تحت‌اللفظی از عبارت «چشم دل»."
+                }
+              ],
+              "guidedQuestions": [
+                {
+                  "id": "fa6_g1",
+                  "subjectId": "persian",
+                  "chapterId": "fa_ch6",
+                  "topicId": "fa_ch6_t1",
+                  "difficulty": "EASY",
+                  "type": "READING_COMPREHENSION",
+                  "prompt": "در درس «شازده کوچولو»، واژه «اهلی کردن» از زبان روباه به چه معناست؟",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "علاقه‌مند کردن و پیوند دوستی ایجاد کردن",
+                      "misconceptionTypeIfSelected": null,
+                      "errorReason": null
+                    },
+                    {
+                      "id": "b",
+                      "text": "رام کردن حیوان وحشی برای کار کشاورزی",
+                      "misconceptionTypeIfSelected": "MISREAD_PROMPT",
+                      "errorReason": "در متن ادبی شازده کوچولو این واژه معنای نمادین و عاطفی دارد نه معنای باغ‌وحشی."
+                    },
+                    {
+                      "id": "c",
+                      "text": "دوری گزیدن از دیگران",
+                      "misconceptionTypeIfSelected": "CONCEPTUAL",
+                      "errorReason": "کاملاً برعکس است؛ اهلی کردن یعنی ایجاد وابستگی و مهر."
+                    },
+                    {
+                      "id": "d",
+                      "text": "فراموش کردن گذشته",
+                      "misconceptionTypeIfSelected": "VOCABULARY_GAP",
+                      "errorReason": "اهلی کردن تعهد و یادآوری همیشگی می‌آورد."
+                    }
+                  ],
+                  "correctOptionId": "a",
+                  "explanation": "روباه می‌گوید اهلی کردن یعنی ایجاد پیوند و علاقه؛ به‌طوری که یک نفر برای تو در سراسر جهان یگانه شود.",
+                  "stepByStepSolution": {
+                    "steps": [
+                      "در متن درس تعریف مستقیم روباه از اهلی کردن «علاقه‌مند کردن» است."
+                    ],
+                    "finalAnswer": "علاقه‌مند کردن و پیوند دوستی ایجاد کردن",
+                    "keyRule": "در متن‌های نمادین ادبیات جهان، دنبال معنای ضمنی گفت‌وگو باش."
+                  },
+                  "misconceptionTags": [
+                    "symbolic_reading"
+                  ],
+                  "stepHints": [
+                    "روباه پس از گفتن این جمله چه توضیحی به شازده کوچولو داد؟"
+                  ],
+                  "relatedPracticeIds": [
+                    "fa6_i1"
+                  ],
+                  "isDiagnostic": true
+                }
+              ],
+              "independentQuestions": [
+                {
+                  "id": "fa6_i1",
+                  "subjectId": "persian",
+                  "chapterId": "fa_ch6",
+                  "topicId": "fa_ch6_t1",
+                  "difficulty": "MEDIUM",
+                  "type": "TEXT_ANALYSIS",
+                  "prompt": "چرا گل سرخِ شازده کوچولو با وجود شباهت ظاهری به هزاران گل سرخ در باغ، برای او یگانه بود؟",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "زیرا شازده کوچولو برای آن وقت صرف کرده، از آن مراقبت کرده و اهلی‌اش کرده بود.",
+                      "misconceptionTypeIfSelected": null,
+                      "errorReason": null
+                    },
+                    {
+                      "id": "b",
+                      "text": "زیرا رنگش کمی پررنگ‌تر از بقیه گل‌ها بود.",
+                      "misconceptionTypeIfSelected": "CONCEPTUAL",
+                      "errorReason": "تفاوت ظاهری وجود نداشت؛ ارزش آن به خاطر عشق و مراقبت بود."
+                    },
+                    {
+                      "id": "c",
+                      "text": "زیرا آن گل می‌توانست پرواز کند.",
+                      "misconceptionTypeIfSelected": "MISREAD_PROMPT",
+                      "errorReason": "گل چنین ویژگی نداشت."
+                    },
+                    {
+                      "id": "d",
+                      "text": "زیرا هیچ گل دیگری در زمین وجود نداشت.",
+                      "misconceptionTypeIfSelected": "MISREAD_PROMPT",
+                      "errorReason": "شازده کوچولو در زمین باغی پر از ۵۰۰۰ گل سرخ دید."
+                    }
+                  ],
+                  "correctOptionId": "a",
+                  "explanation": "روباه یادآوری می‌کند که وقت و توجهی که برای گل خود گذاشته‌ای به آن ارزش بی‌همتا داده است.",
+                  "stepByStepSolution": {
+                    "steps": [
+                      "زمان و محبتی که صرف چیزی می‌کنیم آن را برای ما یگانه می‌سازد."
+                    ],
+                    "finalAnswer": "مراقبت و پیوند عاطفی شازده کوچولو با گل",
+                    "keyRule": "درک پیام محوری داستان"
+                  },
+                  "misconceptionTags": [
+                    "symbolic_reading"
+                  ],
+                  "stepHints": [
+                    "نتیجه دیدار شازده کوچولو با باغ گل‌ها چه بود؟"
+                  ],
+                  "relatedPracticeIds": [
+                    "fa6_g1"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
