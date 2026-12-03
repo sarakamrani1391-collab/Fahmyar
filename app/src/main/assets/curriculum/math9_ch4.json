@@ -1,0 +1,716 @@
+{
+  "schemaVersion": 1,
+  "chapter": {
+    "id": "math9_ch4",
+    "subjectId": "math_9",
+    "officialNumber": 4,
+    "title": "فصل ۴: توان و ریشه",
+    "description": "توان صحیح، نماد علمی، ریشه‌گیری، جمع و تفریق رادیکال‌ها",
+    "targetCaseCount": 15,
+    "topics": [
+      {
+        "id": "math9_ch4_t1",
+        "chapterId": "math9_ch4",
+        "title": "توان صحیح و نماد علمی",
+        "summary": "قوانین توان‌های صحیح مثبت، صفر و منفی، اولویت علامت در پایه‌های منفی و نوشتن عددها با نماد علمی",
+        "objectives": [
+          "تفکیک دقیق (-a)ⁿ با -aⁿ در توان‌های زوج و فرد",
+          "تفسیر صحیح توان منفی (معکوس کردن پایه) بدون منفی شدن علامت",
+          "تبدیل عددهای بسیار بزرگ یا بسیار کوچک به نماد علمی استاندارد a × 10ⁿ (1 ≤ a < 10)"
+        ],
+        "lessonSections": [
+          {
+            "heading": "۱. توان منفی و توان صفر",
+            "body": "برای هر عدد غیرصفر a، عبارت a⁰ برابر ۱ است و توان منفی یعنی معکوس توان مثبت: a⁻ⁿ = 1 / aⁿ. بنابراین توان منفی، علامت عدد را منفی نمی‌کند بلکه جای صورت و مخرج را عوض می‌کند.",
+            "keyFormula": "a⁻ⁿ = 1 / aⁿ   |   a⁰ = 1 (a ≠ 0)"
+          },
+          {
+            "heading": "۲. تفاوت (-a)² و -a²",
+            "body": "پرانتز نشان می‌دهد علامت منفی جزئی از پایه است. در (-3)² عدد منفی در خودش ضرب می‌شود و +9 می‌سازد؛ اما در -3² ابتدا توان اجرا می‌شود (9) و سپس علامت منفی پشت آن می‌نشیند (-9).",
+            "keyFormula": "(-a)² = +a²   اما   -a² = -(a²)"
+          },
+          {
+            "heading": "۳. نماد علمی",
+            "body": "در نماد علمی a × 10ⁿ، عدد a حتماً باید بزرگ‌تر یا مساوی ۱ و کوچک‌تر از ۱۰ باشد. اگر عدد اولیه بین ۰ و ۱ باشد توان n منفی است و اگر ≥ ۱۰ باشد توان n مثبت یا صفر است.",
+            "keyFormula": "a × 10ⁿ   (1 ≤ a < 10 , n ∈ ℤ)"
+          }
+        ],
+        "keyPoints": [
+          "در ضرب پایه‌های برابر توان‌ها جمع می‌شوند (نه ضرب!).",
+          "در توانِ توان ((a^m)^n)، توان‌ها در هم ضرب می‌شوند.",
+          "توان منفی عدد مثبت همیشه مثبت می‌ماند."
+        ],
+        "workedExamples": [
+          {
+            "id": "ex_ch4_1",
+            "title": "ترکیب توان منفی و علامت پایه",
+            "problem": "حاصل عبارت (-2)² + 2⁻² − 2² را به دست آورید.",
+            "steps": [
+              "(-2)² چون پرانتز دارد برابر (+4) است.",
+              "2⁻² معکوس 2² است، یعنی 1/4.",
+              "-2² علامت بیرون توان است، پس برابر -4 می‌شود.",
+              "جمع کل: 4 + 1/4 − 4 = 1/4."
+            ],
+            "finalAnswer": "1/4",
+            "commonTrap": "بسیاری -2² را +4 و 2⁻² را -4 حساب می‌کنند!"
+          },
+          {
+            "id": "ex_ch4_2",
+            "title": "نماد علمی ضرب دو عدد",
+            "problem": "حاصل (4 × 10⁵) × (3 × 10⁻²) را به نماد علمی بنویسید.",
+            "steps": [
+              "ضریب‌ها را در هم ضرب می‌کنیم: 4 × 3 = 12.",
+              "توان‌های ۱۰ را جمع می‌کنیم: 10^(5 + (-2)) = 10³.",
+              "چون 12 ≥ 10 است، آن را 1.2 × 10¹ می‌نویسیم: 1.2 × 10¹ × 10³ = 1.2 × 10⁴."
+            ],
+            "finalAnswer": "1.2 × 10⁴",
+            "commonTrap": "رها کردن 12 × 10³ به عنوان نماد علمی، در حالی که ۱۲ بین ۱ و ۱۰ نیست."
+          }
+        ]
+      },
+      {
+        "id": "math9_ch4_t2",
+        "chapterId": "math9_ch4",
+        "title": "ریشه‌گیری و جمع و تفریق رادیکال‌ها",
+        "summary": "قوانین ضرب و تقسیم رادیکال‌ها، ساده‌سازی رادیکال و جمع رادیکال‌های متشابه",
+        "objectives": [
+          "پرهیز از جدا کردن رادیکال روی جمع و تفریق",
+          "ساده کردن رادیکال با بیرون آوردن عامل مربع کامل",
+          "جمع و تفریق رادیکال‌های متشابه پس از ساده‌سازی"
+        ],
+        "lessonSections": [
+          {
+            "heading": "۱. رادیکال و جمع/تفریق",
+            "body": "رادیکال روی ضرب و تقسیم پخش می‌شود (√(a·b) = √a · √b)، اما هرگز روی جمع و تفریق پخش نمی‌شود! یعنی برای √(a + b) ابتدا باید جمع زیر رادیکال انجام شود.",
+            "keyFormula": "√(a + b) ≠ √a + √b"
+          },
+          {
+            "heading": "۲. جمع و تفریق رادیکال‌ها",
+            "body": "فقط رادیکال‌های متشابه (با عدد زیر رادیکال یکسان پس از ساده‌سازی) با هم جمع می‌شوند؛ دقیقاً مانند جملات متشابه جبری، فقط ضریب‌ها جمع می‌شوند و زیر رادیکال تغییر نمی‌کند.",
+            "keyFormula": "m√a + n√a = (m + n)√a"
+          }
+        ],
+        "keyPoints": [
+          "برای ساده‌سازی √12 آن را به صورت √(4 × 3) = 2√3 می‌نویسیم.",
+          "عدد زیر رادیکال با فرجه زوج نمی‌تواند منفی باشد."
+        ],
+        "workedExamples": [
+          {
+            "id": "ex_ch4_3",
+            "title": "ساده‌سازی و جمع رادیکال‌های غیرهم‌شکل ظاهری",
+            "problem": "عبارت √18 + √50 را ساده کنید.",
+            "steps": [
+              "√18 = √(9 × 2) = 3√2",
+              "√50 = √(25 × 2) = 5√2",
+              "اکنون رادیکال‌های متشابه را جمع می‌کنیم: 3√2 + 5√2 = 8√2."
+            ],
+            "finalAnswer": "8√2",
+            "commonTrap": "جمع کردن ۱۸ + ۵۰ زیر رادیکال و نوشتن √68 غلط است."
+          }
+        ]
+      }
+    ]
+  },
+  "crimeSceneCases": [
+    {
+      "id": "case_ch4_01",
+      "chapterId": "math9_ch4",
+      "topicId": "math9_ch4_t1",
+      "title": "توانِ سرکش در ضرب پایه‌های مساوی",
+      "studentPersona": "حلِ علی",
+      "difficultyTier": "CONCEPTUAL_MISCONCEPTION",
+      "problemStatement": "حاصل 2³ × 2⁴ را به صورت یک عدد توان‌دار بنویسید.",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "مسئله: 2³ × 2⁴", "isErrorLine": false },
+        { "lineNumber": 2, "expression": "پایه‌ها برابرند، پس توان‌ها را ضرب می‌کنیم: 2^(3×4) = 2¹²", "isErrorLine": true, "hintIfMissed": "قانون ضرب پایه‌های برابر را با قانون توانِ توان مقایسه کن." }
+      ],
+      "primaryMisconceptionId": "mis_pow_mul_exp",
+      "distractorMisconceptionIds": ["mis_pow_neg_exp_sign", "mis_arith_slip", "mis_pow_neg_base_paren"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "در ضرب پایه‌های مساوی، توان‌ها با هم جمع می‌شوند نه ضرب: 2³ × 2⁴ = 2^(3+4) = 2⁷.", "isCorrect": true },
+        { "id": "w2", "text": "باید پایه‌ها را هم در هم ضرب می‌کرد و می‌نوشت 4¹².", "isCorrect": false },
+        { "id": "w3", "text": "در ضرب عددهای توان‌دار توان‌ها از هم کم می‌شوند.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "توان درست عدد ۲ چیست؟",
+          "options": [
+            { "id": "s1", "text": "2^(3+4) = 2⁷", "isCorrect": true },
+            { "id": "s2", "text": "2^(4−3) = 2¹", "isCorrect": false },
+            { "id": "s3", "text": "4⁷", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "در ضرب پایه‌های برابر، تعداد تکرارهای ضرب با هم جمع می‌شوند (۳ تا ۲ در ۴ تا ۲ جمعاً ۷ تا ۲ می‌سازد)."
+    },
+    {
+      "id": "case_ch4_02",
+      "chapterId": "math9_ch4",
+      "topicId": "math9_ch4_t1",
+      "title": "لغزش در توان دوم عدد ۴",
+      "studentPersona": "حلِ سارا",
+      "difficultyTier": "SIMPLE_COMPUTATIONAL",
+      "problemStatement": "مقدار عددی 3² + 4² را محاسبه کنید.",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "3² + 4²", "isErrorLine": false },
+        { "lineNumber": 2, "expression": "= 9 + 8", "isErrorLine": true, "hintIfMissed": "آیا 4² یعنی ۴×۲ یا ۴×۴؟" },
+        { "lineNumber": 3, "expression": "= 17", "isErrorLine": false }
+      ],
+      "primaryMisconceptionId": "mis_arith_slip",
+      "distractorMisconceptionIds": ["mis_pow_mul_exp", "mis_pow_neg_exp_sign", "mis_rad_sum_split"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "در خط ۲، عبارت 4² به اشتباه ۴×۲ = ۸ محاسبه شده است در حالی که 4² = 4×4 = 16 است.", "isCorrect": true },
+        { "id": "w2", "text": "3² برابر ۶ است نه ۹.", "isCorrect": false },
+        { "id": "w3", "text": "نباید دو توان را با هم جمع می‌کرد؛ باید می‌نوشت 7².", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "جایگزینی درست توان‌ها کدام است؟",
+          "options": [
+            { "id": "s1", "text": "9 + 16 = 25", "isCorrect": true },
+            { "id": "s2", "text": "6 + 8 = 14", "isErrorLine": false, "isCorrect": false },
+            { "id": "s3", "text": "9 + 8 = 17", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "توان یعنی ضرب تکراری پایه در خودش، نه ضرب پایه در عدد توان!"
+    },
+    {
+      "id": "case_ch4_03",
+      "chapterId": "math9_ch4",
+      "topicId": "math9_ch4_t1",
+      "title": "راز منفیِ بی‌ پرانتز",
+      "studentPersona": "حلِ رضا",
+      "difficultyTier": "SIGN_OR_PRIORITY",
+      "problemStatement": "حاصل -5² + (-2)⁴ را به دست آورید.",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "عبارت: -5² + (-2)⁴", "isErrorLine": false },
+        { "lineNumber": 2, "expression": "= 25 + 16", "isErrorLine": true, "hintIfMissed": "دقت کن در -5² پرانتز وجود ندارد!" },
+        { "lineNumber": 3, "expression": "= 41", "isErrorLine": false }
+      ],
+      "primaryMisconceptionId": "mis_pow_neg_base_paren",
+      "distractorMisconceptionIds": ["mis_arith_slip", "mis_pow_neg_exp_sign", "mis_pow_mul_exp"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "در -5² پرانتز دور منفی و ۵ نیست؛ پس اول 5² = 25 حساب می‌شود و علامت منفی باقی می‌ماند (-25).", "isCorrect": true },
+        { "id": "w2", "text": "(-2)⁴ چون توان زوج دارد باید -16 شود.", "isCorrect": false },
+        { "id": "w3", "text": "توان ۲ و ۴ باید با هم جمع شوند.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "مقدار صحیح -5² + (-2)⁴ چیست؟",
+          "options": [
+            { "id": "s1", "text": "-25 + 16 = -9", "isCorrect": true },
+            { "id": "s2", "text": "25 − 16 = 9", "isCorrect": false },
+            { "id": "s3", "text": "-25 − 16 = -41", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "پرانتز سرنوشت علامت منفی را در توان زوج تعیین می‌کند!"
+    },
+    {
+      "id": "case_ch4_04",
+      "chapterId": "math9_ch4",
+      "topicId": "math9_ch4_t1",
+      "title": "تله‌ی توان منفی",
+      "studentPersona": "حلِ مینا",
+      "difficultyTier": "CONCEPTUAL_MISCONCEPTION",
+      "problemStatement": "حاصل 3⁻² × 9 را محاسبه کنید.",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "3⁻² × 9", "isErrorLine": false },
+        { "lineNumber": 2, "expression": "چون توان منفی است: 3⁻² = -9", "isErrorLine": true, "hintIfMissed": "توان منفی عدد را معکوس می‌کند یا منفی؟" },
+        { "lineNumber": 3, "expression": "بنابراین: (-9) × 9 = -81", "isErrorLine": false }
+      ],
+      "primaryMisconceptionId": "mis_pow_neg_exp_sign",
+      "distractorMisconceptionIds": ["mis_pow_neg_base_paren", "mis_arith_slip", "mis_pow_mul_exp"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "توان منفی علامت پایه را منفی نمی‌کند؛ 3⁻² یعنی معکوس 3² یعنی 1/9.", "isCorrect": true },
+        { "id": "w2", "text": "3⁻² برابر -6 است نه -9.", "isCorrect": false },
+        { "id": "w3", "text": "9 باید به جای ضرب در صورت، در توان کم شود.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "محاسبه درست کدام است؟",
+          "options": [
+            { "id": "s1", "text": "(1/9) × 9 = 1", "isCorrect": true },
+            { "id": "s2", "text": "(-1/9) × 9 = -1", "isCorrect": false },
+            { "id": "s3", "text": "(-6) × 9 = -54", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "یادمان باشد: توان منفی = معکوس شدن کسر، نه منفی شدن علامت!"
+    },
+    {
+      "id": "case_ch4_05",
+      "chapterId": "math9_ch4",
+      "topicId": "math9_ch4_t1",
+      "title": "توانِ توان یا جمع توان؟",
+      "studentPersona": "حلِ امیر",
+      "difficultyTier": "SIGN_OR_PRIORITY",
+      "problemStatement": "حاصل (2³)⁴ ÷ 2⁵ را ساده کنید.",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "(2³)⁴ ÷ 2⁵", "isErrorLine": false },
+        { "lineNumber": 2, "expression": "(2³)⁴ = 2^(3+4) = 2⁷", "isErrorLine": true, "hintIfMissed": "در (2³)⁴ یک پایه داریم با دو توان روی هم." },
+        { "lineNumber": 3, "expression": "2⁷ ÷ 2⁵ = 2² = 4", "isErrorLine": false }
+      ],
+      "primaryMisconceptionId": "mis_pow_mul_exp",
+      "distractorMisconceptionIds": ["mis_arith_slip", "mis_pow_neg_exp_sign", "mis_pow_sci_notation_range"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "در توانِ توان ((2³)⁴) توان‌ها باید در هم ضرب شوند (3×4=12) نه جمع!", "isCorrect": true },
+        { "id": "w2", "text": "در تقسیم پایه‌های برابر باید توان‌ها را تقسیم می‌کرد.", "isCorrect": false },
+        { "id": "w3", "text": "2² برابر ۲ است نه ۴.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "گام اول: (2³)⁴ برابر چیست؟",
+          "options": [
+            { "id": "s1_a", "text": "2¹²", "isCorrect": true },
+            { "id": "s1_b", "text": "2⁷", "isCorrect": false },
+            { "id": "s1_c", "text": "2⁸¹", "isCorrect": false }
+          ]
+        },
+        {
+          "slotPrompt": "گام دوم: حاصل 2¹² ÷ 2⁵ چیست؟",
+          "options": [
+            { "id": "s2_a", "text": "2⁷ = 128", "isCorrect": true },
+            { "id": "s2_b", "text": "2¹⁷", "isCorrect": false },
+            { "id": "s2_c", "text": "2² = 4", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "فرق ظریف را بشناس: 2³ × 2⁴ جمع توان است، ولی (2³)⁴ ضرب توان است."
+    },
+    {
+      "id": "case_ch4_06",
+      "chapterId": "math9_ch4",
+      "topicId": "math9_ch4_t1",
+      "title": "ممیزِ سرگردان در نماد علمی",
+      "studentPersona": "حلِ نیما",
+      "difficultyTier": "CONCEPTUAL_MISCONCEPTION",
+      "problemStatement": "عدد 0.00072 را با نماد علمی بنویسید.",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "عدد داده شده: 0.00072", "isErrorLine": false },
+        { "lineNumber": 2, "expression": "ممیز ۴ رقم حرکت کرده، پس: 7.2 × 10⁴", "isErrorLine": true, "hintIfMissed": "آیا 7.2 × 10⁴ عددی بزرگ است یا کوچک؟" }
+      ],
+      "primaryMisconceptionId": "mis_pow_sci_notation_range",
+      "distractorMisconceptionIds": ["mis_pow_neg_exp_sign", "mis_arith_slip", "mis_pow_mul_exp"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "عدد اولیه کوچک‌تر از ۱ است و ممیز ۴ رقم به راست حرکت کرده؛ پس توان ۱۰ باید منفی باشد (10⁻⁴).", "isCorrect": true },
+        { "id": "w2", "text": "باید می‌نوشت 72 × 10⁻⁵.", "isCorrect": false },
+        { "id": "w3", "text": "ممیز فقط ۳ رقم حرکت کرده است.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "نماد علمی صحیح 0.00072 کدام است؟",
+          "options": [
+            { "id": "s1", "text": "7.2 × 10⁻⁴", "isCorrect": true },
+            { "id": "s2", "text": "7.2 × 10⁴", "isCorrect": false },
+            { "id": "s3", "text": "0.72 × 10⁻³", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "عددهای کوچک‌تر از ۱ در نماد علمی همیشه توان منفی ۱۰ دارند."
+    },
+    {
+      "id": "case_ch4_07",
+      "chapterId": "math9_ch4",
+      "topicId": "math9_ch4_t2",
+      "title": "شکستن غیرمجاز رادیکال روی جمع",
+      "studentPersona": "حلِ علی",
+      "difficultyTier": "CONCEPTUAL_MISCONCEPTION",
+      "problemStatement": "حاصل √(36 + 64) را محاسبه کنید.",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "√(36 + 64)", "isErrorLine": false },
+        { "lineNumber": 2, "expression": "= √36 + √64 = 6 + 8 = 14", "isErrorLine": true, "hintIfMissed": "آیا رادیکال روی جمع توزیع می‌شود؟" }
+      ],
+      "primaryMisconceptionId": "mis_rad_sum_split",
+      "distractorMisconceptionIds": ["mis_rad_unlike_add", "mis_arith_slip", "mis_pow_mul_exp"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "رادیکال روی جمع پخش نمی‌شود؛ ابتدا باید ۳۶ + ۶۴ = ۱۰۰ را جمع کرد و بعد جذر گرفت.", "isCorrect": true },
+        { "id": "w2", "text": "جذر ۶۴ برابر ۷ است نه ۸.", "isCorrect": false },
+        { "id": "w3", "text": "باید ۶ و ۸ را در هم ضرب می‌کرد.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "مسیر صحیح کدام است؟",
+          "options": [
+            { "id": "s1", "text": "√(36 + 64) = √100 = 10", "isCorrect": true },
+            { "id": "s2", "text": "6 + 8 = 14", "isCorrect": false },
+            { "id": "s3", "text": "√48", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "رادیکال فقط روی ضرب و تقسیم جدا می‌شود، هرگز روی جمع و تفریق!"
+    },
+    {
+      "id": "case_ch4_08",
+      "chapterId": "math9_ch4",
+      "topicId": "math9_ch4_t1",
+      "title": "دو چهره عدد ۴ در توان",
+      "studentPersona": "حلِ زهرا",
+      "difficultyTier": "SIGN_OR_PRIORITY",
+      "problemStatement": "مقدار (-4)² − 4² را حساب کنید.",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "(-4)² − 4²", "isErrorLine": false },
+        { "lineNumber": 2, "expression": "= 16 − (-16)", "isErrorLine": true, "hintIfMissed": "علامت تفریق بین دو جمله است؛ آیا 4² خودش منفی است؟" },
+        { "lineNumber": 3, "expression": "= 32", "isErrorLine": false }
+      ],
+      "primaryMisconceptionId": "mis_pow_neg_base_paren",
+      "distractorMisconceptionIds": ["mis_arith_slip", "mis_alg_minus_paren", "mis_pow_neg_exp_sign"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "عبارت 4² برابر +16 است؛ علامت منها مربوط به تفریق بین دو جمله است و نباید دوباره -16 بگذاریم.", "isCorrect": true },
+        { "id": "w2", "text": "(-4)² برابر -16 است.", "isCorrect": false },
+        { "id": "w3", "text": "حاصل تفریق ۱۶ − ۱۶ برابر ۱ است.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "حاصل درست (-4)² − 4² چیست؟",
+          "options": [
+            { "id": "s1", "text": "16 − 16 = 0", "isCorrect": true },
+            { "id": "s2", "text": "16 + 16 = 32", "isCorrect": false },
+            { "id": "s3", "text": "-16 − 16 = -32", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "دوبار منفی گذاشتن برای تفریق یک تله رایج علامتی است."
+    },
+    {
+      "id": "case_ch4_09",
+      "chapterId": "math9_ch4",
+      "topicId": "math9_ch4_t1",
+      "title": "مجموع دو توان منفی",
+      "studentPersona": "حلِ طاها",
+      "difficultyTier": "SIGN_OR_PRIORITY",
+      "problemStatement": "حاصل 5⁻¹ + 2⁻¹ را به دست آورید.",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "5⁻¹ + 2⁻¹", "isErrorLine": false },
+        { "lineNumber": 2, "expression": "= -5 + (-2) = -7", "isErrorLine": true, "hintIfMissed": "5⁻¹ یعنی چه کسری؟" }
+      ],
+      "primaryMisconceptionId": "mis_pow_neg_exp_sign",
+      "distractorMisconceptionIds": ["mis_pow_mul_exp", "mis_arith_slip", "mis_pow_neg_base_paren"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "توان -۱ عدد را معکوس می‌کند نه منفی؛ یعنی 1/5 + 1/2.", "isCorrect": true },
+        { "id": "w2", "text": "پاسخ برابر 7⁻¹ است.", "isCorrect": false },
+        { "id": "w3", "text": "5⁻¹ برابر ۵ است.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "مجموع کسری درست کدام است؟",
+          "options": [
+            { "id": "s1", "text": "1/5 + 1/2 = 7/10", "isCorrect": true },
+            { "id": "s2", "text": "1/5 + 1/2 = 2/7", "isCorrect": false },
+            { "id": "s3", "text": "-5 − 2 = -7", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "هر عدد غیرصفر به توان -۱ برابر وارون (معکوس) آن عدد است."
+    },
+    {
+      "id": "case_ch4_10",
+      "chapterId": "math9_ch4",
+      "topicId": "math9_ch4_t2",
+      "title": "جمع عددهای زیر رادیکال",
+      "studentPersona": "حلِ مریم",
+      "difficultyTier": "CONCEPTUAL_MISCONCEPTION",
+      "problemStatement": "عبارت √12 + √27 را ساده کنید.",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "√12 + √27", "isErrorLine": false },
+        { "lineNumber": 2, "expression": "= √(12 + 27) = √39", "isErrorLine": true, "hintIfMissed": "آیا می‌توان دو رادیکال جدا را زیر یک سقف برد و جمع کرد؟" }
+      ],
+      "primaryMisconceptionId": "mis_rad_unlike_add",
+      "distractorMisconceptionIds": ["mis_rad_sum_split", "mis_arith_slip", "mis_pow_mul_exp"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "عددهای زیر رادیکال در جمع با هم جمع نمی‌شوند؛ باید هر رادیکال را ساده کرد تا رادیکال متشابه √3 به دست آید.", "isCorrect": true },
+        { "id": "w2", "text": "۱۲ + ۲۷ برابر ۴۹ می‌شود و جواب ۷ است.", "isCorrect": false },
+        { "id": "w3", "text": "باید ۱۲ و ۲۷ را در هم ضرب می‌کرد.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "گام ۱: ساده‌سازی √12 و √27 کدام است؟",
+          "options": [
+            { "id": "s1_a", "text": "2√3 + 3√3", "isCorrect": true },
+            { "id": "s1_b", "text": "4√3 + 9√3", "isCorrect": false },
+            { "id": "s1_c", "text": "3√2 + 3√3", "isCorrect": false }
+          ]
+        },
+        {
+          "slotPrompt": "گام ۲: حاصل نهایی چیست؟",
+          "options": [
+            { "id": "s2_a", "text": "5√3", "isCorrect": true },
+            { "id": "s2_b", "text": "5√6", "isCorrect": false },
+            { "id": "s2_c", "text": "6√3", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "ابتدا عامل مربع کامل (۴ و ۹) را از زیر رادیکال بیرون بکش، سپس ضریب‌ها را جمع کن."
+    },
+    {
+      "id": "case_ch4_11",
+      "chapterId": "math9_ch4",
+      "topicId": "math9_ch4_t2",
+      "title": "فریب تفریق زیر رادیکال",
+      "studentPersona": "حلِ سینا",
+      "difficultyTier": "CONCEPTUAL_MISCONCEPTION",
+      "problemStatement": "مقدار √(25 − 9) را بیابید.",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "√(25 − 9)", "isErrorLine": false },
+        { "lineNumber": 2, "expression": "= √25 − √9 = 5 − 3 = 2", "isErrorLine": true, "hintIfMissed": "تفریق زیر رادیکال مثل جمع است؛ اول عملیات داخل را انجام بده." }
+      ],
+      "primaryMisconceptionId": "mis_rad_sum_split",
+      "distractorMisconceptionIds": ["mis_rad_unlike_add", "mis_arith_slip", "mis_pow_neg_base_paren"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "رادیکال روی تفریق جدا نمی‌شود؛ باید اول ۲۵ − ۹ = ۱۶ حساب شود و سپس √16 = 4.", "isCorrect": true },
+        { "id": "w2", "text": "جذر ۲۵ برابر ۲۵ است.", "isCorrect": false },
+        { "id": "w3", "text": "جواب درست ۵ + ۳ = ۸ است.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "حاصل درست کدام است؟",
+          "options": [
+            { "id": "s1", "text": "√16 = 4", "isCorrect": true },
+            { "id": "s2", "text": "5 − 3 = 2", "isCorrect": false },
+            { "id": "s3", "text": "16", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "رادیکال علامت تفریق را هم مثل جمع نمی‌شکند!"
+    },
+    {
+      "id": "case_ch4_12",
+      "chapterId": "math9_ch4",
+      "topicId": "math9_ch4_t1",
+      "title": "نماد علمی ناتمام در ضرب",
+      "studentPersona": "حلِ پرهام",
+      "difficultyTier": "SIGN_OR_PRIORITY",
+      "problemStatement": "حاصل (3 × 10⁴) × (5 × 10³) را به نماد علمی بنویسید.",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "(3 × 10⁴) × (5 × 10³)", "isErrorLine": false },
+        { "lineNumber": 2, "expression": "= (3 × 5) × 10^(4+3)", "isErrorLine": false },
+        { "lineNumber": 3, "expression": "پاسخ نهایی در نماد علمی: 15 × 10⁷", "isErrorLine": true, "hintIfMissed": "آیا ضریب ۱۵ در شرط 1 ≤ a < 10 صدق می‌کند؟" }
+      ],
+      "primaryMisconceptionId": "mis_pow_sci_notation_range",
+      "distractorMisconceptionIds": ["mis_pow_mul_exp", "mis_arith_slip", "mis_pow_neg_exp_sign"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "عدد ۱۵ از ۱۰ بزرگ‌تر است و شرط نماد علمی (1 ≤ a < 10) را ندارد؛ باید به 1.5 × 10⁸ تبدیل شود.", "isCorrect": true },
+        { "id": "w2", "text": "توان ۱۰ باید ۱۲ باشد نه ۷.", "isCorrect": false },
+        { "id": "w3", "text": "۳ × ۵ برابر ۸ است.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "شکل استاندارد نماد علمی چیست؟",
+          "options": [
+            { "id": "s1", "text": "1.5 × 10⁸", "isCorrect": true },
+            { "id": "s2", "text": "1.5 × 10⁶", "isCorrect": false },
+            { "id": "s3", "text": "15 × 10⁷", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "همیشه بعد از ضرب، ضریب را بررسی کن تا حتماً بین ۱ و ۱۰ باشد."
+    },
+    {
+      "id": "case_ch4_13",
+      "chapterId": "math9_ch4",
+      "topicId": "math9_ch4_t1",
+      "title": "پرونده‌ی دوخطایی توان و منفی",
+      "studentPersona": "حلِ کاوه",
+      "difficultyTier": "DOUBLE_ERROR",
+      "problemStatement": "حاصل (-2)² × 2⁻³ را محاسبه کنید.",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "(-2)² × 2⁻³", "isErrorLine": false },
+        { "lineNumber": 2, "expression": "ابتدا: (-2)² = -4", "isErrorLine": true, "hintIfMissed": "توان زوج روی (-2) مثبت می‌شود." },
+        { "lineNumber": 3, "expression": "و 2⁻³ = -8، پس (-4) × (-8) = 32", "isErrorLine": true, "hintIfMissed": "توان منفی معکوس است نه عدد منفی!" }
+      ],
+      "primaryMisconceptionId": "mis_pow_neg_base_paren",
+      "secondaryMisconceptionId": "mis_pow_neg_exp_sign",
+      "distractorMisconceptionIds": ["mis_pow_sci_notation_range", "mis_rad_sum_split"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "دو خطای هم‌زمان رخ داده: (-2)² برابر +4 است (نه -4) و 2⁻³ برابر 1/8 است (نه -8).", "isCorrect": true },
+        { "id": "w2", "text": "فقط خط ۳ غلط است و (-2)² همان -4 است.", "isCorrect": false },
+        { "id": "w3", "text": "در ضرب باید پایه منفی را حفظ می‌کرد.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "حاصل دقیق (-2)² × 2⁻³ چیست؟",
+          "options": [
+            { "id": "s1", "text": "4 × (1/8) = 1/2", "isCorrect": true },
+            { "id": "s2", "text": "-4 × (1/8) = -1/2", "isCorrect": false },
+            { "id": "s3", "text": "4 × 8 = 32", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "شکار دو خطای هم‌زمان مهارت کارآگاهی بالایی می‌خواهد: هم (-2)² و هم 2⁻³ هر دو تصحیح شدند."
+    },
+    {
+      "id": "case_ch4_14",
+      "chapterId": "math9_ch4",
+      "topicId": "math9_ch4_t2",
+      "title": "دو اشتباه در رادیکال و توان زوج",
+      "studentPersona": "حلِ فرهاد",
+      "difficultyTier": "DOUBLE_ERROR",
+      "problemStatement": "حاصل √(9 + 16) + (-3)² را به دست آورید.",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "√(9 + 16) + (-3)²", "isErrorLine": false },
+        { "lineNumber": 2, "expression": "√(9 + 16) = 3 + 4 = 7", "isErrorLine": true, "hintIfMissed": "جمع زیر رادیکال نباید جدا شود." },
+        { "lineNumber": 3, "expression": "(-3)² = -9، پس حاصل = 7 + (-9) = -2", "isErrorLine": true, "hintIfMissed": "(-3) داخل پرانتز است!" }
+      ],
+      "primaryMisconceptionId": "mis_rad_sum_split",
+      "secondaryMisconceptionId": "mis_pow_neg_base_paren",
+      "distractorMisconceptionIds": ["mis_pow_sci_notation_range", "mis_pow_neg_exp_sign"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "هم در خط ۲ رادیکال روی جمع شکسته شده (√25 = 5 درست است) و هم در خط ۳ توان زوج (-3)² برابر +9 است.", "isCorrect": true },
+        { "id": "w2", "text": "فقط خط ۲ اشتباه است و جمع آخر درست است.", "isCorrect": false },
+        { "id": "w3", "text": "۷ + (-۹) برابر +۲ می‌شود.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "مجموع واقعی عبارت چیست؟",
+          "options": [
+            { "id": "s1", "text": "5 + 9 = 14", "isCorrect": true },
+            { "id": "s2", "text": "7 + 9 = 16", "isCorrect": false },
+            { "id": "s3", "text": "5 − 9 = -4", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "عالی! هر دو خطای رایج فصل ۴ در یک مسئله هم‌زمان شناسایی شدند."
+    },
+    {
+      "id": "case_ch4_15",
+      "chapterId": "math9_ch4",
+      "topicId": "math9_ch4_t2",
+      "title": "زنجیره دو خطای رادیکالی",
+      "studentPersona": "حلِ بهرام",
+      "difficultyTier": "DOUBLE_ERROR",
+      "problemStatement": "عبارت 2√3 + √12 − √(4 + 9) را تا جای ممکن ساده کنید.",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "2√3 + √12 − √(4 + 9)", "isErrorLine": false },
+        { "lineNumber": 2, "expression": "2√3 + √12 = 2√15", "isErrorLine": true, "hintIfMissed": "√12 را باید به صورت 2√3 نوشت." },
+        { "lineNumber": 3, "expression": "− √(4 + 9) = −(2 + 3) = -5، پس 2√15 − 5", "isErrorLine": true, "hintIfMissed": "۴ + ۹ زیر رادیکال جدا نمی‌شود." }
+      ],
+      "primaryMisconceptionId": "mis_rad_unlike_add",
+      "secondaryMisconceptionId": "mis_rad_sum_split",
+      "distractorMisconceptionIds": ["mis_pow_mul_exp", "mis_arith_slip"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "در خط ۲ عدد زیر رادیکال‌ها نباید جمع شوند (√12 = 2√3 است) و در خط ۳ رادیکال روی ۴ + ۹ نباید جدا شود (√13 می‌ماند).", "isCorrect": true },
+        { "id": "w2", "text": "۲√۳ + √۱۲ برابر ۳√۱۵ است.", "isCorrect": false },
+        { "id": "w3", "text": "√(4+9) برابر ۶ است.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "شکل ساده‌شده صحیح کدام است؟",
+          "options": [
+            { "id": "s1", "text": "4√3 − √13", "isCorrect": true },
+            { "id": "s2", "text": "2√3 − √13", "isCorrect": false },
+            { "id": "s3", "text": "4√3 − 5", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "رادیکال‌ها را اول با فاکتور مربع کامل هم‌خانواده کن و هیچ‌وقت جمع زیر رادیکال را نشکن."
+    }
+  ],
+  "teachDetectiveCases": [
+    {
+      "id": "teach_ch4_01",
+      "chapterId": "math9_ch4",
+      "topicId": "math9_ch4_t1",
+      "title": "آیا توان‌ها در ضرب هم ضرب می‌شوند؟",
+      "relatedMisconceptionId": "mis_pow_mul_exp",
+      "detectiveWrongBelief": "من فکر می‌کنم 2^m × 2^n دقیقاً برابر 2^(m×n) است!",
+      "evaluationRule": "POWER_PRODUCT_EXPONENT_ADD",
+      "firstVarLabel": "توان اول (m)",
+      "secondVarLabel": "توان دوم (n)",
+      "candidateFirstValues": [2, 3, 4],
+      "candidateSecondValues": [2, 3, 5],
+      "reasoningBlanks": [
+        {
+          "prompt": "در ضرب دو عدد توان‌دار با پایه مساوی (2^m × 2^n)، توان‌ها باید با هم ... شوند:",
+          "options": ["جمع (m + n)", "ضرب (m × n)", "تفریق (m − n)"],
+          "correctOption": "جمع (m + n)"
+        }
+      ],
+      "convincedMessage": "آفرین! وقتی m=2 و n=2 نباشند اختلاف کاملاً آشکار می‌شود و توان‌ها واقعاً جمع می‌شوند."
+    },
+    {
+      "id": "teach_ch4_02",
+      "chapterId": "math9_ch4",
+      "topicId": "math9_ch4_t1",
+      "title": "چرا (-x)² با -x² فرق دارد؟",
+      "relatedMisconceptionId": "mis_pow_neg_base_paren",
+      "detectiveWrongBelief": "پرانتز که مهم نیست! به نظر من (-x)² همیشه با -(x²) برابر است.",
+      "evaluationRule": "NEGATIVE_BASE_EVEN_POWER",
+      "firstVarLabel": "عدد x",
+      "secondVarLabel": "مقدار کمکی (ثابت)",
+      "candidateFirstValues": [0, 2, 3, 5],
+      "candidateSecondValues": [2],
+      "reasoningBlanks": [
+        {
+          "prompt": "وقتی پرانتز نداریم (-x²)، اول عمل ... اجرا می‌شود و بعد علامت منفی اعمال می‌گردد:",
+          "options": ["توان (x²)", "جمع", "علامت منفی"],
+          "correctOption": "توان (x²)"
+        }
+      ],
+      "convincedMessage": "درست گفتی! با عدد غیرصفر ثابت شد که (-x)² مثبت و -x² منفی است."
+    },
+    {
+      "id": "teach_ch4_03",
+      "chapterId": "math9_ch4",
+      "topicId": "math9_ch4_t2",
+      "title": "آیا √(a + b) برابر √a + √b است؟",
+      "relatedMisconceptionId": "mis_rad_sum_split",
+      "detectiveWrongBelief": "مثل ضرب، در جمع هم می‌توان رادیکال را جدا کرد: √(a + b) = √a + √b!",
+      "evaluationRule": "SQRT_OF_SUM_COUNTEREXAMPLE",
+      "firstVarLabel": "عدد اول (a)",
+      "secondVarLabel": "عدد دوم (b)",
+      "candidateFirstValues": [0, 9, 36],
+      "candidateSecondValues": [0, 16, 64],
+      "reasoningBlanks": [
+        {
+          "prompt": "رادیکال تنها روی عمل‌های ... و ... توزیع می‌شود، نه روی جمع و تفریق:",
+          "options": ["ضرب و تقسیم", "جمع و تفریق", "جمع و ضرب"],
+          "correctOption": "ضرب و تقسیم"
+        }
+      ],
+      "convincedMessage": "کاملاً قانع شدم! با عددهای مثبتی مثل ۹ و ۱۶ نشان دادی √25 = 5 ≠ 7."
+    },
+    {
+      "id": "teach_ch4_04",
+      "chapterId": "math9_ch4",
+      "topicId": "math9_ch4_t1",
+      "title": "آیا توان منفی عدد را منفی می‌کند؟",
+      "relatedMisconceptionId": "mis_pow_neg_exp_sign",
+      "detectiveWrongBelief": "هر وقت توان منفی دیدیم (مثل a⁻ᵇ)، حاصل برابر -(aᵇ) می‌شود!",
+      "evaluationRule": "NEGATIVE_EXPONENT_NOT_NEGATIVE_SIGN",
+      "firstVarLabel": "پایه (a)",
+      "secondVarLabel": "توان (b)",
+      "candidateFirstValues": [0, 2, 3],
+      "candidateSecondValues": [1, 2, 3],
+      "reasoningBlanks": [
+        {
+          "prompt": "علامت منفی در توان (a⁻ᵇ) به معنای ... کردن پایه است:",
+          "options": ["معکوس (1 / aᵇ)", "منفی (-aᵇ)", "صفر"],
+          "correctOption": "معکوس (1 / aᵇ)"
+        }
+      ],
+      "convincedMessage": "دقیقاً! توان منفی پایه را به مخرج می‌برد و عدد مثبت را مثبت نگه می‌دارد."
+    },
+    {
+      "id": "teach_ch4_05",
+      "chapterId": "math9_ch4",
+      "topicId": "math9_ch4_t1",
+      "title": "حاصل توان صفر چیست؟",
+      "relatedMisconceptionId": "mis_pow_neg_exp_sign",
+      "detectiveWrongBelief": "هر عددی به توان صفر برسد، چون صفر بار ضرب شده، برابر ۰ می‌شود!",
+      "evaluationRule": "POWER_OF_ZERO_ONE",
+      "firstVarLabel": "عدد a",
+      "secondVarLabel": "عدد b (پایه = a+b)",
+      "candidateFirstValues": [-2, 1, 3],
+      "candidateSecondValues": [2, 4],
+      "reasoningBlanks": [
+        {
+          "prompt": "چون a⁰ از تقسیم aⁿ / aⁿ به دست می‌آید، برای هر پایه غیرصفر حاصل برابر ... است:",
+          "options": ["۱", "۰", "a"],
+          "correctOption": "۱"
+        }
+      ],
+      "convincedMessage": "درست است! برای هر پایه غیرصفر، توان صفر برابر ۱ است."
+    }
+  ]
+}

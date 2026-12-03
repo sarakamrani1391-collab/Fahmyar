@@ -9,20 +9,14 @@ import com.example.domain.model.ThemePreference
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
-private val Context.dataStore by preferencesDataStore(name = "karagah_prefs")
+private val Context.dataStore by preferencesDataStore(name = "karagah_math9_prefs")
 
 class UserPreferencesDataStore(private val context: Context) {
 
   private object Keys {
     val THEME_PREFERENCE = stringPreferencesKey("theme_preference")
-    val SHOW_STEP_HINTS = booleanPreferencesKey("show_step_hints")
-    val AUTO_WIFI_UPDATE = booleanPreferencesKey("auto_wifi_update")
-    val CONTENT_UPDATE_URL = stringPreferencesKey("content_update_url")
-  }
-
-  companion object {
-    const val DEFAULT_CONTENT_UPDATE_URL =
-      "https://chap.sch.ir/karagah-yadgiri/packs/grade9-manifest.json"
+    val DEV_SHOW_DRAFT_MISCONCEPTIONS = booleanPreferencesKey("dev_show_draft_misconceptions")
+    val LAST_ACTIVE_CASE_ID = stringPreferencesKey("last_active_case_id")
   }
 
   val themePreference: Flow<ThemePreference> =
@@ -31,33 +25,24 @@ class UserPreferencesDataStore(private val context: Context) {
       runCatching { ThemePreference.valueOf(raw) }.getOrDefault(ThemePreference.SYSTEM)
     }
 
-  val showStepHints: Flow<Boolean> =
-    context.dataStore.data.map { prefs -> prefs[Keys.SHOW_STEP_HINTS] ?: true }
+  val devShowDraftMisconceptions: Flow<Boolean> =
+    context.dataStore.data.map { prefs -> prefs[Keys.DEV_SHOW_DRAFT_MISCONCEPTIONS] ?: false }
 
-  val autoWifiUpdate: Flow<Boolean> =
-    context.dataStore.data.map { prefs -> prefs[Keys.AUTO_WIFI_UPDATE] ?: false }
-
-  val contentUpdateUrl: Flow<String> =
-    context.dataStore.data.map { prefs ->
-      prefs[Keys.CONTENT_UPDATE_URL] ?: DEFAULT_CONTENT_UPDATE_URL
-    }
+  val lastActiveCaseId: Flow<String?> =
+    context.dataStore.data.map { prefs -> prefs[Keys.LAST_ACTIVE_CASE_ID] }
 
   suspend fun setThemePreference(pref: ThemePreference) {
     context.dataStore.edit { it[Keys.THEME_PREFERENCE] = pref.name }
   }
 
-  suspend fun setShowStepHints(enabled: Boolean) {
-    context.dataStore.edit { it[Keys.SHOW_STEP_HINTS] = enabled }
+  suspend fun setDevShowDraftMisconceptions(enabled: Boolean) {
+    context.dataStore.edit { it[Keys.DEV_SHOW_DRAFT_MISCONCEPTIONS] = enabled }
   }
 
-  suspend fun setAutoWifiUpdate(enabled: Boolean) {
-    context.dataStore.edit { it[Keys.AUTO_WIFI_UPDATE] = enabled }
-  }
-
-  suspend fun setContentUpdateUrl(url: String) {
-    val trimmed = url.trim()
-    if (trimmed.startsWith("https://")) {
-      context.dataStore.edit { it[Keys.CONTENT_UPDATE_URL] = trimmed }
+  suspend fun setLastActiveCaseId(caseId: String?) {
+    context.dataStore.edit { prefs ->
+      if (caseId == null) prefs.remove(Keys.LAST_ACTIVE_CASE_ID)
+      else prefs[Keys.LAST_ACTIVE_CASE_ID] = caseId
     }
   }
 }

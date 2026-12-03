@@ -1,14 +1,29 @@
 {
-  "versionCode": 1,
-  "versionName": "1.0.0-grade9",
-  "releasedAt": "1405-09-09",
-  "notes": "بسته آفلاین پایه نهم مطابق سرفصل‌های رسمی کتاب‌های درسی (chap.sch.ir)",
-  "subjects": [
-    { "subjectId": "math", "fileName": "math_9.json", "sha256": "" },
-    { "subjectId": "science", "fileName": "science_9.json", "sha256": "" },
-    { "subjectId": "persian", "fileName": "persian_9.json", "sha256": "" },
-    { "subjectId": "arabic", "fileName": "arabic_9.json", "sha256": "" },
-    { "subjectId": "english", "fileName": "english_9.json", "sha256": "" },
-    { "subjectId": "social", "fileName": "social_9.json", "sha256": "" }
+  "schemaVersion": 2,
+  "versionCode": 2,
+  "versionName": "2.0.0-math9",
+  "releasedAt": "2026-12-01",
+  "notes": "بسته آفلاین ریاضی پایه نهم (فصل‌های ۴، ۵ و ۶ منطبق بر chap.sch.ir)",
+  "files": [
+    {
+      "id": "core",
+      "fileName": "math9_core.json",
+      "sha256": "ef18e0431d56bff56a26807e75e47d6cbd5c5a84b40c1b9a371470c675fd3609"
+    },
+    {
+      "id": "ch4",
+      "fileName": "math9_ch4.json",
+      "sha256": "a85ca7b746be633e5086b3bb6f19bc198ec4e827f8849b749078ffd32e05d864"
+    },
+    {
+      "id": "ch5",
+      "fileName": "math9_ch5.json",
+      "sha256": "d4198fc0742f1723b4261ae16480223784aeb2fef8301ff6b9f14d9399fbb1a4"
+    },
+    {
+      "id": "ch6",
+      "fileName": "math9_ch6.json",
+      "sha256": "076716e8b5322d718a3b0a0ff12c95b9fb9023a2219bfe060a087682f21abe02"
+    }
   ]
 }

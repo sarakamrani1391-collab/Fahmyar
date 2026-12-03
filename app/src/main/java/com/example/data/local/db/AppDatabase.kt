@@ -9,11 +9,13 @@ import androidx.room.RoomDatabase
   entities =
     [
       AttemptEntity::class,
-      MasteryEntity::class,
-      CaseFileEntity::class,
-      AchievementEntity::class,
-      UserProfileEntity::class,
-      ContentVersionEntity::class,
+      CaseRoomEntity::class,
+      Sm2ReviewEntity::class,
+      TopicMasteryEntity::class,
+      TeachProgressEntity::class,
+      TeacherApprovedOverrideEntity::class,
+      StudentProfileEntity::class,
+      UnlockedBadgeEntity::class,
     ],
   version = 1,
   exportSchema = false,
@@ -31,8 +33,9 @@ abstract class AppDatabase : RoomDatabase() {
             ?: Room.databaseBuilder(
                 context.applicationContext,
                 AppDatabase::class.java,
-                "karagah_yadgiri_db",
+                "karagah_math9_db",
               )
+              .fallbackToDestructiveMigration(true)
               .build()
               .also { INSTANCE = it }
         }

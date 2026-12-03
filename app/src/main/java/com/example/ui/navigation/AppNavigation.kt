@@ -7,11 +7,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Analytics
+import androidx.compose.material.icons.rounded.FolderSpecial
 import androidx.compose.material.icons.rounded.Home
-import androidx.compose.material.icons.rounded.MenuBook
-import androidx.compose.material.icons.rounded.Person
-import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.Psychology
+import androidx.compose.material.icons.rounded.School
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -34,41 +33,30 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
-import com.example.domain.model.PracticeMode
-import com.example.domain.model.ThemePreference
-import com.example.ui.screens.CaseDetailScreen
-import com.example.ui.screens.ChapterTopicsScreen
-import com.example.ui.screens.DetectiveScreen
+import com.example.ui.screens.CaseRoomScreen
+import com.example.ui.screens.ChapterDetailScreen
+import com.example.ui.screens.CrimeSceneScreen
 import com.example.ui.screens.HomeScreen
-import com.example.ui.screens.ProfileScreen
-import com.example.ui.screens.ReportsScreen
-import com.example.ui.screens.SubjectsScreen
-import com.example.ui.screens.TopicLearningScreen
+import com.example.ui.screens.MentalProfileScreen
+import com.example.ui.screens.TeachDetectiveDetailScreen
+import com.example.ui.screens.TeachDetectiveListScreen
 import com.example.ui.viewmodel.MainUiState
 import com.example.ui.viewmodel.MainViewModel
 import kotlinx.serialization.Serializable
 
 @Serializable object HomeRoute
 
-@Serializable object SubjectsRoute
+@Serializable object TeachListRoute
 
-@Serializable data class ChapterTopicsRoute(val subjectId: String)
+@Serializable object CaseRoomRoute
 
-@Serializable
-data class TopicLearningRoute(
-  val subjectId: String,
-  val topicId: String,
-  val initialTabIndex: Int = 0,
-  val initialMode: String? = null,
-)
+@Serializable object MentalProfileRoute
 
-@Serializable object DetectiveRoute
+@Serializable data class ChapterDetailRoute(val chapterId: String)
 
-@Serializable data class CaseDetailRoute(val caseId: String)
+@Serializable data class CrimeSceneRoute(val caseId: String)
 
-@Serializable object ReportsRoute
-
-@Serializable object ProfileRoute
+@Serializable data class TeachDetailRoute(val teachId: String)
 
 private data class TopLevelDestination(
   val label: String,
@@ -80,10 +68,9 @@ private data class TopLevelDestination(
 private val topLevelDestinations =
   listOf(
     TopLevelDestination("خانه", Icons.Rounded.Home, HomeRoute, "nav_home"),
-    TopLevelDestination("درس‌ها", Icons.Rounded.MenuBook, SubjectsRoute, "nav_subjects"),
-    TopLevelDestination("کارآگاه", Icons.Rounded.Search, DetectiveRoute, "nav_detective"),
-    TopLevelDestination("گزارش من", Icons.Rounded.Analytics, ReportsRoute, "nav_reports"),
-    TopLevelDestination("پروفایل", Icons.Rounded.Person, ProfileRoute, "nav_profile"),
+    TopLevelDestination("یاد دادن", Icons.Rounded.School, TeachListRoute, "nav_teach"),
+    TopLevelDestination("اتاق پرونده‌ها", Icons.Rounded.FolderSpecial, CaseRoomRoute, "nav_case_room"),
+    TopLevelDestination("شناسنامه ذهنی", Icons.Rounded.Psychology, MentalProfileRoute, "nav_profile"),
   )
 
 @Composable
@@ -98,10 +85,9 @@ fun AppNavigation(
   val showTopLevelNav =
     currentDest == null ||
       currentDest.hasRoute<HomeRoute>() ||
-      currentDest.hasRoute<SubjectsRoute>() ||
-      currentDest.hasRoute<DetectiveRoute>() ||
-      currentDest.hasRoute<ReportsRoute>() ||
-      currentDest.hasRoute<ProfileRoute>()
+      currentDest.hasRoute<TeachListRoute>() ||
+      currentDest.hasRoute<CaseRoomRoute>() ||
+      currentDest.hasRoute<MentalProfileRoute>()
 
   fun navigateTopLevel(route: Any) {
     navController.navigate(route) {
@@ -114,10 +100,9 @@ fun AppNavigation(
   fun isSelected(dest: TopLevelDestination): Boolean {
     return when (dest.route) {
       is HomeRoute -> currentDest?.hasRoute<HomeRoute>() == true
-      is SubjectsRoute -> currentDest?.hasRoute<SubjectsRoute>() == true
-      is DetectiveRoute -> currentDest?.hasRoute<DetectiveRoute>() == true
-      is ReportsRoute -> currentDest?.hasRoute<ReportsRoute>() == true
-      is ProfileRoute -> currentDest?.hasRoute<ProfileRoute>() == true
+      is TeachListRoute -> currentDest?.hasRoute<TeachListRoute>() == true
+      is CaseRoomRoute -> currentDest?.hasRoute<CaseRoomRoute>() == true
+      is MentalProfileRoute -> currentDest?.hasRoute<MentalProfileRoute>() == true
       else -> false
     }
   }
@@ -173,125 +158,81 @@ fun AppNavigation(
           composable<HomeRoute> {
             HomeScreen(
               uiState = uiState,
-              recommendation = viewModel.recommendNextAction(),
-              onOpenSubject = { subjectId ->
-                navController.navigate(ChapterTopicsRoute(subjectId))
+              onOpenChapter = { chapterId ->
+                navController.navigate(ChapterDetailRoute(chapterId))
               },
-              onOpenSubjectsTab = { navigateTopLevel(SubjectsRoute) },
-              onOpenDetective = { navigateTopLevel(DetectiveRoute) },
-              onOpenCase = { caseId -> navController.navigate(CaseDetailRoute(caseId)) },
-              onOpenTopic = { subjectId, topicId, tabIdx, mode ->
-                navController.navigate(
-                  TopicLearningRoute(subjectId, topicId, tabIdx, mode?.name)
-                )
+              onOpenCrimeCase = { caseId ->
+                navController.navigate(CrimeSceneRoute(caseId))
               },
+              onOpenTeachTab = { navigateTopLevel(TeachListRoute) },
+              onOpenCaseRoomTab = { navigateTopLevel(CaseRoomRoute) },
             )
           }
 
-          composable<SubjectsRoute> {
-            SubjectsScreen(
+          composable<ChapterDetailRoute> { entry ->
+            val args = entry.toRoute<ChapterDetailRoute>()
+            ChapterDetailScreen(
+              chapterId = args.chapterId,
               uiState = uiState,
-              onSelectSubject = { subjectId ->
-                navController.navigate(ChapterTopicsRoute(subjectId))
-              },
-            )
-          }
-
-          composable<ChapterTopicsRoute> { entry ->
-            val args = entry.toRoute<ChapterTopicsRoute>()
-            ChapterTopicsScreen(
-              subjectId = args.subjectId,
-              uiState = uiState,
+              findPrerequisiteChain = viewModel::findPrerequisiteChain,
               onBack = { navController.popBackStack() },
-              onOpenTopic = { topicId ->
-                navController.navigate(TopicLearningRoute(args.subjectId, topicId))
+              onOpenCrimeCase = { caseId ->
+                navController.navigate(CrimeSceneRoute(caseId))
+              },
+              onOpenTeachCase = { teachId ->
+                navController.navigate(TeachDetailRoute(teachId))
               },
             )
           }
 
-          composable<TopicLearningRoute> { entry ->
-            val args = entry.toRoute<TopicLearningRoute>()
-            val mode = args.initialMode?.let { runCatching { PracticeMode.valueOf(it) }.getOrNull() }
-            TopicLearningScreen(
-              subjectId = args.subjectId,
-              topicId = args.topicId,
-              initialTabIndex = args.initialTabIndex,
-              initialMode = mode,
+          composable<CrimeSceneRoute> { entry ->
+            val args = entry.toRoute<CrimeSceneRoute>()
+            CrimeSceneScreen(
+              caseId = args.caseId,
               uiState = uiState,
               viewModel = viewModel,
               onBack = { navController.popBackStack() },
-              onOpenTopic = { subjId, topId, tabIdx ->
-                navController.navigate(TopicLearningRoute(subjId, topId, tabIdx))
-              },
-              onOpenProfileUpdates = { navigateTopLevel(ProfileRoute) },
-              onOpenCaseDetail = { caseId -> navController.navigate(CaseDetailRoute(caseId)) },
-            )
-          }
-
-          composable<DetectiveRoute> {
-            DetectiveScreen(
-              uiState = uiState,
-              recommendation = viewModel.recommendNextAction(),
-              onOpenCase = { caseId -> navController.navigate(CaseDetailRoute(caseId)) },
-              onOpenTopic = { subjectId, topicId, tabIdx, mode ->
-                navController.navigate(
-                  TopicLearningRoute(subjectId, topicId, tabIdx, mode?.name)
-                )
+              onOpenChapter = { chapterId ->
+                navController.navigate(ChapterDetailRoute(chapterId))
               },
             )
           }
 
-          composable<CaseDetailRoute> { entry ->
-            val args = entry.toRoute<CaseDetailRoute>()
-            CaseDetailScreen(
-              caseId = args.caseId,
+          composable<TeachListRoute> {
+            TeachDetectiveListScreen(
               uiState = uiState,
+              onOpenTeachCase = { teachId ->
+                navController.navigate(TeachDetailRoute(teachId))
+              },
+            )
+          }
+
+          composable<TeachDetailRoute> { entry ->
+            val args = entry.toRoute<TeachDetailRoute>()
+            TeachDetectiveDetailScreen(
+              teachId = args.teachId,
+              uiState = uiState,
+              viewModel = viewModel,
               onBack = { navController.popBackStack() },
-              onStartTargetedPractice = { subjectId, topicId ->
-                navController.navigate(
-                  TopicLearningRoute(
-                    subjectId = subjectId,
-                    topicId = topicId,
-                    initialTabIndex = 7,
-                    initialMode = PracticeMode.TARGETED_PRACTICE.name,
-                  )
-                )
+            )
+          }
+
+          composable<CaseRoomRoute> {
+            CaseRoomScreen(
+              uiState = uiState,
+              onOpenCrimeCase = { caseId ->
+                navController.navigate(CrimeSceneRoute(caseId))
               },
-              onStartReevaluation = { subjectId, topicId ->
-                navController.navigate(
-                  TopicLearningRoute(
-                    subjectId = subjectId,
-                    topicId = topicId,
-                    initialTabIndex = 8,
-                    initialMode = PracticeMode.RE_EVALUATION.name,
-                  )
-                )
-              },
-              onOpenPrerequisite = { subjectId, prereqTopicId ->
-                navController.navigate(TopicLearningRoute(subjectId, prereqTopicId, 1))
+              onOpenChapter = { chapterId ->
+                navController.navigate(ChapterDetailRoute(chapterId))
               },
             )
           }
 
-          composable<ReportsRoute> {
-            ReportsScreen(
+          composable<MentalProfileRoute> {
+            MentalProfileScreen(
               uiState = uiState,
-              onOpenTopic = { subjectId, topicId, tabIdx ->
-                navController.navigate(TopicLearningRoute(subjectId, topicId, tabIdx))
-              },
-            )
-          }
-
-          composable<ProfileRoute> {
-            ProfileScreen(
-              uiState = uiState,
-              onUpdateName = viewModel::updateDisplayName,
-              onSetTheme = { pref: ThemePreference -> viewModel.setThemePreference(pref) },
-              onSetShowHints = viewModel::setShowStepHints,
-              onSetAutoWifi = viewModel::setAutoWifiUpdate,
-              onSetUpdateUrl = viewModel::setContentUpdateUrl,
-              onTriggerUpdate = viewModel::triggerContentUpdate,
-              onClearUpdateStatus = viewModel::clearUpdateStatus,
+              viewModel = viewModel,
             )
           }
         }

@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "subject": {
+    "id": "math_9",
+    "title": "ریاضی پایه نهم",
+    "subtitle": "فصل‌های ۴، ۵ و ۶ کتاب رسمی (توان و ریشه، عبارت‌های جبری، خط و معادله‌های خطی)",
+    "textbookReference": "کتاب درسی ریاضی پایه نهم آموزش‌وپرورش (chap.sch.ir)",
+    "accentColorHex": 4283129386
+  },
+  "misconceptionCatalog": [
+    {
+      "id": "mis_pow_mul_exp",
+      "subjectId": "math_9",
+      "chapterId": "math9_ch4",
+      "title": "ضرب کردن توان‌ها به جای جمع در ضرب پایه‌های برابر",
+      "description": "هنگام ضرب دو عدد توان‌دار با پایه یکسان، توان‌ها را به اشتباه در هم ضرب می‌کنند (مثلاً a² × a³ = a⁶).",
+      "exampleWrong": "2³ × 2⁴ = 2¹²",
+      "exampleRight": "2³ × 2⁴ = 2^(3+4) = 2⁷",
+      "possibleRootCause": "تعمیم قانون توانِ توان ((a^m)^n = a^(mn)) به ضرب توان‌ها",
+      "relatedCaseIds": ["case_ch4_01", "case_ch4_05", "case_ch4_13"],
+      "prerequisiteTopicId": "prereq_g8_pow_basics",
+      "reviewStatus": "TEACHER_APPROVED"
+    },
+    {
+      "id": "mis_pow_neg_base_paren",
+      "subjectId": "math_9",
+      "chapterId": "math9_ch4",
+      "title": "نادیده‌گرفتن تفاوت (-a)² و -a²",
+      "description": "در -3² علامت منفی بیرون توان است، ولی به اشتباه منفی را هم داخل توان می‌برند یا برعکس.",
+      "exampleWrong": "-3² = 9 یا (-3)² = -9",
+      "exampleRight": "-3² = -9 ولی (-3)² = +9",
+      "possibleRootCause": "بی‌توجهی به اولویت عمل توان نسبت به قرینه‌سازی منفی",
+      "relatedCaseIds": ["case_ch4_03", "case_ch4_08", "case_ch4_14"],
+      "prerequisiteTopicId": "prereq_g7_signed_nums",
+      "reviewStatus": "TEACHER_APPROVED"
+    },
+    {
+      "id": "mis_pow_neg_exp_sign",
+      "subjectId": "math_9",
+      "chapterId": "math9_ch4",
+      "title": "اشتباه گرفتن توان منفی با عدد منفی",
+      "description": "تصور می‌شود توان منفی باعث منفی شدن علامت عدد می‌شود، در حالی که توان منفی به معنای معکوس عدد است.",
+      "exampleWrong": "2⁻³ = -8",
+      "exampleRight": "2⁻³ = 1 / 2³ = 1/8",
+      "possibleRootCause": "تعبیر علامت منفی روی توان به عنوان علامت کل عبارت",
+      "relatedCaseIds": ["case_ch4_04", "case_ch4_09"],
+      "prerequisiteTopicId": "prereq_g8_pow_basics",
+      "reviewStatus": "TEACHER_APPROVED"
+    },
+    {
+      "id": "mis_pow_sci_notation_range",
+      "subjectId": "math_9",
+      "chapterId": "math9_ch4",
+      "title": "خطای ضریب و توان در نماد علمی",
+      "description": "در نماد علمی a × 10ⁿ شرط 1 ≤ a < 10 یا جهت جابه‌جایی ممیز و علامت توان ۱۰ فراموش می‌شود.",
+      "exampleWrong": "0.0045 = 4.5 × 10³ یا 35 × 10⁴",
+      "exampleRight": "0.0045 = 4.5 × 10⁻³",
+      "possibleRootCause": "تعیین نادرست علامت توان برای عددهای کوچک‌تر از ۱ و بزرگ‌تر از ۱۰",
+      "relatedCaseIds": ["case_ch4_06", "case_ch4_12"],
+      "prerequisiteTopicId": "math9_ch4_t1",
+      "reviewStatus": "DRAFT"
+    },
+    {
+      "id": "mis_rad_sum_split",
+      "subjectId": "math_9",
+      "chapterId": "math9_ch4",
+      "title": "جدا کردن رادیکال روی جمع و تفریق",
+      "description": "به اشتباه √(a + b) را برابر √a + √b در نظر می‌گیرند.",
+      "exampleWrong": "√(9 + 16) = √9 + √16 = 7",
+      "exampleRight": "√(9 + 16) = √25 = 5",
+      "possibleRootCause": "تعمیم قانون ضرب رادیکال‌ها √(ab) = √a·√b به عمل جمع",
+      "relatedCaseIds": ["case_ch4_07", "case_ch4_11", "case_ch4_15"],
+      "prerequisiteTopicId": "math9_ch4_t2",
+      "reviewStatus": "TEACHER_APPROVED"
+    },
+    {
+      "id": "mis_rad_unlike_add",
+      "subjectId": "math_9",
+      "chapterId": "math9_ch4",
+      "title": "جمع کردن عدد زیر رادیکال در رادیکال‌های غیرمتشابه",
+      "description": "در جمع رادیکال‌ها به جای ساده‌سازی و جمع ضرایب متشابه، عددهای زیر رادیکال را جمع می‌کنند.",
+      "exampleWrong": "√2 + √8 = √10",
+      "exampleRight": "√2 + √8 = √2 + 2√2 = 3√2",
+      "possibleRootCause": "نداشتن تصویر ذهنی از رادیکال متشابه مانند جملات متشابه جبری",
+      "relatedCaseIds": ["case_ch4_10", "case_ch4_14"],
+      "prerequisiteTopicId": "math9_ch4_t2",
+      "reviewStatus": "DRAFT"
+    },
+    {
+      "id": "mis_alg_binomial_middle_term",
+      "subjectId": "math_9",
+      "chapterId": "math9_ch5",
+      "title": "حذف جمله میانی 2ab در مربع دوجمله‌ای",
+      "description": "در اتحادهای مربع دوجمله‌ای، توان ۲ فقط روی جمله اول و دوم پخش می‌شود و دو برابر حاصل‌ضرب دو جمله حذف می‌گردد.",
+      "exampleWrong": "(2x + 3)² = 4x² + 9",
+      "exampleRight": "(2x + 3)² = 4x² + 12x + 9",
+      "possibleRootCause": "تعمیم نادرست توان ضرب به توان جمع",
+      "relatedCaseIds": ["case_ch5_01", "case_ch5_04", "case_ch5_13"],
+      "prerequisiteTopicId": "prereq_g8_algebra_mult",
+      "reviewStatus": "TEACHER_APPROVED"
+    },
+    {
+      "id": "mis_alg_minus_paren",
+      "subjectId": "math_9",
+      "chapterId": "math9_ch5",
+      "title": "عدم اثر دادن علامت منفی پشت پرانتز به همه جملات",
+      "description": "علامت منفی پشت پرانتز فقط روی جمله اول پرانتز اثر داده می‌شود و علامت جملات بعدی ثابت می‌ماند.",
+      "exampleWrong": "5x − (2x − 3) = 5x − 2x − 3",
+      "exampleRight": "5x − (2x − 3) = 5x − 2x + 3 = 3x + 3",
+      "possibleRootCause": "فراموش کردن خاصیت توزیع‌پذیری قرینه (-1) روی کل پرانتز",
+      "relatedCaseIds": ["case_ch5_02", "case_ch5_06", "case_ch5_14"],
+      "prerequisiteTopicId": "prereq_g7_signed_nums",
+      "reviewStatus": "TEACHER_APPROVED"
+    },
+    {
+      "id": "mis_alg_diff_squares_factor",
+      "subjectId": "math_9",
+      "chapterId": "math9_ch5",
+      "title": "خطا در تشخیص اتحاد مزدوج و اتحاد مربع",
+      "description": "عبارت a² − b² را با (a − b)² اشتباه می‌گیرند یا در تجزیه، جذر عدد ثابت را نمی‌گیرند.",
+      "exampleWrong": "x² − 9 = (x − 3)² یا x² − 9 = (x − 9)(x + 9)",
+      "exampleRight": "x² − 9 = (x − 3)(x + 3)",
+      "possibleRootCause": "شباهت ظاهری علامت تفریق در دو اتحاد پرکاربرد",
+      "relatedCaseIds": ["case_ch5_05", "case_ch5_08", "case_ch5_12"],
+      "prerequisiteTopicId": "math9_ch5_t1",
+      "reviewStatus": "TEACHER_APPROVED"
+    },
+    {
+      "id": "mis_alg_ineq_flip",
+      "subjectId": "math_9",
+      "chapterId": "math9_ch5",
+      "title": "برعکس نکردن جهت نامعادله هنگام ضرب یا تقسیم بر عدد منفی",
+      "description": "هنگام تقسیم طرفین نامعادله بر ضریب منفی، جهت علامت < یا > تغییر داده نمی‌شود.",
+      "exampleWrong": "-3x < 12 → x < -4",
+      "exampleRight": "-3x < 12 → x > -4",
+      "possibleRootCause": "اجرای مکانیکی روش حل معادله روی نامعادله بدون توجه به ترتیب اعداد منفی",
+      "relatedCaseIds": ["case_ch5_09", "case_ch5_11", "case_ch5_15"],
+      "prerequisiteTopicId": "math9_ch5_t2",
+      "reviewStatus": "TEACHER_APPROVED"
+    },
+    {
+      "id": "mis_alg_common_factor_miss",
+      "subjectId": "math_9",
+      "chapterId": "math9_ch5",
+      "title": "حذف کردن ۱ یا بخش باقیمانده هنگام فاکتورگیری",
+      "description": "وقتی کل یک جمله به عنوان عامل مشترک بیرون آورده می‌شود، به جای عدد ۱ صفر می‌گذارند یا جمله را حذف می‌کنند.",
+      "exampleWrong": "3x² + 3x = 3x(x)",
+      "exampleRight": "3x² + 3x = 3x(x + 1)",
+      "possibleRootCause": "اشتباه گرفتن تقسیم یک عبارت بر خودش با تفریق",
+      "relatedCaseIds": ["case_ch5_07", "case_ch5_10"],
+      "prerequisiteTopicId": "prereq_g8_algebra_mult",
+      "reviewStatus": "DRAFT"
+    },
+    {
+      "id": "mis_line_slope_inverted",
+      "subjectId": "math_9",
+      "chapterId": "math9_ch6",
+      "title": "جابه‌جایی Δx و Δy در فرمول شیب خط",
+      "description": "در محاسبه شیب خط بین دو نقطه، تغییر طول‌ها را در صورت و تغییر عرض‌ها را در مخرج می‌گذارند.",
+      "exampleWrong": "m = (x₂ − x₁) / (y₂ − y₁)",
+      "exampleRight": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "possibleRootCause": "عادت به خواندن طول (x) پیش از عرض (y) در زوج مرتب",
+      "relatedCaseIds": ["case_ch6_02", "case_ch6_06", "case_ch6_13"],
+      "prerequisiteTopicId": "math9_ch6_t1",
+      "reviewStatus": "TEACHER_APPROVED"
+    },
+    {
+      "id": "mis_line_intercept_swap",
+      "subjectId": "math_9",
+      "chapterId": "math9_ch6",
+      "title": "اشتباه گرفتن عرض از مبدأ و شیب یا جابه‌جایی (x, y)",
+      "description": "در معادله y = mx + b، اگر معادله استاندارد نباشد ضریب x را بدون مرتب‌سازی شیب می‌گیرند یا مختصات نقطه را برعکس جایگذاری می‌کنند.",
+      "exampleWrong": "در 2y = 6x + 4، شیب برابر ۶ است یا نقطه (3, 1) یعنی x=1, y=3",
+      "exampleRight": "y = 3x + 2 پس شیب m=3 است و در (3, 1) داریم x=3, y=1",
+      "possibleRootCause": "تکمیل نکردن فرم استاندارد y = mx + b پیش از خواندن پارامترها",
+      "relatedCaseIds": ["case_ch6_01", "case_ch6_04", "case_ch6_14"],
+      "prerequisiteTopicId": "math9_ch6_t1",
+      "reviewStatus": "TEACHER_APPROVED"
+    },
+    {
+      "id": "mis_sys_partial_elim",
+      "subjectId": "math_9",
+      "chapterId": "math9_ch6",
+      "title": "ضرب ناقص در روش حذفی دستگاه معادله",
+      "description": "هنگام ضرب یک معادله در عدد ثابت برای حذف متغیر، فقط سمت چپ یا یک جمله ضرب می‌شود و سمت راست فراموش می‌گردد.",
+      "exampleWrong": "ضرب x + 2y = 5 در ۲ ← 2x + 4y = 5",
+      "exampleRight": "ضرب کل معادله در ۲ ← 2x + 4y = 10",
+      "possibleRootCause": "تمرکز صرف روی ضریب متغیر هدف و غفلت از تعادل تساوی",
+      "relatedCaseIds": ["case_ch6_08", "case_ch6_11", "case_ch6_15"],
+      "prerequisiteTopicId": "math9_ch6_t2",
+      "reviewStatus": "DRAFT"
+    },
+    {
+      "id": "mis_arith_slip",
+      "subjectId": "math_9",
+      "chapterId": "math9_ch4",
+      "title": "لغزش ساده محاسباتی یا علامتی",
+      "description": "روش حل و مفهوم درست انتخاب شده اما در جمع، تفریق یا ضرب عددی ساده اشتباه رخ داده است.",
+      "exampleWrong": "7 − 12 = 5 یا 3 × 4 = 7",
+      "exampleRight": "7 − 12 = -5 و 3 × 4 = 12",
+      "possibleRootCause": "شتاب‌زدگی یا کنترل نکردن محاسبه پایانی",
+      "relatedCaseIds": ["case_ch4_02", "case_ch5_03", "case_ch6_03"],
+      "prerequisiteTopicId": "prereq_g7_signed_nums",
+      "reviewStatus": "DRAFT"
+    }
+  ],
+  "prerequisiteGraph": {
+    "nodes": [
+      {
+        "id": "prereq_g7_signed_nums",
+        "title": "یادآوری پایه هفتم: جمع، ضرب و علامت اعداد صحیح",
+        "grade": 7,
+        "isQuickReminderOnly": true,
+        "shortReminderText": "ضرب دو عدد هم‌علامت مثبت و دو عدد غیرهم‌علامت منفی است. در تفریق اعداد علامت‌دار، علامت منفی به کل پرانتز بعدی اثر می‌کند."
+      },
+      {
+        "id": "prereq_g8_pow_basics",
+        "title": "یادآوری پایه هشتم: قوانین پایه توان با توان طبیعی",
+        "grade": 8,
+        "isQuickReminderOnly": true,
+        "shortReminderText": "در ضرب پایه‌های مساوی توان‌ها جمع می‌شوند و در تقسیم پایه‌های مساوی توان مخرج از توان صورت کم می‌شود."
+      },
+      {
+        "id": "prereq_g8_algebra_mult",
+        "title": "یادآوری پایه هشتم: ضرب جمله‌های جبری و فاکتورگیری",
+        "grade": 8,
+        "isQuickReminderOnly": true,
+        "shortReminderText": "در ضرب (a + b)(c + d) هر جمله پرانتز اول در تمام جملات پرانتز دوم ضرب می‌شود. هنگام فاکتورگیری اگر کل یک جمله خارج شود، ۱ جای آن می‌ماند."
+      },
+      {
+        "id": "math9_ch4_t1",
+        "title": "توان صحیح و نماد علمی (فصل ۴ ریاضی نهم)",
+        "grade": 9,
+        "isQuickReminderOnly": false
+      },
+      {
+        "id": "math9_ch4_t2",
+        "title": "ریشه‌گیری و جمع و تفریق رادیکال‌ها (فصل ۴ ریاضی نهم)",
+        "grade": 9,
+        "isQuickReminderOnly": false
+      },
+      {
+        "id": "math9_ch5_t1",
+        "title": "عبارت‌های جبری و اتحادها (فصل ۵ ریاضی نهم)",
+        "grade": 9,
+        "isQuickReminderOnly": false
+      },
+      {
+        "id": "math9_ch5_t2",
+        "title": "تجزیه، نابرابری‌ها و نامعادله‌ها (فصل ۵ ریاضی نهم)",
+        "grade": 9,
+        "isQuickReminderOnly": false
+      },
+      {
+        "id": "math9_ch6_t1",
+        "title": "معادله خط، شیب و عرض از مبدأ (فصل ۶ ریاضی نهم)",
+        "grade": 9,
+        "isQuickReminderOnly": false
+      },
+      {
+        "id": "math9_ch6_t2",
+        "title": "دستگاه معادله‌های خطی (فصل ۶ ریاضی نهم)",
+        "grade": 9,
+        "isQuickReminderOnly": false
+      }
+    ],
+    "edges": [
+      { "fromNodeId": "prereq_g7_signed_nums", "toNodeId": "prereq_g8_pow_basics" },
+      { "fromNodeId": "prereq_g7_signed_nums", "toNodeId": "prereq_g8_algebra_mult" },
+      { "fromNodeId": "prereq_g8_pow_basics", "toNodeId": "math9_ch4_t1" },
+      { "fromNodeId": "math9_ch4_t1", "toNodeId": "math9_ch4_t2" },
+      { "fromNodeId": "prereq_g8_algebra_mult", "toNodeId": "math9_ch5_t1" },
+      { "fromNodeId": "math9_ch4_t1", "toNodeId": "math9_ch5_t1" },
+      { "fromNodeId": "math9_ch5_t1", "toNodeId": "math9_ch5_t2" },
+      { "fromNodeId": "math9_ch5_t2", "toNodeId": "math9_ch6_t1" },
+      { "fromNodeId": "math9_ch6_t1", "toNodeId": "math9_ch6_t2" }
+    ]
+  }
+}

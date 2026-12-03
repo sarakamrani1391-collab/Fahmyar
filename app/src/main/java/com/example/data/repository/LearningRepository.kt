@@ -2,36 +2,38 @@ package com.example.data.repository
 
 import android.content.Context
 import com.example.data.content.ContentPackLoader
-import com.example.data.content.ContentUpdateRepository
 import com.example.data.content.LoadedCurriculum
-import com.example.data.content.UpdateCheckResult
 import com.example.data.local.datastore.UserPreferencesDataStore
-import com.example.data.local.db.AchievementEntity
 import com.example.data.local.db.AppDatabase
 import com.example.data.local.db.AttemptEntity
-import com.example.data.local.db.CaseFileEntity
-import com.example.data.local.db.ContentVersionEntity
-import com.example.data.local.db.MasteryEntity
-import com.example.data.local.db.UserProfileEntity
-import com.example.data.sync.ContentUpdateWorker
-import com.example.domain.engine.AdaptiveLearningEngine
-import com.example.domain.engine.CaseFileManager
+import com.example.data.local.db.CaseRoomEntity
+import com.example.data.local.db.Sm2ReviewEntity
+import com.example.data.local.db.TeachProgressEntity
+import com.example.data.local.db.TeacherApprovedOverrideEntity
+import com.example.data.local.db.TopicMasteryEntity
+import com.example.data.local.db.StudentProfileEntity
+import com.example.data.local.db.UnlockedBadgeEntity
+import com.example.domain.engine.CaseRoomEngine
+import com.example.domain.engine.ConfidenceMatrixEngine
+import com.example.domain.engine.CrimeSceneEvaluator
 import com.example.domain.engine.GamificationEngine
-import com.example.domain.engine.MisconceptionDetector
-import com.example.domain.model.Achievement
-import com.example.domain.model.Attempt
-import com.example.domain.model.CaseFile
-import com.example.domain.model.CaseStatus
-import com.example.domain.model.ContentVersion
-import com.example.domain.model.DailyMission
-import com.example.domain.model.ErrorAnalysisResult
-import com.example.domain.model.LearningMastery
-import com.example.domain.model.PracticeMode
-import com.example.domain.model.Question
-import com.example.domain.model.Subject
+import com.example.domain.engine.MasteryAndSm2Engine
+import com.example.domain.engine.MisconceptionDiagnosticEngine
+import com.example.domain.engine.PrerequisiteGraphEngine
+import com.example.domain.engine.TeachDetectiveEngine
+import com.example.domain.model.AttemptRecord
+import com.example.domain.model.CaseRoomItem
+import com.example.domain.model.CaseRoomStatus
+import com.example.domain.model.ConfidenceLevel
+import com.example.domain.model.CrimeSceneCase
+import com.example.domain.model.CrimeSceneEvaluationResult
+import com.example.domain.model.LearningBadge
+import com.example.domain.model.Sm2ReviewState
+import com.example.domain.model.StudentProfile
+import com.example.domain.model.TeachDetectiveCase
+import com.example.domain.model.TeachEvaluationResult
 import com.example.domain.model.ThemePreference
-import com.example.domain.model.Topic
-import com.example.domain.model.UserProfile
+import com.example.domain.model.TopicMasteryState
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -43,13 +45,19 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
-data class SubmissionOutcome(
-  val attempt: Attempt,
-  val analysis: ErrorAnalysisResult,
-  val updatedCase: CaseFile?,
+data class CrimeSubmissionOutcome(
+  val evaluation: CrimeSceneEvaluationResult,
+  val attempt: AttemptRecord,
+  val updatedCaseRoom: CaseRoomItem,
   val earnedXp: Int,
-  val newlyUnlockedBadges: List<Achievement>,
-  val caseJustSolved: Boolean,
+  val newlyUnlockedBadges: List<LearningBadge>,
+  val nextSm2ReviewAt: Long?,
+)
+
+data class TeachSubmissionOutcome(
+  val evaluation: TeachEvaluationResult,
+  val earnedXp: Int,
+  val newlyUnlockedBadges: List<LearningBadge>,
 )
 
 class LearningRepository(context: Context) {
@@ -59,288 +67,316 @@ class LearningRepository(context: Context) {
   private val dao = db.learningDao()
   private val prefs = UserPreferencesDataStore(appContext)
   private val loader = ContentPackLoader(appContext)
-  private val updater = ContentUpdateRepository(appContext, loader, dao)
 
-  val misconceptionDetector = MisconceptionDetector()
-  val adaptiveEngine = AdaptiveLearningEngine()
-  val caseFileManager = CaseFileManager()
+  val confidenceEngine = ConfidenceMatrixEngine()
+  val crimeEvaluator = CrimeSceneEvaluator(confidenceEngine)
+  val teachEngine = TeachDetectiveEngine()
+  val misconceptionEngine = MisconceptionDiagnosticEngine()
+  val masteryAndSm2Engine = MasteryAndSm2Engine()
+  val caseRoomEngine = CaseRoomEngine()
+  val prerequisiteEngine = PrerequisiteGraphEngine()
   val gamificationEngine = GamificationEngine()
 
   private val _curriculum = MutableStateFlow<LoadedCurriculum?>(null)
   val curriculum: StateFlow<LoadedCurriculum?> = _curriculum.asStateFlow()
 
-  val attempts: Flow<List<Attempt>> =
+  val attempts: Flow<List<AttemptRecord>> =
     dao.observeAllAttempts().map { list -> list.map { it.toDomain() } }
 
-  val masteries: Flow<List<LearningMastery>> =
-    dao.observeAllMastery().map { list -> list.map { it.toDomain() } }
+  val caseRoomItems: Flow<List<CaseRoomItem>> =
+    dao.observeCaseRoom().map { list -> list.map { it.toDomain() } }
 
-  val caseFiles: Flow<List<CaseFile>> =
-    dao.observeAllCaseFiles().map { list -> list.map { it.toDomain() } }
+  val sm2Reviews: Flow<List<Sm2ReviewState>> =
+    dao.observeSm2Reviews().map { list -> list.map { it.toDomain() } }
 
-  val userProfile: Flow<UserProfile> =
-    dao.observeUserProfile().map { entity ->
-      entity?.toDomain() ?: defaultProfile()
+  val topicMasteries: Flow<List<TopicMasteryState>> =
+    dao.observeTopicMasteries().map { list -> list.map { it.toDomain() } }
+
+  val convincedTeachCaseIds: Flow<Set<String>> =
+    dao.observeTeachProgress().map { list ->
+      list.filter { it.isConvinced }.map { it.teachCaseId }.toSet()
     }
 
-  val contentVersion: Flow<ContentVersion?> =
-    dao.observeContentVersion().map { it?.toDomain() }
+  val approvedMisconceptionOverrides: Flow<Set<String>> =
+    dao.observeTeacherApprovedOverrides().map { list -> list.map { it.misconceptionId }.toSet() }
+
+  val studentProfile: Flow<StudentProfile> =
+    dao.observeStudentProfile().map { it?.toDomain() ?: defaultProfile() }
 
   val themePreference: Flow<ThemePreference> = prefs.themePreference
-  val showStepHints: Flow<Boolean> = prefs.showStepHints
-  val autoWifiUpdate: Flow<Boolean> = prefs.autoWifiUpdate
-  val contentUpdateUrl: Flow<String> = prefs.contentUpdateUrl
+  val devShowDraftMisconceptions: Flow<Boolean> = prefs.devShowDraftMisconceptions
+  val lastActiveCaseId: Flow<String?> = prefs.lastActiveCaseId
 
-  val achievements: Flow<List<Achievement>> =
-    combine(
-      attempts,
-      caseFiles,
-      masteries,
-      userProfile,
-      dao.observeUnlockedAchievements(),
-    ) { att, cases, mast, profile, unlocked ->
-      val unlockedMap = unlocked.associate { it.id to it.unlockedAt }
-      gamificationEngine.evaluateAchievements(
+  val badges: Flow<List<LearningBadge>> =
+    combine(attempts, caseRoomItems, convincedTeachCaseIds, topicMasteries) {
+      att,
+      cases,
+      convinced,
+      mast ->
+      gamificationEngine.evaluateBadges(
         attempts = att,
-        cases = cases,
+        solvedCaseCount = cases.count { it.status == CaseRoomStatus.SOLVED },
+        convincedCount = convinced.size,
         masteries = mast,
-        streakDays = profile.streakDays,
-        existingUnlockedTimes = unlockedMap,
       )
-    }
-
-  val dailyMissions: Flow<List<DailyMission>> =
-    combine(attempts, caseFiles) { att, cases ->
-      val todayStart = startOfTodayMillis()
-      val todayAtt = att.filter { it.timestamp >= todayStart }
-      gamificationEngine.buildDailyMissions(todayAtt, cases)
     }
 
   suspend fun initialize() {
-    val loaded = loader.loadCurriculum()
-    _curriculum.value = loaded
-
-    if (dao.getUserProfileOnce() == null) {
-      dao.upsertUserProfile(UserProfileEntity.fromDomain(defaultProfile()))
-    }
-    val existingVer = dao.getContentVersionOnce()
-    if (existingVer == null || existingVer.versionCode < loaded.version.versionCode) {
-      dao.upsertContentVersion(
-        ContentVersionEntity(
-          id = 1,
-          versionCode = loaded.version.versionCode,
-          versionName = loaded.version.versionName,
-          updatedAt = loaded.version.updatedAt,
-          sourceUrl = loaded.version.sourceUrl,
-          checksumSha256 = loaded.version.checksumSha256,
-          statusMessage = loaded.version.statusMessage,
-          isBundled = loaded.version.isBundled,
-        )
-      )
+    _curriculum.value = loader.loadCurriculum()
+    val todayKey = currentDayKey(System.currentTimeMillis())
+    val existing = dao.getStudentProfileOnce()
+    if (existing == null) {
+      dao.upsertStudentProfile(StudentProfileEntity.fromDomain(defaultProfile(todayKey)))
+    } else if (existing.currentSessionKey != todayKey) {
+      dao.upsertStudentProfile(existing.copy(currentSessionKey = todayKey))
     }
   }
 
-  suspend fun submitAnswer(
-    subject: Subject,
-    topic: Topic,
-    question: Question,
-    selectedOptionId: String,
-    mode: PracticeMode,
+  suspend fun submitCrimeSceneAttempt(
+    crimeCase: CrimeSceneCase,
+    selectedLines: Set<Int>,
+    selectedMisconceptionId: String,
+    selectedWhyOptionId: String,
+    selectedSolutionSteps: Map<Int, String>,
+    confidence: ConfidenceLevel,
     timeSpentMs: Long,
-  ): SubmissionOutcome {
+  ): CrimeSubmissionOutcome {
     val now = System.currentTimeMillis()
-    val topicHistory = dao.getAttemptsForTopic(topic.id).map { it.toDomain() }
+    val sessionKey = currentDayKey(now)
+    val topicAttempts = dao.getAttemptsForTopic(crimeCase.topicId).map { it.toDomain() }
+    val priorWrongCount = topicAttempts.count { !it.isOverallCorrect }
 
-    val analysis =
-      misconceptionDetector.analyzeResponse(
-        question = question,
-        selectedOptionId = selectedOptionId,
-        topic = topic,
-        historyInTopic = topicHistory,
-        timeSpentMs = timeSpentMs,
+    val eval =
+      crimeEvaluator.evaluate(
+        crimeCase = crimeCase,
+        selectedLineNumbers = selectedLines,
+        selectedMisconceptionId = selectedMisconceptionId,
+        selectedWhyOptionId = selectedWhyOptionId,
+        selectedSolutionStepOptions = selectedSolutionSteps,
+        confidence = confidence,
+        priorWrongCountOnTopic = priorWrongCount,
       )
 
-    val selectedOpt = question.options.firstOrNull { it.id == selectedOptionId }
-    val attempt =
-      Attempt(
-        questionId = question.id,
-        topicId = topic.id,
-        subjectId = subject.id,
-        selectedOptionId = selectedOptionId,
-        isCorrect = analysis.isCorrect,
-        mode = mode,
-        detectedMisconceptionType = if (analysis.isCorrect) null else analysis.detectedType,
-        misconceptionTag =
-          if (analysis.isCorrect) null
-          else question.misconceptionTags.firstOrNull() ?: selectedOpt?.misconceptionTypeIfSelected?.name,
+    val record =
+      AttemptRecord(
+        caseId = crimeCase.id,
+        topicId = crimeCase.topicId,
+        chapterId = crimeCase.chapterId,
+        subjectId = crimeCase.subjectId,
+        selectedLineNumbers = selectedLines.sorted(),
+        selectedMisconceptionId = selectedMisconceptionId,
+        selectedWhyOptionId = selectedWhyOptionId,
+        isLineCorrect = eval.isLineCorrect,
+        isMisconceptionCorrect = eval.isMisconceptionCorrect,
+        isWhyCorrect = eval.isWhyCorrect,
+        isSolutionBuildCorrect = eval.isSolutionBuildCorrect,
+        isOverallCorrect = eval.isOverallCorrect,
+        confidence = confidence,
+        outcomeCell = eval.outcomeCell,
         timeSpentMs = timeSpentMs,
+        sessionKey = sessionKey,
         timestamp = now,
       )
+    dao.insertAttempt(AttemptEntity.fromDomain(record))
 
-    dao.insertAttempt(AttemptEntity.fromDomain(attempt))
-
-    val updatedHistory = topicHistory + attempt
-    val newMastery =
-      adaptiveEngine.evaluateMastery(
-        topicId = topic.id,
-        subjectId = subject.id,
-        attemptsInTopic = updatedHistory,
+    // ثبت/به‌روزرسانی وضعیت در اتاق پرونده‌ها
+    val existingCase = dao.getCaseRoomItem(crimeCase.id)?.toDomain()
+    val evidenceNote =
+      if (eval.isOverallCorrect) {
+        "بررسی موفق (${confidence.labelFa}) — ${eval.outcomeCell.labelFa}"
+      } else {
+        "خطا (${confidence.labelFa}) — ${eval.outcomeCell.labelFa}"
+      }
+    val updatedCase =
+      caseRoomEngine.updateCaseOnAttempt(
+        existing = existingCase,
+        crimeCase = crimeCase,
+        eval = eval,
+        evidenceNote = evidenceNote,
         nowMs = now,
       )
-    dao.upsertMastery(MasteryEntity.fromDomain(newMastery))
+    dao.upsertCaseRoomItem(CaseRoomEntity.fromDomain(updatedCase))
+    prefs.setLastActiveCaseId(
+      if (updatedCase.status == CaseRoomStatus.SOLVED) null else crimeCase.id
+    )
 
-    // مدیریت پرونده‌های کارآگاه
-    val existingCase = dao.getCaseFileByTopic(topic.id)?.toDomain()
-    var updatedCase: CaseFile? = existingCase
-    var caseJustSolved = false
-
-    if (!analysis.isCorrect) {
-      updatedCase =
-        caseFileManager.openOrUpdateCaseFromError(
-          existingCase = existingCase,
-          subject = subject,
-          topic = topic,
-          question = question,
-          analysis = analysis,
+    // به‌روزرسانی مرور فاصله‌دار SM-2 برای پرونده‌های حل‌شده یا در حال مرور
+    var nextReviewAt: Long? = null
+    if (updatedCase.status == CaseRoomStatus.SOLVED || dao.getSm2Review(crimeCase.id) != null) {
+      val prevSm2 = dao.getSm2Review(crimeCase.id)?.toDomain()
+      val quality = masteryAndSm2Engine.qualityFromOutcome(eval.outcomeCell)
+      val nextSm2 =
+        masteryAndSm2Engine.updateSm2(
+          current = prevSm2,
+          caseId = crimeCase.id,
+          topicId = crimeCase.topicId,
+          chapterId = crimeCase.chapterId,
+          quality = quality,
           nowMs = now,
         )
-      dao.upsertCaseFile(CaseFileEntity.fromDomain(updatedCase))
-    } else if (existingCase != null && existingCase.status != CaseStatus.SOLVED) {
-      val advanced =
-        caseFileManager.advanceCaseOnPracticeSuccess(
-          existingCase = existingCase,
-          mode = mode,
-          nowMs = now,
-        )
-      caseJustSolved = advanced.status == CaseStatus.SOLVED && existingCase.status != CaseStatus.SOLVED
-      updatedCase = advanced
-      dao.upsertCaseFile(CaseFileEntity.fromDomain(advanced))
+      dao.upsertSm2Review(Sm2ReviewEntity.fromDomain(nextSm2))
+      nextReviewAt = nextSm2.nextReviewDueAt
     }
 
-    // به‌روزرسانی پروفایل، استمرار روزانه، امتیاز واقعی و نشان‌ها
-    val currentProfile = dao.getUserProfileOnce()?.toDomain() ?: defaultProfile()
-    val wasPreviouslyWrong = topicHistory.any { !it.isCorrect }
-    val earnedXp =
-      gamificationEngine.computeXpForAttempt(
-        isCorrect = analysis.isCorrect,
-        difficulty = question.difficulty,
-        mode = mode,
-        wasPreviouslyWrongOnTopic = wasPreviouslyWrong,
-      ) + if (caseJustSolved) 50 else 0
-
-    val allAttempts = dao.observeAllAttempts().first().map { it.toDomain() }
-    val allCases = dao.observeAllCaseFiles().first().map { it.toDomain() }
-    val allMasteries = dao.observeAllMastery().first().map { it.toDomain() }
-    val existingUnlocked = dao.observeUnlockedAchievements().first().associate { it.id to it.unlockedAt }
-
-    val todayKey = currentDayKey(now)
-    val nextStreak =
-      when {
-        currentProfile.lastStudyDayKey == todayKey -> currentProfile.streakDays.coerceAtLeast(1)
-        currentProfile.lastStudyDayKey == previousDayKey(now) -> currentProfile.streakDays + 1
-        else -> 1
-      }
-
-    val evaluatedBadges =
-      gamificationEngine.evaluateAchievements(
-        attempts = allAttempts,
-        cases = allCases,
-        masteries = allMasteries,
-        streakDays = nextStreak,
-        existingUnlockedTimes = existingUnlocked,
+    // به‌روزرسانی تسلط چندجلسه‌ای مبحث
+    val updatedTopicAttempts = topicAttempts + record
+    val topicSm2 = dao.getSm2ReviewsForTopic(crimeCase.topicId).map { it.toDomain() }
+    val mastery =
+      masteryAndSm2Engine.evaluateTopicMastery(
+        topicId = crimeCase.topicId,
+        chapterId = crimeCase.chapterId,
+        attemptsInTopic = updatedTopicAttempts,
+        sm2ReviewsInTopic = topicSm2,
         nowMs = now,
       )
-    val newlyUnlocked =
-      evaluatedBadges.filter { it.isUnlocked && it.id !in existingUnlocked.keys }
+    dao.upsertTopicMastery(TopicMasteryEntity.fromDomain(mastery))
 
+    // امتیاز واقعی و نشان‌ها
+    val earnedXp =
+      gamificationEngine.xpForCrimeScene(
+        difficulty = crimeCase.difficultyTier,
+        isOverallCorrect = eval.isOverallCorrect,
+        outcomeCell = eval.outcomeCell,
+      )
+    val (newBadges, badgeXp) = syncProfileAndBadges(earnedXp, now)
+
+    return CrimeSubmissionOutcome(
+      evaluation = eval,
+      attempt = record,
+      updatedCaseRoom = updatedCase,
+      earnedXp = earnedXp + badgeXp,
+      newlyUnlockedBadges = newBadges,
+      nextSm2ReviewAt = nextReviewAt,
+    )
+  }
+
+  suspend fun submitTeachDetectiveAttempt(
+    teachCase: TeachDetectiveCase,
+    firstValue: Int,
+    secondValue: Int,
+    selectedReasoningAnswers: Map<Int, String>,
+  ): TeachSubmissionOutcome {
+    val now = System.currentTimeMillis()
+    val eval =
+      teachEngine.evaluate(
+        teachCase = teachCase,
+        firstValue = firstValue,
+        secondValue = secondValue,
+        selectedReasoningAnswers = selectedReasoningAnswers,
+      )
+
+    val prev = dao.getTeachProgress(teachCase.id)
+    val wasAlreadyConvinced = prev?.isConvinced == true
+    val nowConvinced = wasAlreadyConvinced || eval.isConvinced
+    dao.upsertTeachProgress(
+      TeachProgressEntity(
+        teachCaseId = teachCase.id,
+        isConvinced = nowConvinced,
+        attemptsCount = (prev?.attemptsCount ?: 0) + 1,
+        updatedAt = now,
+      )
+    )
+
+    val earnedXp =
+      if (eval.isConvinced && !wasAlreadyConvinced) {
+        gamificationEngine.xpForConvincingDetective()
+      } else {
+        0
+      }
+    val (newBadges, badgeXp) = syncProfileAndBadges(earnedXp, now)
+
+    return TeachSubmissionOutcome(
+      evaluation = eval,
+      earnedXp = earnedXp + badgeXp,
+      newlyUnlockedBadges = newBadges,
+    )
+  }
+
+  private suspend fun syncProfileAndBadges(
+    earnedXp: Int,
+    nowMs: Long,
+  ): Pair<List<LearningBadge>, Int> {
+    val allAttempts = dao.observeAllAttempts().first().map { it.toDomain() }
+    val allCases = dao.observeCaseRoom().first().map { it.toDomain() }
+    val convincedCount = dao.observeTeachProgress().first().count { it.isConvinced }
+    val allMasteries = dao.observeTopicMasteries().first().map { it.toDomain() }
+    val unlockedIds = dao.observeUnlockedBadges().first().map { it.badgeId }.toSet()
+
+    val solvedCount = allCases.count { it.status == CaseRoomStatus.SOLVED }
+    val evaluatedBadges =
+      gamificationEngine.evaluateBadges(
+        attempts = allAttempts,
+        solvedCaseCount = solvedCount,
+        convincedCount = convincedCount,
+        masteries = allMasteries,
+      )
+
+    val newlyUnlocked = evaluatedBadges.filter { it.isUnlocked && it.id !in unlockedIds }
     if (newlyUnlocked.isNotEmpty()) {
-      dao.insertUnlockedAchievements(
-        newlyUnlocked.map { AchievementEntity(id = it.id, unlockedAt = now) }
+      dao.insertUnlockedBadges(
+        newlyUnlocked.map { UnlockedBadgeEntity(badgeId = it.id, unlockedAt = nowMs) }
       )
     }
 
     val badgeXp = newlyUnlocked.sumOf { it.xpReward }
+    val currentProfile = dao.getStudentProfileOnce()?.toDomain() ?: defaultProfile()
     val totalXp = currentProfile.totalXp + earnedXp + badgeXp
     val (level, rankTitle) = gamificationEngine.computeLevelAndTitle(totalXp)
 
-    val updatedProfile =
-      currentProfile.copy(
-        totalXp = totalXp,
-        detectiveLevel = level,
-        detectiveRankTitle = rankTitle,
-        streakDays = nextStreak,
-        lastStudyDayKey = todayKey,
-        solvedCasesCount = allCases.count { it.status == CaseStatus.SOLVED },
+    dao.upsertStudentProfile(
+      StudentProfileEntity.fromDomain(
+        currentProfile.copy(
+          totalXp = totalXp,
+          level = level,
+          rankTitle = rankTitle,
+          solvedCrimeCasesCount = solvedCount,
+          convincedDetectiveCount = convincedCount,
+          currentSessionKey = currentDayKey(nowMs),
+        )
       )
-    dao.upsertUserProfile(UserProfileEntity.fromDomain(updatedProfile))
-
-    return SubmissionOutcome(
-      attempt = attempt,
-      analysis = analysis,
-      updatedCase = updatedCase,
-      earnedXp = earnedXp + badgeXp,
-      newlyUnlockedBadges = newlyUnlocked,
-      caseJustSolved = caseJustSolved,
     )
+
+    return newlyUnlocked to badgeXp
   }
 
   suspend fun updateDisplayName(name: String) {
     val clean = name.trim().take(30)
     if (clean.isEmpty()) return
-    val current = dao.getUserProfileOnce()?.toDomain() ?: defaultProfile()
-    dao.upsertUserProfile(UserProfileEntity.fromDomain(current.copy(displayName = clean)))
+    val current = dao.getStudentProfileOnce()?.toDomain() ?: defaultProfile()
+    dao.upsertStudentProfile(StudentProfileEntity.fromDomain(current.copy(displayName = clean)))
   }
 
   suspend fun setThemePreference(pref: ThemePreference) = prefs.setThemePreference(pref)
 
-  suspend fun setShowStepHints(enabled: Boolean) = prefs.setShowStepHints(enabled)
+  suspend fun setDevShowDraftMisconceptions(enabled: Boolean) =
+    prefs.setDevShowDraftMisconceptions(enabled)
 
-  suspend fun setAutoWifiUpdate(enabled: Boolean) {
-    prefs.setAutoWifiUpdate(enabled)
-    ContentUpdateWorker.schedulePeriodic(appContext, enabled)
-  }
-
-  suspend fun setContentUpdateUrl(url: String) = prefs.setContentUpdateUrl(url)
-
-  suspend fun triggerContentUpdate(): UpdateCheckResult {
-    val url = prefs.contentUpdateUrl.first()
-    val currentCode = dao.getContentVersionOnce()?.versionCode ?: 1
-    val result = updater.checkAndApplyUpdate(url, currentCode)
-    if (result is UpdateCheckResult.Updated) {
-      _curriculum.value = loader.loadCurriculum()
+  suspend fun toggleTeacherApproval(misconceptionId: String, approved: Boolean) {
+    if (approved) {
+      dao.insertTeacherApprovedOverride(
+        TeacherApprovedOverrideEntity(misconceptionId, System.currentTimeMillis())
+      )
+    } else {
+      dao.deleteTeacherApprovedOverride(misconceptionId)
     }
-    return result
   }
 
-  private fun defaultProfile(): UserProfile {
-    val now = System.currentTimeMillis()
-    return UserProfile(
+  suspend fun markLastActiveCase(caseId: String?) {
+    prefs.setLastActiveCaseId(caseId)
+  }
+
+  private fun defaultProfile(sessionKey: String = currentDayKey(System.currentTimeMillis())) =
+    StudentProfile(
       displayName = "دانش‌آموز پایه نهم",
-      gradeName = "پایه نهم متوسطه اول",
-      startedAt = now,
+      gradeName = "ریاضی پایه نهم",
       totalXp = 0,
-      detectiveLevel = 1,
-      detectiveRankTitle = "کارآگاه تازه‌کار",
-      streakDays = 0,
-      lastStudyDayKey = "",
-      solvedCasesCount = 0,
+      level = 1,
+      rankTitle = "کارآموز کارآگاه",
+      solvedCrimeCasesCount = 0,
+      convincedDetectiveCount = 0,
+      currentSessionKey = sessionKey,
     )
-  }
 
-  private fun currentDayKey(timeMs: Long): String {
-    return SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date(timeMs))
-  }
-
-  private fun previousDayKey(timeMs: Long): String {
-    return SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date(timeMs - 86_400_000L))
-  }
-
-  private fun startOfTodayMillis(): Long {
-    val cal = java.util.Calendar.getInstance()
-    cal.set(java.util.Calendar.HOUR_OF_DAY, 0)
-    cal.set(java.util.Calendar.MINUTE, 0)
-    cal.set(java.util.Calendar.SECOND, 0)
-    cal.set(java.util.Calendar.MILLISECOND, 0)
-    return cal.timeInMillis
-  }
+  private fun currentDayKey(timeMs: Long): String =
+    SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date(timeMs))
 }

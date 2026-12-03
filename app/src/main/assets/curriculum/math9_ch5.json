@@ -1,0 +1,679 @@
+{
+  "schemaVersion": 1,
+  "chapter": {
+    "id": "math9_ch5",
+    "subjectId": "math_9",
+    "officialNumber": 5,
+    "title": "فصل ۵: عبارت‌های جبری",
+    "description": "عبارت‌های جبری و مفهوم اتحاد، چند اتحاد دیگر، تجزیه و کاربردها، نابرابری‌ها و نامعادله‌ها",
+    "targetCaseCount": 15,
+    "topics": [
+      {
+        "id": "math9_ch5_t1",
+        "chapterId": "math9_ch5",
+        "title": "عبارت‌های جبری و اتحادها",
+        "summary": "اتحاد مربع دوجمله‌ای، اتحاد مزدوج، اتحاد جمله مشترک و کار با منفی پشت پرانتز",
+        "objectives": [
+          "بسط صحیح اتحادهای (a + b)² و (a − b)² با حفظ جمله میانی 2ab",
+          "تشخیص تفاوت اتحاد مزدوج (a − b)(a + b) = a² − b² با اتحاد مربع",
+          "اثر دادن کامل علامت منفی پشت پرانتز به همه جملات داخل پرانتز"
+        ],
+        "lessonSections": [
+          {
+            "heading": "۱. اتحاد مربع دوجمله‌ای",
+            "body": "مربع مجموع یا تفاضل دو جمله برابر است با مربع جمله اول، به اضافه یا منهای دو برابر حاصل‌ضرب دو جمله، به اضافه مربع جمله دوم. جمله میانی 2ab از ضرب (a+b)(a+b) به دست می‌آید و هرگز حذف نمی‌شود.",
+            "keyFormula": "(a + b)² = a² + 2ab + b²   |   (a − b)² = a² − 2ab + b²"
+          },
+          {
+            "heading": "۲. اتحاد مزدوج",
+            "body": "حاصل‌ضرب مجموع دو جمله در تفاضل همان دو جمله برابر تفاضل مربع‌های آن‌هاست. این اتحاد در تجزیه عبارت‌های دو‌جمله‌ای تفاضلی بسیار پرکاربرد است.",
+            "keyFormula": "(a − b)(a + b) = a² − b²"
+          }
+        ],
+        "keyPoints": [
+          "همیشه منفی پشت پرانتز مانند ضرب (-1) در تمام جملات داخل پرانتز عمل می‌کند.",
+          "در تجزیه a² − b² حتماً جذر کامل هر دو جمله (هم ضریب و هم متغیر) را بگیرید."
+        ],
+        "workedExamples": [
+          {
+            "id": "ex_ch5_1",
+            "title": "بسط اتحاد و اثر علامت منفی",
+            "problem": "عبارت (x + 4)² − (x² − 3) را ساده کنید.",
+            "steps": [
+              "(x + 4)² = x² + 8x + 16",
+              "منفی پشت پرانتز علامت هر دو جمله را تغییر می‌دهد: −(x² − 3) = −x² + 3",
+              "حاصل: (x² + 8x + 16) − x² + 3 = 8x + 19."
+            ],
+            "finalAnswer": "8x + 19",
+            "commonTrap": "حذف 8x از اتحاد مربع و تغییر ندادن علامت -3 پشت پرانتز."
+          },
+          {
+            "id": "ex_ch5_2",
+            "title": "تجزیه با اتحاد مزدوج و فاکتورگیری",
+            "problem": "عبارت 3x² − 27 را به طور کامل تجزیه کنید.",
+            "steps": [
+              "ابتدا از عامل مشترک ۳ فاکتور می‌گیریم: 3(x² − 9).",
+              "درون پرانتز اتحاد مزدوج است (9 = 3²): x² − 9 = (x − 3)(x + 3).",
+              "حاصل نهایی: 3(x − 3)(x + 3)."
+            ],
+            "finalAnswer": "3(x − 3)(x + 3)",
+            "commonTrap": "تجزیه نکردن ضریب مشترک یا اشتباه گرفتن با (x − 3)²."
+          }
+        ]
+      },
+      {
+        "id": "math9_ch5_t2",
+        "chapterId": "math9_ch5",
+        "title": "تجزیه، نابرابری‌ها و نامعادله‌ها",
+        "summary": "فاکتورگیری کامل بدون حذف جمله ۱ و قوانین تغییر جهت در حل نامعادله‌های خطی",
+        "objectives": [
+          "نگه‌داشتن ۱ هنگام خارج کردن کل یک جمله در فاکتورگیری",
+          "برعکس کردن جهت نامعادله هنگام ضرب یا تقسیم دو طرف بر عدد منفی"
+        ],
+        "lessonSections": [
+          {
+            "heading": "۱. قانون طلایی نامعادله‌ها",
+            "body": "جمع و تفریق و ضرب یا تقسیم بر عدد مثبت جهت نامعادله را تغییر نمی‌دهد؛ اما به محض ضرب یا تقسیم طرفین بر یک عدد منفی، جهت نامعادله حتماً برعکس می‌شود (< به > و بالعکس).",
+            "keyFormula": "اگر c < 0 و ac < bc آنگاه a > b"
+          }
+        ],
+        "keyPoints": [
+          "در فاکتورگیری ax + a = a(x + 1)، چون a ÷ a = 1 است، عدد ۱ هرگز صفر نمی‌شود!"
+        ],
+        "workedExamples": [
+          {
+            "id": "ex_ch5_3",
+            "title": "حل نامعادله با ضریب منفی",
+            "problem": "نامعادله 7 − 2x ≥ 15 را حل کنید.",
+            "steps": [
+              "۷ را به سمت راست می‌بریم: -2x ≥ 15 − 7 → -2x ≥ 8.",
+              "طرفین را بر -2 (منفی!) تقسیم می‌کنیم و جهت را برعکس می‌کنیم: x ≤ -4."
+            ],
+            "finalAnswer": "x ≤ -4",
+            "commonTrap": "نوشتن x ≥ -4 به علت فراموشی برعکس کردن جهت در تقسیم بر -2."
+          }
+        ]
+      }
+    ]
+  },
+  "crimeSceneCases": [
+    {
+      "id": "case_ch5_01",
+      "chapterId": "math9_ch5",
+      "topicId": "math9_ch5_t1",
+      "title": "پرونده‌ی جمله میانی گمشده",
+      "studentPersona": "حلِ علی",
+      "difficultyTier": "CONCEPTUAL_MISCONCEPTION",
+      "problemStatement": "عبارت (2x + 3)² − 4x² را ساده کنید.",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "شروع: (2x + 3)² − 4x²", "isErrorLine": false },
+        { "lineNumber": 2, "expression": "(2x + 3)² = (2x)² + 3² = 4x² + 9", "isErrorLine": true, "hintIfMissed": "توان ۲ روی جمع پخش نمی‌شود؛ اتحاد مربع دوجمله‌ای را چک کن." },
+        { "lineNumber": 3, "expression": "پس: (4x² + 9) − 4x² = 9", "isErrorLine": false }
+      ],
+      "primaryMisconceptionId": "mis_alg_binomial_middle_term",
+      "distractorMisconceptionIds": ["mis_alg_minus_paren", "mis_alg_diff_squares_factor", "mis_arith_slip"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "در بسط مربع دوجمله‌ای، جمله میانی 2(2x)(3) = 12x جا افتاده است.", "isCorrect": true },
+        { "id": "w2", "text": "باید ۳ به توان ۲ برابر ۶ می‌شد.", "isCorrect": false },
+        { "id": "w3", "text": "4x² نباید از نتیجه کم می‌شد.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "گام ۱: بسط صحیح (2x + 3)² چیست؟",
+          "options": [
+            { "id": "s1_a", "text": "4x² + 12x + 9", "isCorrect": true },
+            { "id": "s1_b", "text": "4x² + 6x + 9", "isCorrect": false },
+            { "id": "s1_c", "text": "4x² + 9", "isCorrect": false }
+          ]
+        },
+        {
+          "slotPrompt": "گام ۲: حاصل نهایی پس از کم کردن 4x² چیست؟",
+          "options": [
+            { "id": "s2_a", "text": "12x + 9", "isCorrect": true },
+            { "id": "s2_b", "text": "9", "isCorrect": false },
+            { "id": "s2_c", "text": "8x² + 12x + 9", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "در مربع دوجمله‌ای هیچ‌وقت جمله 2ab را جا نگذار!"
+    },
+    {
+      "id": "case_ch5_02",
+      "chapterId": "math9_ch5",
+      "topicId": "math9_ch5_t1",
+      "title": "منفیِ تنبل پشت پرانتز",
+      "studentPersona": "حلِ سارا",
+      "difficultyTier": "SIGN_OR_PRIORITY",
+      "problemStatement": "عبارت 5x − (2x − 3) را ساده کنید.",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "5x − (2x − 3)", "isErrorLine": false },
+        { "lineNumber": 2, "expression": "= 5x − 2x − 3", "isErrorLine": true, "hintIfMissed": "علامت منفی روی -3 داخل پرانتز هم اثر دارد!" },
+        { "lineNumber": 3, "expression": "= 3x − 3", "isErrorLine": false }
+      ],
+      "primaryMisconceptionId": "mis_alg_minus_paren",
+      "distractorMisconceptionIds": ["mis_arith_slip", "mis_alg_ineq_flip", "mis_alg_common_factor_miss"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "منفی پشت پرانتز باید علامت -3 را هم قرینه و تبدیل به +3 کند.", "isCorrect": true },
+        { "id": "w2", "text": "5x − 2x برابر 7x می‌شود.", "isCorrect": false },
+        { "id": "w3", "text": "باید عدد ۵ در پرانتز ضرب می‌شد.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "عبارت ساده‌شده درست چیست؟",
+          "options": [
+            { "id": "s1", "text": "5x − 2x + 3 = 3x + 3", "isCorrect": true },
+            { "id": "s2", "text": "3x − 3", "isCorrect": false },
+            { "id": "s3", "text": "7x + 3", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "علامت منفی پشت پرانتز، قرینه‌ساز تمام جملات داخل پرانتز است."
+    },
+    {
+      "id": "case_ch5_03",
+      "chapterId": "math9_ch5",
+      "topicId": "math9_ch5_t1",
+      "title": "لغزش ضرب در پخش پرانتز",
+      "studentPersona": "حلِ رضا",
+      "difficultyTier": "SIMPLE_COMPUTATIONAL",
+      "problemStatement": "عبارت 3(2a + 4) − 5a را ساده کنید.",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "3(2a + 4) − 5a", "isErrorLine": false },
+        { "lineNumber": 2, "expression": "= 6a + 7 − 5a", "isErrorLine": true, "hintIfMissed": "عدد ۳ در ۴ ضرب می‌شود یا جمع؟" },
+        { "lineNumber": 3, "expression": "= a + 7", "isErrorLine": false }
+      ],
+      "primaryMisconceptionId": "mis_arith_slip",
+      "distractorMisconceptionIds": ["mis_alg_minus_paren", "mis_alg_common_factor_miss", "mis_alg_binomial_middle_term"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "در ضرب ۳ در ۴، به اشتباه ۳ + ۴ = ۷ نوشته شده در حالی که ۳ × ۴ = ۱۲ است.", "isCorrect": true },
+        { "id": "w2", "text": "6a − 5a برابر 11a می‌شود.", "isCorrect": false },
+        { "id": "w3", "text": "عدد ۳ نباید در 2a ضرب می‌شد.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "پاسخ صحیح کدام است؟",
+          "options": [
+            { "id": "s1", "text": "6a + 12 − 5a = a + 12", "isCorrect": true },
+            { "id": "s2", "text": "a + 7", "isCorrect": false },
+            { "id": "s3", "text": "11a + 12", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "در توزیع ضرب، همه جملات پرانتز ضرب می‌شوند (نه جمع!)."
+    },
+    {
+      "id": "case_ch5_04",
+      "chapterId": "math9_ch5",
+      "topicId": "math9_ch5_t1",
+      "title": "مربع تفاضل بی‌جمله وسط",
+      "studentPersona": "حلِ مینا",
+      "difficultyTier": "CONCEPTUAL_MISCONCEPTION",
+      "problemStatement": "حاصل (x − 4)² را بنویسید.",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "(x − 4)²", "isErrorLine": false },
+        { "lineNumber": 2, "expression": "= x² − 16", "isErrorLine": true, "hintIfMissed": "عبارت x² − 16 برابر (x − 4)(x + 4) است نه (x − 4)²!" }
+      ],
+      "primaryMisconceptionId": "mis_alg_binomial_middle_term",
+      "distractorMisconceptionIds": ["mis_alg_diff_squares_factor", "mis_alg_minus_paren", "mis_arith_slip"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "عبارت (x − 4)² یک اتحاد مربع دوجمله‌ای است، پس حاصل x² − 8x + 16 می‌شود نه x² − 16.", "isCorrect": true },
+        { "id": "w2", "text": "باید x² + 16 می‌نوشت.", "isCorrect": false },
+        { "id": "w3", "text": "4² برابر ۸ است.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "بسط صحیح (x − 4)² کدام است؟",
+          "options": [
+            { "id": "s1", "text": "x² − 8x + 16", "isCorrect": true },
+            { "id": "s2", "text": "x² − 8x − 16", "isCorrect": false },
+            { "id": "s3", "text": "x² − 16", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "مربع هر عدد حقیقی مثبت است، پس جمله آخر (+16) و جمله میانی (-8x) هر دو لازم‌اند."
+    },
+    {
+      "id": "case_ch5_05",
+      "chapterId": "math9_ch5",
+      "topicId": "math9_ch5_t1",
+      "title": "اشتباه مزدوج و مربع در تجزیه",
+      "studentPersona": "حلِ امیر",
+      "difficultyTier": "CONCEPTUAL_MISCONCEPTION",
+      "problemStatement": "عبارت x² − 25 را تجزیه کنید.",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "x² − 25", "isErrorLine": false },
+        { "lineNumber": 2, "expression": "= (x − 5)²", "isErrorLine": true, "hintIfMissed": "اگر (x − 5)² را بسط دهی آیا x² − 25 می‌شود؟" }
+      ],
+      "primaryMisconceptionId": "mis_alg_diff_squares_factor",
+      "distractorMisconceptionIds": ["mis_alg_binomial_middle_term", "mis_alg_common_factor_miss", "mis_arith_slip"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "تفاضل دو مربع کامل با اتحاد مزدوج تجزیه می‌شود: (x − 5)(x + 5)، نه با مربع دوجمله‌ای.", "isCorrect": true },
+        { "id": "w2", "text": "جذر ۲۵ برابر ۲۵ است.", "isCorrect": false },
+        { "id": "w3", "text": "x² − 25 قابل تجزیه نیست.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "تجزیه درست x² − 25 چیست؟",
+          "options": [
+            { "id": "s1", "text": "(x − 5)(x + 5)", "isCorrect": true },
+            { "id": "s2", "text": "(x − 5)(x − 5)", "isCorrect": false },
+            { "id": "s3", "text": "(x − 25)(x + 25)", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "اگر علامت وسط منها و دو جمله مربع کامل باشند، به سراغ اتحاد مزدوج برو!"
+    },
+    {
+      "id": "case_ch5_06",
+      "chapterId": "math9_ch5",
+      "topicId": "math9_ch5_t1",
+      "title": "دو پرانتز و منفی بین آن‌ها",
+      "studentPersona": "حلِ نیما",
+      "difficultyTier": "SIGN_OR_PRIORITY",
+      "problemStatement": "عبارت 4(y − 1) − 2(y − 3) را ساده کنید.",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "4(y − 1) − 2(y − 3)", "isErrorLine": false },
+        { "lineNumber": 2, "expression": "= 4y − 4 − 2y − 6", "isErrorLine": true, "hintIfMissed": "حاصل‌ضرب (-2) در (-3) چه علامتی دارد؟" },
+        { "lineNumber": 3, "expression": "= 2y − 10", "isErrorLine": false }
+      ],
+      "primaryMisconceptionId": "mis_alg_minus_paren",
+      "distractorMisconceptionIds": ["mis_arith_slip", "mis_alg_binomial_middle_term", "mis_alg_common_factor_miss"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "در پخش کردن -2 روی (y − 3)، حاصل (-2)×(-3) برابر +6 است نه -6.", "isCorrect": true },
+        { "id": "w2", "text": "4(y − 1) برابر 4y − 1 است.", "isCorrect": false },
+        { "id": "w3", "text": "4y − 2y برابر 6y است.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "حاصل نهایی صحیح کدام است؟",
+          "options": [
+            { "id": "s1", "text": "4y − 4 − 2y + 6 = 2y + 2", "isCorrect": true },
+            { "id": "s2", "text": "2y − 10", "isCorrect": false },
+            { "id": "s3", "text": "2y + 10", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "منفی × منفی = مثبت؛ همیشه ضریب را با علامتش در جملات پرانتز ضرب کن."
+    },
+    {
+      "id": "case_ch5_07",
+      "chapterId": "math9_ch5",
+      "topicId": "math9_ch5_t2",
+      "title": "جمله یکِ ناپدیدشده در فاکتورگیری",
+      "studentPersona": "حلِ زهرا",
+      "difficultyTier": "CONCEPTUAL_MISCONCEPTION",
+      "problemStatement": "عبارت 6x² + 6x را با فاکتورگیری تجزیه کنید.",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "6x² + 6x", "isErrorLine": false },
+        { "lineNumber": 2, "expression": "عامل مشترک 6x را بیرون می‌کشیم: 6x(x)", "isErrorLine": true, "hintIfMissed": "اگر 6x(x) را دوباره ضرب کنی آیا جمله +6x برمی‌گردد؟" }
+      ],
+      "primaryMisconceptionId": "mis_alg_common_factor_miss",
+      "distractorMisconceptionIds": ["mis_alg_diff_squares_factor", "mis_arith_slip", "mis_alg_minus_paren"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "وقتی کل 6x به عنوان عامل مشترک خارج می‌شود، حاصل تقسیم 6x ÷ 6x برابر ۱ است و باید +1 داخل پرانتز بماند.", "isCorrect": true },
+        { "id": "w2", "text": "فقط عدد ۶ مشترک است و x مشترک نیست.", "isCorrect": false },
+        { "id": "w3", "text": "جواب درست 6x(x + 6) است.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "تجزیه صحیح چیست؟",
+          "options": [
+            { "id": "s1", "text": "6x(x + 1)", "isCorrect": true },
+            { "id": "s2", "text": "6x(x + 0)", "isCorrect": false },
+            { "id": "s3", "text": "6x(x + 6)", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "برای مطمئن شدن از فاکتورگیری، همیشه ذهنی پرانتز را دوباره ضرب کن!"
+    },
+    {
+      "id": "case_ch5_08",
+      "chapterId": "math9_ch5",
+      "topicId": "math9_ch5_t1",
+      "title": "ضریب فراموش‌شده در جذر مزدوج",
+      "studentPersona": "حلِ طاها",
+      "difficultyTier": "SIGN_OR_PRIORITY",
+      "problemStatement": "عبارت 4a² − 9 را تجزیه کنید.",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "4a² − 9", "isErrorLine": false },
+        { "lineNumber": 2, "expression": "= (4a − 3)(4a + 3)", "isErrorLine": true, "hintIfMissed": "آیا 4a × 4a برابر 4a² می‌شود یا 16a²؟" }
+      ],
+      "primaryMisconceptionId": "mis_alg_diff_squares_factor",
+      "distractorMisconceptionIds": ["mis_alg_binomial_middle_term", "mis_arith_slip", "mis_alg_common_factor_miss"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "از عدد ۴ هم مثل a² باید جذر گرفت؛ یعنی √(4a²) = 2a، نه 4a.", "isCorrect": true },
+        { "id": "w2", "text": "باید از ۹ هم جذر نمی‌گرفت و ۹ می‌نوشت.", "isCorrect": false },
+        { "id": "w3", "text": "جواب درست (2a − 3)² است.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "تجزیه درست 4a² − 9 کدام است؟",
+          "options": [
+            { "id": "s1", "text": "(2a − 3)(2a + 3)", "isCorrect": true },
+            { "id": "s2", "text": "(4a − 3)(4a + 3)", "isCorrect": false },
+            { "id": "s3", "text": "(2a − 9)(2a + 9)", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "در مزدوج 4a² − 9، جمله اول برابر (2a)² است."
+    },
+    {
+      "id": "case_ch5_09",
+      "chapterId": "math9_ch5",
+      "topicId": "math9_ch5_t2",
+      "title": "دام تقسیم منفی در نامعادله",
+      "studentPersona": "حلِ مریم",
+      "difficultyTier": "SIGN_OR_PRIORITY",
+      "problemStatement": "نامعادله -3x < 12 را حل کنید.",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "-3x < 12", "isErrorLine": false },
+        { "lineNumber": 2, "expression": "طرفین را بر -3 تقسیم می‌کنیم: x < -4", "isErrorLine": true, "hintIfMissed": "اگر x = -5 بگذاری، آیا -3(-5) = 15 < 12 درست است؟" }
+      ],
+      "primaryMisconceptionId": "mis_alg_ineq_flip",
+      "distractorMisconceptionIds": ["mis_arith_slip", "mis_alg_minus_paren", "mis_pow_neg_base_paren"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "با تقسیم طرفین نامعادله بر عدد منفی (-3)، جهت نامعادله باید از < به > تغییر کند.", "isCorrect": true },
+        { "id": "w2", "text": "۱۲ تقسیم بر -۳ برابر +۴ می‌شود.", "isCorrect": false },
+        { "id": "w3", "text": "جواب باید x < 4 باشد.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "مجموعه جواب صحیح کدام است؟",
+          "options": [
+            { "id": "s1", "text": "x > -4", "isCorrect": true },
+            { "id": "s2", "text": "x < -4", "isCorrect": false },
+            { "id": "s3", "text": "x > 4", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "تقسیم بر عدد منفی ترتیب اعداد را وارونه می‌کند؛ پس جهت نامعادله هم برعکس می‌شود."
+    },
+    {
+      "id": "case_ch5_10",
+      "chapterId": "math9_ch5",
+      "topicId": "math9_ch5_t2",
+      "title": "فاکتورگیری ناقص سه‌درجه",
+      "studentPersona": "حلِ سینا",
+      "difficultyTier": "CONCEPTUAL_MISCONCEPTION",
+      "problemStatement": "عبارت 5m³ − 5m را تجزیه کنید.",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "5m³ − 5m", "isErrorLine": false },
+        { "lineNumber": 2, "expression": "= 5m(m²)", "isErrorLine": true, "hintIfMissed": "جمله دوم یعنی -5m کجا رفت؟" }
+      ],
+      "primaryMisconceptionId": "mis_alg_common_factor_miss",
+      "distractorMisconceptionIds": ["mis_alg_diff_squares_factor", "mis_arith_slip", "mis_alg_minus_paren"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "با بیرون کشیدن 5m از -5m عدد -1 باقی می‌ماند؛ و بعد m² − 1 نیز با مزدوج تجزیه می‌شود.", "isCorrect": true },
+        { "id": "w2", "text": "جواب برابر 5m(m − 5) است.", "isCorrect": false },
+        { "id": "w3", "text": "توان ۳ باید حذف می‌شد.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "گام ۱: پس از فاکتورگیری چه عبارتی می‌ماند؟",
+          "options": [
+            { "id": "s1_a", "text": "5m(m² − 1)", "isCorrect": true },
+            { "id": "s1_b", "text": "5m(m²)", "isCorrect": false },
+            { "id": "s1_c", "text": "5m(m − 1)", "isCorrect": false }
+          ]
+        },
+        {
+          "slotPrompt": "گام ۲: تجزیه کامل با اتحاد مزدوج چیست؟",
+          "options": [
+            { "id": "s2_a", "text": "5m(m − 1)(m + 1)", "isCorrect": true },
+            { "id": "s2_b", "text": "5m(m − 1)²", "isCorrect": false },
+            { "id": "s2_c", "text": "5m²(m − 1)", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "تجزیه کامل یعنی هم فاکتورگیری درست و هم بررسی وجود اتحاد مزدوج در پرانتز!"
+    },
+    {
+      "id": "case_ch5_11",
+      "chapterId": "math9_ch5",
+      "topicId": "math9_ch5_t2",
+      "title": "نامعادله با ثابت سمت چپ",
+      "studentPersona": "حلِ پرهام",
+      "difficultyTier": "SIGN_OR_PRIORITY",
+      "problemStatement": "نامعادله 5 − 2x ≤ 11 را حل کنید.",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "5 − 2x ≤ 11", "isErrorLine": false },
+        { "lineNumber": 2, "expression": "-2x ≤ 11 − 5 → -2x ≤ 6", "isErrorLine": false },
+        { "lineNumber": 3, "expression": "تقسیم بر -2: x ≤ -3", "isErrorLine": true, "hintIfMissed": "در خط ۳ بر عدد منفی (-2) تقسیم کردیم!" }
+      ],
+      "primaryMisconceptionId": "mis_alg_ineq_flip",
+      "distractorMisconceptionIds": ["mis_arith_slip", "mis_alg_minus_paren", "mis_pow_neg_base_paren"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "هنگام تقسیم بر -2 در خط ۳، علامت ≤ باید به ≥ برگردد.", "isCorrect": true },
+        { "id": "w2", "text": "۱۱ − ۵ برابر ۱۶ می‌شود.", "isCorrect": false },
+        { "id": "w3", "text": "در نامعادله علامت ≥ وجود ندارد.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "جواب صحیح نامعادله چیست؟",
+          "options": [
+            { "id": "s1", "text": "x ≥ -3", "isCorrect": true },
+            { "id": "s2", "text": "x ≤ -3", "isCorrect": false },
+            { "id": "s3", "text": "x ≥ 3", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "علامت نامعادله همیشه با عمل تقسیم بر عدد منفی برعکس می‌شود."
+    },
+    {
+      "id": "case_ch5_12",
+      "chapterId": "math9_ch5",
+      "topicId": "math9_ch5_t1",
+      "title": "ضرب مزدوج یا مربع؟",
+      "studentPersona": "حلِ کاوه",
+      "difficultyTier": "CONCEPTUAL_MISCONCEPTION",
+      "problemStatement": "حاصل ضرب (3t − 2)(3t + 2) را بنویسید.",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "(3t − 2)(3t + 2)", "isErrorLine": false },
+        { "lineNumber": 2, "expression": "= 9t² − 12t + 4", "isErrorLine": true, "hintIfMissed": "یکی از پرانتزها + و دیگری − است؛ جملات میانی همدیگر را خنثی می‌کنند!" }
+      ],
+      "primaryMisconceptionId": "mis_alg_diff_squares_factor",
+      "distractorMisconceptionIds": ["mis_alg_binomial_middle_term", "mis_arith_slip", "mis_alg_minus_paren"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "این عبارت اتحاد مزدوج است نه مربع دوجمله‌ای؛ پس +6t و -6t خنثی می‌شوند و جواب 9t² − 4 است.", "isCorrect": true },
+        { "id": "w2", "text": "جمله وسط باید +12t می‌بود.", "isCorrect": false },
+        { "id": "w3", "text": "جواب برابر 3t² − 4 است.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "حاصل صحیح (3t − 2)(3t + 2) کدام است؟",
+          "options": [
+            { "id": "s1", "text": "9t² − 4", "isCorrect": true },
+            { "id": "s2", "text": "9t² + 4", "isCorrect": false },
+            { "id": "s3", "text": "3t² − 4", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "در ضرب دو پرانتز هم‌جمله با علامت مخالف، همیشه اتحاد مزدوج (a² − b²) به دست می‌آید."
+    },
+    {
+      "id": "case_ch5_13",
+      "chapterId": "math9_ch5",
+      "topicId": "math9_ch5_t1",
+      "title": "دو خطای هم‌زمان در اتحاد و پرانتز",
+      "studentPersona": "حلِ فرهاد",
+      "difficultyTier": "DOUBLE_ERROR",
+      "problemStatement": "عبارت (x + 5)² − (x − 2) را ساده کنید.",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "(x + 5)² − (x − 2)", "isErrorLine": false },
+        { "lineNumber": 2, "expression": "(x + 5)² = x² + 25", "isErrorLine": true, "hintIfMissed": "جمله میانی 2(x)(5) فراموش شده است." },
+        { "lineNumber": 3, "expression": "−(x − 2) = −x − 2، پس کل عبارت: x² − x + 23", "isErrorLine": true, "hintIfMissed": "منفی روی (-2) را چک کن!" }
+      ],
+      "primaryMisconceptionId": "mis_alg_binomial_middle_term",
+      "secondaryMisconceptionId": "mis_alg_minus_paren",
+      "distractorMisconceptionIds": ["mis_alg_diff_squares_factor", "mis_alg_ineq_flip"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "هم در خط ۲ جمله 10x از (x + 5)² حذف شده و هم در خط ۳ منفی پشت پرانتز باید -2 را به +2 تبدیل می‌کرد.", "isCorrect": true },
+        { "id": "w2", "text": "فقط خط ۳ غلط است و بسط (x + 5)² درست است.", "isCorrect": false },
+        { "id": "w3", "text": "۲۵ + ۲ برابر ۲۳ می‌شود.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "شکل ساده‌شده درست چیست؟",
+          "options": [
+            { "id": "s1", "text": "x² + 9x + 27", "isCorrect": true },
+            { "id": "s2", "text": "x² + 9x + 23", "isCorrect": false },
+            { "id": "s3", "text": "x² + 11x + 27", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "شکار عالی! هم جمله میانی 10x و هم علامت +2 هر دو پیدا و اصلاح شدند."
+    },
+    {
+      "id": "case_ch5_14",
+      "chapterId": "math9_ch5",
+      "topicId": "math9_ch5_t2",
+      "title": "دو تله در یک نامعادله پرانتزدار",
+      "studentPersona": "حلِ بهرام",
+      "difficultyTier": "DOUBLE_ERROR",
+      "problemStatement": "نامعادله 4 − (3x − 1) < 10 را حل کنید.",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "4 − (3x − 1) < 10", "isErrorLine": false },
+        { "lineNumber": 2, "expression": "4 − 3x − 1 < 10 → -3x < 7", "isErrorLine": true, "hintIfMissed": "منفی پشت پرانتز (3x − 1) را بررسی کن." },
+        { "lineNumber": 3, "expression": "تقسیم بر -3: x < -7/3", "isErrorLine": true, "hintIfMissed": "تقسیم بر -3 جهت نامعادله را تغییر می‌دهد." }
+      ],
+      "primaryMisconceptionId": "mis_alg_minus_paren",
+      "secondaryMisconceptionId": "mis_alg_ineq_flip",
+      "distractorMisconceptionIds": ["mis_alg_common_factor_miss", "mis_alg_binomial_middle_term"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "در خط ۲ علامت -1 باید +1 می‌شد (یعنی 5 − 3x < 10 → -3x < 5) و در خط ۳ با تقسیم بر -3 جهت به > برمی‌گردد.", "isCorrect": true },
+        { "id": "w2", "text": "فقط جهت نامعادله غلط است.", "isCorrect": false },
+        { "id": "w3", "text": "۳x باید مثبت می‌ماند.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "مجموعه جواب درست کدام است؟",
+          "options": [
+            { "id": "s1", "text": "x > -5/3", "isCorrect": true },
+            { "id": "s2", "text": "x < -5/3", "isCorrect": false },
+            { "id": "s3", "text": "x > -7/3", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "اول پرانتز را با علامت منفی درست باز کن، بعد هنگام تقسیم بر منفی جهت را برگردان!"
+    },
+    {
+      "id": "case_ch5_15",
+      "chapterId": "math9_ch5",
+      "topicId": "math9_ch5_t2",
+      "title": "ترکیب دو خطای تجزیه و نامعادله",
+      "studentPersona": "حلِ آرمان",
+      "difficultyTier": "DOUBLE_ERROR",
+      "problemStatement": "الف) 2x² − 18 را تجزیه کنید؛ ب) نامعادله -2x ≥ 6 را حل کنید.",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "الف) 2x² − 18 = 2(x² − 9)", "isErrorLine": false },
+        { "lineNumber": 2, "expression": "= 2(x − 9)(x + 9)", "isErrorLine": true, "hintIfMissed": "جذر ۹ برابر ۳ است نه ۹!" },
+        { "lineNumber": 3, "expression": "ب) -2x ≥ 6 → x ≥ -3", "isErrorLine": true, "hintIfMissed": "تقسیم بر -2 جهت ≥ را برعکس می‌کند." }
+      ],
+      "primaryMisconceptionId": "mis_alg_diff_squares_factor",
+      "secondaryMisconceptionId": "mis_alg_ineq_flip",
+      "distractorMisconceptionIds": ["mis_alg_common_factor_miss", "mis_alg_binomial_middle_term"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "در خط ۲ جذر ۹ گرفته نشده (درست: 2(x − 3)(x + 3)) و در خط ۳ هنگام تقسیم بر -2 جهت ≥ باید به ≤ تغییر کند.", "isCorrect": true },
+        { "id": "w2", "text": "فقط خط ۲ نادرست است.", "isCorrect": false },
+        { "id": "w3", "text": "باید x ≥ 3 می‌نوشت.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "پاسخ صحیح هر دو بخش کدام است؟",
+          "options": [
+            { "id": "s1", "text": "الف) 2(x − 3)(x + 3)   |   ب) x ≤ -3", "isCorrect": true },
+            { "id": "s2", "text": "الف) 2(x − 3)²   |   ب) x ≥ -3", "isCorrect": false },
+            { "id": "s3", "text": "الف) 2(x − 9)(x + 9)   |   ب) x ≤ -3", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "هر دو بخش تجزیه مزدوج و نامعادله منفی با دقت بالا اصلاح شدند!"
+    }
+  ],
+  "teachDetectiveCases": [
+    {
+      "id": "teach_ch5_01",
+      "chapterId": "math9_ch5",
+      "topicId": "math9_ch5_t1",
+      "title": "آیا (a + b)² برابر a² + b² است؟",
+      "relatedMisconceptionId": "mis_alg_binomial_middle_term",
+      "detectiveWrongBelief": "به نظر من توان ۲ روی جمع پخش می‌شود، پس (a + b)² دقیقاً برابر a² + b² است!",
+      "evaluationRule": "BINOMIAL_SUM_COUNTEREXAMPLE",
+      "firstVarLabel": "مقدار a",
+      "secondVarLabel": "مقدار b",
+      "candidateFirstValues": [0, 1, 2],
+      "candidateSecondValues": [0, 2, 3],
+      "reasoningBlanks": [
+        {
+          "prompt": "در بسط (a + b)(a + b)، دو جمله مساوی ab با هم جمع شده و جمله میانی ... را می‌سازند:",
+          "options": ["2ab", "a²", "0"],
+          "correctOption": "2ab"
+        }
+      ],
+      "convincedMessage": "قانع شدم! با عددهای غیرصفر دیدم که اختلاف دو طرف دقیقاً برابر 2ab است."
+    },
+    {
+      "id": "teach_ch5_02",
+      "chapterId": "math9_ch5",
+      "topicId": "math9_ch5_t1",
+      "title": "تفاوت (a − b)² با a² − b²",
+      "relatedMisconceptionId": "mis_alg_diff_squares_factor",
+      "detectiveWrongBelief": "فکر می‌کنم (a − b)² همان a² − b² است؛ علامت منها وسط هر دو است!",
+      "evaluationRule": "BINOMIAL_DIFF_COUNTEREXAMPLE",
+      "firstVarLabel": "مقدار a",
+      "secondVarLabel": "مقدار b",
+      "candidateFirstValues": [2, 3, 5],
+      "candidateSecondValues": [0, 1, 3],
+      "reasoningBlanks": [
+        {
+          "prompt": "عبارت a² − b² حاصل اتحاد ... است، نه اتحاد مربع دوجمله‌ای:",
+          "options": ["مزدوج: (a − b)(a + b)", "مربع: (a − b)²", "جمع مکعب"],
+          "correctOption": "مزدوج: (a − b)(a + b)"
+        }
+      ],
+      "convincedMessage": "عالی توضیح دادی! با مثال نقض دیدم که (a − b)² و a² − b² کاملاً متفاوت‌اند."
+    },
+    {
+      "id": "teach_ch5_03",
+      "chapterId": "math9_ch5",
+      "topicId": "math9_ch5_t1",
+      "title": "منفی پشت پرانتز چه می‌کند؟",
+      "relatedMisconceptionId": "mis_alg_minus_paren",
+      "detectiveWrongBelief": "منفی پشت پرانتز -(x − y) فقط علامت x را منفی می‌کند و حاصل می‌شود -x − y!",
+      "evaluationRule": "DISTRIBUTIVE_MINUS_OVER_PAREN",
+      "firstVarLabel": "مقدار x",
+      "secondVarLabel": "مقدار y",
+      "candidateFirstValues": [4, 5],
+      "candidateSecondValues": [0, 2, 3],
+      "reasoningBlanks": [
+        {
+          "prompt": "منفی پشت پرانتز معادل ضرب عدد ... در تمام جملات داخل پرانتز است:",
+          "options": ["-1", "+1", "0"],
+          "correctOption": "-1"
+        }
+      ],
+      "convincedMessage": "درست است! با y غیرصفر کاملاً مشخص شد که قرینه‌ی (-y) برابر (+y) می‌شود."
+    },
+    {
+      "id": "teach_ch5_04",
+      "chapterId": "math9_ch5",
+      "topicId": "math9_ch5_t2",
+      "title": "چرا جهت نامعادله با عدد منفی برعکس می‌شود؟",
+      "relatedMisconceptionId": "mis_alg_ineq_flip",
+      "detectiveWrongBelief": "در حل -2x < 6 مثل معادله تقسیم بر -2 می‌کنیم و جهت < ثابت می‌ماند: x < -3!",
+      "evaluationRule": "INEQUALITY_FLIP_NEGATIVE_DIV",
+      "firstVarLabel": "مقدار آزمایشی x",
+      "secondVarLabel": "عدد سمت راست (b در -2x < b)",
+      "candidateFirstValues": [-5, -2, 0, 1],
+      "candidateSecondValues": [6],
+      "reasoningBlanks": [
+        {
+          "prompt": "با قرار دادن x = 0، نامعادله اصلی (-2(0) < 6) برقرار است؛ پس جواب باید شامل x = 0 باشد یعنی:",
+          "options": ["x > -3", "x < -3", "x = -3"],
+          "correctOption": "x > -3"
+        }
+      ],
+      "convincedMessage": "آفرین! وقتی با x=0 یا x=-2 امتحان کردیم دیدیم ادعای قبلی من غلط بوده و جهت نامعادله حتماً برعکس می‌شود."
+    }
+  ]
+}

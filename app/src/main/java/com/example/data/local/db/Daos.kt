@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface LearningDao {
+
   @Query("SELECT * FROM attempts ORDER BY timestamp DESC")
   fun observeAllAttempts(): Flow<List<AttemptEntity>>
 
@@ -15,50 +16,65 @@ interface LearningDao {
   suspend fun getAttemptsForTopic(topicId: String): List<AttemptEntity>
 
   @Insert(onConflict = OnConflictStrategy.REPLACE)
-  suspend fun insertAttempt(attempt: AttemptEntity): Long
+  suspend fun insertAttempt(entity: AttemptEntity)
 
-  @Query("SELECT * FROM learning_mastery")
-  fun observeAllMastery(): Flow<List<MasteryEntity>>
+  @Query("SELECT * FROM case_room ORDER BY updatedAt DESC")
+  fun observeCaseRoom(): Flow<List<CaseRoomEntity>>
 
-  @Query("SELECT * FROM learning_mastery WHERE topicId = :topicId LIMIT 1")
-  suspend fun getMasteryForTopic(topicId: String): MasteryEntity?
-
-  @Insert(onConflict = OnConflictStrategy.REPLACE)
-  suspend fun upsertMastery(mastery: MasteryEntity)
-
-  @Query("SELECT * FROM case_files ORDER BY updatedAt DESC")
-  fun observeAllCaseFiles(): Flow<List<CaseFileEntity>>
-
-  @Query("SELECT * FROM case_files WHERE topicId = :topicId LIMIT 1")
-  suspend fun getCaseFileByTopic(topicId: String): CaseFileEntity?
-
-  @Query("SELECT * FROM case_files WHERE id = :caseId LIMIT 1")
-  suspend fun getCaseFileById(caseId: String): CaseFileEntity?
+  @Query("SELECT * FROM case_room WHERE caseId = :caseId LIMIT 1")
+  suspend fun getCaseRoomItem(caseId: String): CaseRoomEntity?
 
   @Insert(onConflict = OnConflictStrategy.REPLACE)
-  suspend fun upsertCaseFile(caseFile: CaseFileEntity)
+  suspend fun upsertCaseRoomItem(entity: CaseRoomEntity)
 
-  @Query("SELECT * FROM achievements")
-  fun observeUnlockedAchievements(): Flow<List<AchievementEntity>>
+  @Query("SELECT * FROM sm2_reviews ORDER BY nextReviewDueAt ASC")
+  fun observeSm2Reviews(): Flow<List<Sm2ReviewEntity>>
+
+  @Query("SELECT * FROM sm2_reviews WHERE caseId = :caseId LIMIT 1")
+  suspend fun getSm2Review(caseId: String): Sm2ReviewEntity?
+
+  @Query("SELECT * FROM sm2_reviews WHERE topicId = :topicId")
+  suspend fun getSm2ReviewsForTopic(topicId: String): List<Sm2ReviewEntity>
+
+  @Insert(onConflict = OnConflictStrategy.REPLACE)
+  suspend fun upsertSm2Review(entity: Sm2ReviewEntity)
+
+  @Query("SELECT * FROM topic_mastery")
+  fun observeTopicMasteries(): Flow<List<TopicMasteryEntity>>
+
+  @Insert(onConflict = OnConflictStrategy.REPLACE)
+  suspend fun upsertTopicMastery(entity: TopicMasteryEntity)
+
+  @Query("SELECT * FROM teach_progress")
+  fun observeTeachProgress(): Flow<List<TeachProgressEntity>>
+
+  @Query("SELECT * FROM teach_progress WHERE teachCaseId = :teachCaseId LIMIT 1")
+  suspend fun getTeachProgress(teachCaseId: String): TeachProgressEntity?
+
+  @Insert(onConflict = OnConflictStrategy.REPLACE)
+  suspend fun upsertTeachProgress(entity: TeachProgressEntity)
+
+  @Query("SELECT * FROM teacher_approved_overrides")
+  fun observeTeacherApprovedOverrides(): Flow<List<TeacherApprovedOverrideEntity>>
+
+  @Insert(onConflict = OnConflictStrategy.REPLACE)
+  suspend fun insertTeacherApprovedOverride(entity: TeacherApprovedOverrideEntity)
+
+  @Query("DELETE FROM teacher_approved_overrides WHERE misconceptionId = :misconceptionId")
+  suspend fun deleteTeacherApprovedOverride(misconceptionId: String)
+
+  @Query("SELECT * FROM student_profile WHERE id = 1 LIMIT 1")
+  fun observeStudentProfile(): Flow<StudentProfileEntity?>
+
+  @Query("SELECT * FROM student_profile WHERE id = 1 LIMIT 1")
+  suspend fun getStudentProfileOnce(): StudentProfileEntity?
+
+  @Insert(onConflict = OnConflictStrategy.REPLACE)
+  suspend fun upsertStudentProfile(entity: StudentProfileEntity)
+
+  @Query("SELECT * FROM unlocked_badges")
+  fun observeUnlockedBadges(): Flow<List<UnlockedBadgeEntity>>
 
   @Insert(onConflict = OnConflictStrategy.IGNORE)
-  suspend fun insertUnlockedAchievements(items: List<AchievementEntity>)
-
-  @Query("SELECT * FROM user_profile WHERE id = 1 LIMIT 1")
-  fun observeUserProfile(): Flow<UserProfileEntity?>
-
-  @Query("SELECT * FROM user_profile WHERE id = 1 LIMIT 1")
-  suspend fun getUserProfileOnce(): UserProfileEntity?
-
-  @Insert(onConflict = OnConflictStrategy.REPLACE)
-  suspend fun upsertUserProfile(profile: UserProfileEntity)
-
-  @Query("SELECT * FROM content_version WHERE id = 1 LIMIT 1")
-  fun observeContentVersion(): Flow<ContentVersionEntity?>
-
-  @Query("SELECT * FROM content_version WHERE id = 1 LIMIT 1")
-  suspend fun getContentVersionOnce(): ContentVersionEntity?
-
-  @Insert(onConflict = OnConflictStrategy.REPLACE)
-  suspend fun upsertContentVersion(version: ContentVersionEntity)
+  suspend fun insertUnlockedBadges(entities: List<UnlockedBadgeEntity>)
 }

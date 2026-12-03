@@ -2,247 +2,260 @@ package com.example.data.local.db
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import com.example.domain.model.Attempt
-import com.example.domain.model.CaseFile
-import com.example.domain.model.CaseStatus
-import com.example.domain.model.ContentVersion
-import com.example.domain.model.DifficultyLevel
-import com.example.domain.model.LearningMastery
-import com.example.domain.model.MasteryStatus
-import com.example.domain.model.MisconceptionType
-import com.example.domain.model.PracticeMode
-import com.example.domain.model.UserProfile
+import com.example.domain.model.AttemptRecord
+import com.example.domain.model.CaseRoomItem
+import com.example.domain.model.CaseRoomStatus
+import com.example.domain.model.ConfidenceLevel
+import com.example.domain.model.ConfidenceOutcomeCell
+import com.example.domain.model.Sm2ReviewState
+import com.example.domain.model.StudentProfile
+import com.example.domain.model.TopicMasteryState
+import com.example.domain.model.TopicMasteryStatus
 
 @Entity(tableName = "attempts")
 data class AttemptEntity(
   @PrimaryKey(autoGenerate = true) val id: Long = 0,
-  val questionId: String,
+  val caseId: String,
   val topicId: String,
+  val chapterId: String,
   val subjectId: String,
-  val selectedOptionId: String,
-  val isCorrect: Boolean,
-  val modeName: String,
-  val detectedMisconceptionName: String?,
-  val misconceptionTag: String?,
+  val selectedLineNumbersCsv: String,
+  val selectedMisconceptionId: String,
+  val selectedWhyOptionId: String,
+  val isLineCorrect: Boolean,
+  val isMisconceptionCorrect: Boolean,
+  val isWhyCorrect: Boolean,
+  val isSolutionBuildCorrect: Boolean,
+  val isOverallCorrect: Boolean,
+  val confidenceName: String,
+  val outcomeCellName: String,
   val timeSpentMs: Long,
+  val sessionKey: String,
   val timestamp: Long,
 ) {
-  fun toDomain(): Attempt =
-    Attempt(
+  fun toDomain(): AttemptRecord =
+    AttemptRecord(
       id = id,
-      questionId = questionId,
+      caseId = caseId,
       topicId = topicId,
+      chapterId = chapterId,
       subjectId = subjectId,
-      selectedOptionId = selectedOptionId,
-      isCorrect = isCorrect,
-      mode = runCatching { PracticeMode.valueOf(modeName) }.getOrDefault(PracticeMode.INDEPENDENT),
-      detectedMisconceptionType =
-        detectedMisconceptionName?.let { name ->
-          runCatching { MisconceptionType.valueOf(name) }.getOrNull()
-        },
-      misconceptionTag = misconceptionTag,
+      selectedLineNumbers =
+        selectedLineNumbersCsv.split(',').mapNotNull { it.trim().toIntOrNull() },
+      selectedMisconceptionId = selectedMisconceptionId,
+      selectedWhyOptionId = selectedWhyOptionId,
+      isLineCorrect = isLineCorrect,
+      isMisconceptionCorrect = isMisconceptionCorrect,
+      isWhyCorrect = isWhyCorrect,
+      isSolutionBuildCorrect = isSolutionBuildCorrect,
+      isOverallCorrect = isOverallCorrect,
+      confidence = ConfidenceLevel.valueOf(confidenceName),
+      outcomeCell = ConfidenceOutcomeCell.valueOf(outcomeCellName),
       timeSpentMs = timeSpentMs,
+      sessionKey = sessionKey,
       timestamp = timestamp,
     )
 
   companion object {
-    fun fromDomain(attempt: Attempt): AttemptEntity =
+    fun fromDomain(record: AttemptRecord): AttemptEntity =
       AttemptEntity(
-        id = attempt.id,
-        questionId = attempt.questionId,
-        topicId = attempt.topicId,
-        subjectId = attempt.subjectId,
-        selectedOptionId = attempt.selectedOptionId,
-        isCorrect = attempt.isCorrect,
-        modeName = attempt.mode.name,
-        detectedMisconceptionName = attempt.detectedMisconceptionType?.name,
-        misconceptionTag = attempt.misconceptionTag,
-        timeSpentMs = attempt.timeSpentMs,
-        timestamp = attempt.timestamp,
+        id = record.id,
+        caseId = record.caseId,
+        topicId = record.topicId,
+        chapterId = record.chapterId,
+        subjectId = record.subjectId,
+        selectedLineNumbersCsv = record.selectedLineNumbers.joinToString(","),
+        selectedMisconceptionId = record.selectedMisconceptionId,
+        selectedWhyOptionId = record.selectedWhyOptionId,
+        isLineCorrect = record.isLineCorrect,
+        isMisconceptionCorrect = record.isMisconceptionCorrect,
+        isWhyCorrect = record.isWhyCorrect,
+        isSolutionBuildCorrect = record.isSolutionBuildCorrect,
+        isOverallCorrect = record.isOverallCorrect,
+        confidenceName = record.confidence.name,
+        outcomeCellName = record.outcomeCell.name,
+        timeSpentMs = record.timeSpentMs,
+        sessionKey = record.sessionKey,
+        timestamp = record.timestamp,
       )
   }
 }
 
-@Entity(tableName = "learning_mastery")
-data class MasteryEntity(
-  @PrimaryKey val topicId: String,
-  val subjectId: String,
-  val masteryScore: Float,
-  val independentCorrectCount: Int,
-  val independentAttemptCount: Int,
-  val streakCount: Int,
-  val currentDifficultyName: String,
+@Entity(tableName = "case_room")
+data class CaseRoomEntity(
+  @PrimaryKey val caseId: String,
+  val title: String,
+  val chapterId: String,
+  val topicId: String,
   val statusName: String,
-  val lastPracticedAt: Long,
+  val primaryMisconceptionId: String?,
+  val evidenceHistoryJoined: String,
+  val errorCount: Int,
+  val reevaluationSuccessCount: Int,
+  val updatedAt: Long,
+) {
+  fun toDomain(): CaseRoomItem =
+    CaseRoomItem(
+      caseId = caseId,
+      title = title,
+      chapterId = chapterId,
+      topicId = topicId,
+      status = CaseRoomStatus.valueOf(statusName),
+      primaryMisconceptionId = primaryMisconceptionId,
+      evidenceHistory =
+        if (evidenceHistoryJoined.isBlank()) emptyList()
+        else evidenceHistoryJoined.split("||"),
+      errorCount = errorCount,
+      reevaluationSuccessCount = reevaluationSuccessCount,
+      updatedAt = updatedAt,
+    )
+
+  companion object {
+    fun fromDomain(item: CaseRoomItem): CaseRoomEntity =
+      CaseRoomEntity(
+        caseId = item.caseId,
+        title = item.title,
+        chapterId = item.chapterId,
+        topicId = item.topicId,
+        statusName = item.status.name,
+        primaryMisconceptionId = item.primaryMisconceptionId,
+        evidenceHistoryJoined = item.evidenceHistory.joinToString("||"),
+        errorCount = item.errorCount,
+        reevaluationSuccessCount = item.reevaluationSuccessCount,
+        updatedAt = item.updatedAt,
+      )
+  }
+}
+
+@Entity(tableName = "sm2_reviews")
+data class Sm2ReviewEntity(
+  @PrimaryKey val caseId: String,
+  val topicId: String,
+  val chapterId: String,
+  val easinessFactor: Float,
+  val intervalDays: Int,
+  val repetitions: Int,
+  val lastReviewedAt: Long,
   val nextReviewDueAt: Long,
 ) {
-  fun toDomain(): LearningMastery =
-    LearningMastery(
+  fun toDomain(): Sm2ReviewState =
+    Sm2ReviewState(
+      caseId = caseId,
       topicId = topicId,
-      subjectId = subjectId,
-      masteryScore = masteryScore,
-      independentCorrectCount = independentCorrectCount,
-      independentAttemptCount = independentAttemptCount,
-      streakCount = streakCount,
-      currentDifficulty =
-        runCatching { DifficultyLevel.valueOf(currentDifficultyName) }
-          .getOrDefault(DifficultyLevel.EASY),
-      status =
-        runCatching { MasteryStatus.valueOf(statusName) }.getOrDefault(MasteryStatus.LEARNING),
-      lastPracticedAt = lastPracticedAt,
+      chapterId = chapterId,
+      easinessFactor = easinessFactor,
+      intervalDays = intervalDays,
+      repetitions = repetitions,
+      lastReviewedAt = lastReviewedAt,
       nextReviewDueAt = nextReviewDueAt,
     )
 
   companion object {
-    fun fromDomain(m: LearningMastery): MasteryEntity =
-      MasteryEntity(
-        topicId = m.topicId,
-        subjectId = m.subjectId,
-        masteryScore = m.masteryScore,
-        independentCorrectCount = m.independentCorrectCount,
-        independentAttemptCount = m.independentAttemptCount,
-        streakCount = m.streakCount,
-        currentDifficultyName = m.currentDifficulty.name,
-        statusName = m.status.name,
-        lastPracticedAt = m.lastPracticedAt,
-        nextReviewDueAt = m.nextReviewDueAt,
+    fun fromDomain(s: Sm2ReviewState): Sm2ReviewEntity =
+      Sm2ReviewEntity(
+        caseId = s.caseId,
+        topicId = s.topicId,
+        chapterId = s.chapterId,
+        easinessFactor = s.easinessFactor,
+        intervalDays = s.intervalDays,
+        repetitions = s.repetitions,
+        lastReviewedAt = s.lastReviewedAt,
+        nextReviewDueAt = s.nextReviewDueAt,
       )
   }
 }
 
-@Entity(tableName = "case_files")
-data class CaseFileEntity(
-  @PrimaryKey val id: String,
-  val title: String,
-  val subjectId: String,
-  val topicId: String,
+@Entity(tableName = "topic_mastery")
+data class TopicMasteryEntity(
+  @PrimaryKey val topicId: String,
+  val chapterId: String,
+  val distinctSessionsCount: Int,
+  val validNonGuessingAttempts: Int,
+  val weightedScore: Float,
   val statusName: String,
-  val primaryMisconceptionName: String,
-  val identifiedProblem: String,
-  val evidenceSummary: String,
-  val detectiveAnalysis: String,
-  val learningRecommendation: String,
-  val recommendedQuestionIdsCsv: String,
-  val prerequisiteTopicId: String?,
-  val errorCount: Int,
-  val reevaluationSuccessCount: Int,
-  val createdAt: Long,
-  val updatedAt: Long,
+  val lastPracticedAt: Long,
 ) {
-  fun toDomain(): CaseFile =
-    CaseFile(
-      id = id,
-      title = title,
-      subjectId = subjectId,
+  fun toDomain(): TopicMasteryState =
+    TopicMasteryState(
       topicId = topicId,
-      status = runCatching { CaseStatus.valueOf(statusName) }.getOrDefault(CaseStatus.NEW),
-      primaryMisconception =
-        runCatching { MisconceptionType.valueOf(primaryMisconceptionName) }
-          .getOrDefault(MisconceptionType.NEEDS_MORE_EVIDENCE),
-      identifiedProblem = identifiedProblem,
-      evidenceSummary = evidenceSummary,
-      detectiveAnalysis = detectiveAnalysis,
-      learningRecommendation = learningRecommendation,
-      recommendedQuestionIds =
-        recommendedQuestionIdsCsv.split(",").map { it.trim() }.filter { it.isNotEmpty() },
-      prerequisiteTopicId = prerequisiteTopicId,
-      errorCount = errorCount,
-      reevaluationSuccessCount = reevaluationSuccessCount,
-      createdAt = createdAt,
-      updatedAt = updatedAt,
+      chapterId = chapterId,
+      distinctSessionsCount = distinctSessionsCount,
+      validNonGuessingAttempts = validNonGuessingAttempts,
+      weightedScore = weightedScore,
+      status = TopicMasteryStatus.valueOf(statusName),
+      lastPracticedAt = lastPracticedAt,
     )
 
   companion object {
-    fun fromDomain(c: CaseFile): CaseFileEntity =
-      CaseFileEntity(
-        id = c.id,
-        title = c.title,
-        subjectId = c.subjectId,
-        topicId = c.topicId,
-        statusName = c.status.name,
-        primaryMisconceptionName = c.primaryMisconception.name,
-        identifiedProblem = c.identifiedProblem,
-        evidenceSummary = c.evidenceSummary,
-        detectiveAnalysis = c.detectiveAnalysis,
-        learningRecommendation = c.learningRecommendation,
-        recommendedQuestionIdsCsv = c.recommendedQuestionIds.joinToString(","),
-        prerequisiteTopicId = c.prerequisiteTopicId,
-        errorCount = c.errorCount,
-        reevaluationSuccessCount = c.reevaluationSuccessCount,
-        createdAt = c.createdAt,
-        updatedAt = c.updatedAt,
+    fun fromDomain(m: TopicMasteryState): TopicMasteryEntity =
+      TopicMasteryEntity(
+        topicId = m.topicId,
+        chapterId = m.chapterId,
+        distinctSessionsCount = m.distinctSessionsCount,
+        validNonGuessingAttempts = m.validNonGuessingAttempts,
+        weightedScore = m.weightedScore,
+        statusName = m.status.name,
+        lastPracticedAt = m.lastPracticedAt,
       )
   }
 }
 
-@Entity(tableName = "achievements")
-data class AchievementEntity(
-  @PrimaryKey val id: String,
-  val unlockedAt: Long,
+@Entity(tableName = "teach_progress")
+data class TeachProgressEntity(
+  @PrimaryKey val teachCaseId: String,
+  val isConvinced: Boolean,
+  val attemptsCount: Int,
+  val updatedAt: Long,
 )
 
-@Entity(tableName = "user_profile")
-data class UserProfileEntity(
+@Entity(tableName = "teacher_approved_overrides")
+data class TeacherApprovedOverrideEntity(
+  @PrimaryKey val misconceptionId: String,
+  val approvedAt: Long,
+)
+
+@Entity(tableName = "student_profile")
+data class StudentProfileEntity(
   @PrimaryKey val id: Int = 1,
   val displayName: String,
   val gradeName: String,
-  val startedAt: Long,
   val totalXp: Int,
-  val detectiveLevel: Int,
-  val detectiveRankTitle: String,
-  val streakDays: Int,
-  val lastStudyDayKey: String,
-  val solvedCasesCount: Int,
+  val level: Int,
+  val rankTitle: String,
+  val solvedCrimeCasesCount: Int,
+  val convincedDetectiveCount: Int,
+  val currentSessionKey: String,
 ) {
-  fun toDomain(): UserProfile =
-    UserProfile(
+  fun toDomain(): StudentProfile =
+    StudentProfile(
       displayName = displayName,
       gradeName = gradeName,
-      startedAt = startedAt,
       totalXp = totalXp,
-      detectiveLevel = detectiveLevel,
-      detectiveRankTitle = detectiveRankTitle,
-      streakDays = streakDays,
-      lastStudyDayKey = lastStudyDayKey,
-      solvedCasesCount = solvedCasesCount,
+      level = level,
+      rankTitle = rankTitle,
+      solvedCrimeCasesCount = solvedCrimeCasesCount,
+      convincedDetectiveCount = convincedDetectiveCount,
+      currentSessionKey = currentSessionKey,
     )
 
   companion object {
-    fun fromDomain(p: UserProfile): UserProfileEntity =
-      UserProfileEntity(
+    fun fromDomain(p: StudentProfile): StudentProfileEntity =
+      StudentProfileEntity(
         id = 1,
         displayName = p.displayName,
         gradeName = p.gradeName,
-        startedAt = p.startedAt,
         totalXp = p.totalXp,
-        detectiveLevel = p.detectiveLevel,
-        detectiveRankTitle = p.detectiveRankTitle,
-        streakDays = p.streakDays,
-        lastStudyDayKey = p.lastStudyDayKey,
-        solvedCasesCount = p.solvedCasesCount,
+        level = p.level,
+        rankTitle = p.rankTitle,
+        solvedCrimeCasesCount = p.solvedCrimeCasesCount,
+        convincedDetectiveCount = p.convincedDetectiveCount,
+        currentSessionKey = p.currentSessionKey,
       )
   }
 }
 
-@Entity(tableName = "content_version")
-data class ContentVersionEntity(
-  @PrimaryKey val id: Int = 1,
-  val versionCode: Int,
-  val versionName: String,
-  val updatedAt: Long,
-  val sourceUrl: String,
-  val checksumSha256: String,
-  val statusMessage: String,
-  val isBundled: Boolean,
-) {
-  fun toDomain(): ContentVersion =
-    ContentVersion(
-      versionCode = versionCode,
-      versionName = versionName,
-      updatedAt = updatedAt,
-      sourceUrl = sourceUrl,
-      checksumSha256 = checksumSha256,
-      statusMessage = statusMessage,
-      isBundled = isBundled,
-    )
-}
+@Entity(tableName = "unlocked_badges")
+data class UnlockedBadgeEntity(
+  @PrimaryKey val badgeId: String,
+  val unlockedAt: Long,
+)

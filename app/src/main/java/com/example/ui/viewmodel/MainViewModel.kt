@@ -4,181 +4,197 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.data.content.LoadedCurriculum
-import com.example.data.content.UpdateCheckResult
+import com.example.data.export.MentalProfilePdfExporter
+import com.example.data.repository.CrimeSubmissionOutcome
 import com.example.data.repository.LearningRepository
-import com.example.data.repository.SubmissionOutcome
-import com.example.domain.model.Achievement
-import com.example.domain.model.Attempt
-import com.example.domain.model.CaseFile
-import com.example.domain.model.CaseStatus
-import com.example.domain.model.ContentVersion
-import com.example.domain.model.DailyMission
-import com.example.domain.model.LearningMastery
-import com.example.domain.model.MasteryStatus
-import com.example.domain.model.MisconceptionType
-import com.example.domain.model.PracticeMode
-import com.example.domain.model.Question
-import com.example.domain.model.Subject
+import com.example.data.repository.TeachSubmissionOutcome
+import com.example.domain.model.AttemptRecord
+import com.example.domain.model.CaseRoomItem
+import com.example.domain.model.CaseRoomStatus
+import com.example.domain.model.ConfidenceLevel
+import com.example.domain.model.CrimeSceneCase
+import com.example.domain.model.LearningBadge
+import com.example.domain.model.MentalProfileSummary
+import com.example.domain.model.PrerequisiteNode
+import com.example.domain.model.ProbabilisticMisconceptionSignal
+import com.example.domain.model.Sm2ReviewState
+import com.example.domain.model.StudentProfile
+import com.example.domain.model.TeachDetectiveCase
 import com.example.domain.model.ThemePreference
-import com.example.domain.model.Topic
-import com.example.domain.model.UserProfile
+import com.example.domain.model.TopicMasteryState
+import com.example.domain.model.TopicMasteryStatus
+import java.io.OutputStream
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-
-data class DetectiveRecommendation(
-  val title: String,
-  val subtitle: String,
-  val subjectId: String,
-  val topicId: String,
-  val initialTabIndex: Int,
-  val initialMode: PracticeMode?,
-)
+import kotlinx.coroutines.withContext
 
 data class MainUiState(
   val isLoading: Boolean = true,
   val curriculum: LoadedCurriculum? = null,
-  val attempts: List<Attempt> = emptyList(),
-  val masteries: List<LearningMastery> = emptyList(),
-  val masteryByTopicId: Map<String, LearningMastery> = emptyMap(),
-  val caseFiles: List<CaseFile> = emptyList(),
-  val userProfile: UserProfile? = null,
-  val achievements: List<Achievement> = emptyList(),
-  val dailyMissions: List<DailyMission> = emptyList(),
-  val contentVersion: ContentVersion? = null,
+  val attempts: List<AttemptRecord> = emptyList(),
+  val caseRoomItems: List<CaseRoomItem> = emptyList(),
+  val sm2Reviews: List<Sm2ReviewState> = emptyList(),
+  val topicMasteries: List<TopicMasteryState> = emptyList(),
+  val convincedTeachCaseIds: Set<String> = emptySet(),
+  val approvedMisconceptionOverrides: Set<String> = emptySet(),
+  val studentProfile: StudentProfile? = null,
+  val badges: List<LearningBadge> = emptyList(),
   val themePreference: ThemePreference = ThemePreference.SYSTEM,
-  val showStepHints: Boolean = true,
-  val autoWifiUpdate: Boolean = false,
-  val contentUpdateUrl: String = "",
-  val isUpdatingContent: Boolean = false,
-  val updateStatusMessage: String? = null,
+  val devShowDraftMisconceptions: Boolean = false,
+  val lastActiveCaseId: String? = null,
+  val probabilisticMisconceptions: List<ProbabilisticMisconceptionSignal> = emptyList(),
+  val confidenceCalibrationNotes: List<String> = emptyList(),
+  val dueSm2Reviews: List<Sm2ReviewState> = emptyList(),
 ) {
-  val activeCases: List<CaseFile>
-    get() = caseFiles.filter { it.status != CaseStatus.SOLVED }
+  val caseRoomById: Map<String, CaseRoomItem>
+    get() = caseRoomItems.associateBy { it.caseId }
 
-  val solvedCases: List<CaseFile>
-    get() = caseFiles.filter { it.status == CaseStatus.SOLVED }
+  val sm2ByCaseId: Map<String, Sm2ReviewState>
+    get() = sm2Reviews.associateBy { it.caseId }
 
-  val overallProgressFraction: Float
+  val masteryByTopicId: Map<String, TopicMasteryState>
+    get() = topicMasteries.associateBy { it.topicId }
+
+  val solvedCasesCount: Int
+    get() = caseRoomItems.count { it.status == CaseRoomStatus.SOLVED }
+
+  val totalCrimeCasesCount: Int
+    get() = curriculum?.crimeSceneCases?.size ?: 0
+
+  val overallReadinessFraction: Float
     get() {
-      val topicsWithContent =
-        curriculum?.allTopics?.filter { it.lesson != null }.orEmpty()
-      if (topicsWithContent.isEmpty()) return 0f
-      val sum = topicsWithContent.sumOf { t ->
-        (masteryByTopicId[t.id]?.masteryScore ?: 0f).toDouble()
-      }
-      return (sum / topicsWithContent.size).toFloat().coerceIn(0f, 1f)
+      val totalCases = totalCrimeCasesCount
+      val totalTeach = curriculum?.teachDetectiveCases?.size ?: 0
+      val denominator = totalCases + totalTeach
+      if (denominator == 0) return 0f
+      val solved = solvedCasesCount
+      val convinced = convincedTeachCaseIds.size
+      return ((solved + convinced).toFloat() / denominator).coerceIn(0f, 1f)
     }
 
-  val reviewDueTopics: List<Topic>
-    get() {
-      val all = curriculum?.allTopics.orEmpty()
-      return all.filter { masteryByTopicId[it.id]?.status == MasteryStatus.NEEDS_REVIEW }
-    }
+  fun solvedCountForChapter(chapterId: String): Int {
+    val chapterCaseIds =
+      curriculum?.casesForChapter(chapterId)?.map { it.id }?.toSet().orEmpty()
+    return caseRoomItems.count { it.caseId in chapterCaseIds && it.status == CaseRoomStatus.SOLVED }
+  }
 
-  val topMisconceptions: List<Pair<MisconceptionType, Int>>
-    get() =
-      attempts
-        .filter { !it.isCorrect && it.detectedMisconceptionType != null }
-        .groupingBy { it.detectedMisconceptionType!! }
-        .eachCount()
-        .entries
-        .sortedByDescending { it.value }
-        .map { it.key to it.value }
+  fun buildMentalProfileSummary(): MentalProfileSummary {
+    val allTopics = curriculum?.chapters?.flatMap { it.topics }.orEmpty().associateBy { it.id }
+    val strengths =
+      topicMasteries
+        .filter { it.status == TopicMasteryStatus.MASTERED }
+        .mapNotNull { allTopics[it.topicId]?.title }
+    val needsPractice =
+      topicMasteries
+        .filter {
+          it.status == TopicMasteryStatus.NEEDS_PRACTICE ||
+            it.status == TopicMasteryStatus.NEEDS_REVIEW
+        }
+        .mapNotNull { allTopics[it.topicId]?.title }
 
-  fun subjectProgress(subject: Subject): Float {
-    val topics = subject.chapters.flatMap { it.topics }.filter { it.lesson != null }
-    if (topics.isEmpty()) return 0f
-    val total = topics.sumOf { (masteryByTopicId[it.id]?.masteryScore ?: 0f).toDouble() }
-    return (total / topics.size).toFloat().coerceIn(0f, 1f)
+    val accuracy =
+      if (attempts.isEmpty()) 0
+      else ((attempts.count { it.isOverallCorrect } * 100f) / attempts.size).toInt()
+
+    return MentalProfileSummary(
+      studentName = studentProfile?.displayName ?: "دانش‌آموز پایه نهم",
+      totalAttempts = attempts.size,
+      overallAccuracyPercent = accuracy,
+      solvedCasesCount = solvedCasesCount,
+      convincedCasesCount = convincedTeachCaseIds.size,
+      topMisconceptions = probabilisticMisconceptions.take(3),
+      strengthTopics = strengths,
+      needsPracticeTopics = needsPractice,
+      confidenceCalibrationNotes = confidenceCalibrationNotes,
+      dueSm2Count = dueSm2Reviews.size,
+    )
   }
 }
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
 
   private val repository = LearningRepository(application)
-
-  private val isUpdatingContent = MutableStateFlow(false)
-  private val updateStatusMessage = MutableStateFlow<String?>(null)
+  private val pdfExporter = MentalProfilePdfExporter(application)
 
   private data class CoreBundle(
     val curriculum: LoadedCurriculum?,
-    val attempts: List<Attempt>,
-    val masteries: List<LearningMastery>,
-    val caseFiles: List<CaseFile>,
-    val profile: UserProfile,
+    val attempts: List<AttemptRecord>,
+    val caseRoomItems: List<CaseRoomItem>,
+    val sm2Reviews: List<Sm2ReviewState>,
+    val topicMasteries: List<TopicMasteryState>,
   )
 
-  private data class MetaBundle(
-    val achievements: List<Achievement>,
-    val missions: List<DailyMission>,
-    val version: ContentVersion?,
-    val theme: ThemePreference,
-    val hints: Boolean,
-  )
-
-  private data class SyncBundle(
-    val autoWifi: Boolean,
-    val updateUrl: String,
-    val isUpdating: Boolean,
-    val updateMsg: String?,
+  private data class SecondaryBundle(
+    val convincedTeachCaseIds: Set<String>,
+    val approvedOverrides: Set<String>,
+    val profile: StudentProfile,
+    val badges: List<LearningBadge>,
+    val themePreference: ThemePreference,
   )
 
   private val coreFlow: Flow<CoreBundle> =
     combine(
       repository.curriculum,
       repository.attempts,
-      repository.masteries,
-      repository.caseFiles,
-      repository.userProfile,
-    ) { curr, att, mast, cases, prof ->
-      CoreBundle(curr, att, mast, cases, prof)
+      repository.caseRoomItems,
+      repository.sm2Reviews,
+      repository.topicMasteries,
+    ) { curr, att, cases, sm2, mast ->
+      CoreBundle(curr, att, cases, sm2, mast)
     }
 
-  private val metaFlow: Flow<MetaBundle> =
+  private val secondaryFlow: Flow<SecondaryBundle> =
     combine(
-      repository.achievements,
-      repository.dailyMissions,
-      repository.contentVersion,
+      repository.convincedTeachCaseIds,
+      repository.approvedMisconceptionOverrides,
+      repository.studentProfile,
+      repository.badges,
       repository.themePreference,
-      repository.showStepHints,
-    ) { ach, miss, ver, theme, hints ->
-      MetaBundle(ach, miss, ver, theme, hints)
-    }
-
-  private val syncFlow: Flow<SyncBundle> =
-    combine(
-      repository.autoWifiUpdate,
-      repository.contentUpdateUrl,
-      isUpdatingContent,
-      updateStatusMessage,
-    ) { wifi, url, updating, msg ->
-      SyncBundle(wifi, url, updating, msg)
+    ) { convinced, overrides, prof, badges, theme ->
+      SecondaryBundle(convinced, overrides, prof, badges, theme)
     }
 
   val uiState: StateFlow<MainUiState> =
-    combine(coreFlow, metaFlow, syncFlow) { core, meta, sync ->
+    combine(
+      coreFlow,
+      secondaryFlow,
+      repository.devShowDraftMisconceptions,
+      repository.lastActiveCaseId,
+    ) { core, sec, showDrafts, lastCaseId ->
+      val now = System.currentTimeMillis()
+      val catalog = core.curriculum?.misconceptionCatalog.orEmpty()
+      val signals =
+        repository.misconceptionEngine.analyzeProbabilities(
+          attempts = core.attempts,
+          catalog = catalog,
+          approvedOverrides = sec.approvedOverrides,
+          includeDraftsInDisplay = showDrafts,
+        )
+      val calibration = repository.confidenceEngine.summarizeCalibration(core.attempts)
+      val dueReviews = core.sm2Reviews.filter { it.nextReviewDueAt in 1L..now }
+
       MainUiState(
         isLoading = core.curriculum == null,
         curriculum = core.curriculum,
         attempts = core.attempts,
-        masteries = core.masteries,
-        masteryByTopicId = core.masteries.associateBy { it.topicId },
-        caseFiles = core.caseFiles,
-        userProfile = core.profile,
-        achievements = meta.achievements,
-        dailyMissions = meta.missions,
-        contentVersion = meta.version,
-        themePreference = meta.theme,
-        showStepHints = meta.hints,
-        autoWifiUpdate = sync.autoWifi,
-        contentUpdateUrl = sync.updateUrl,
-        isUpdatingContent = sync.isUpdating,
-        updateStatusMessage = sync.updateMsg,
+        caseRoomItems = core.caseRoomItems,
+        sm2Reviews = core.sm2Reviews,
+        topicMasteries = core.topicMasteries,
+        convincedTeachCaseIds = sec.convincedTeachCaseIds,
+        approvedMisconceptionOverrides = sec.approvedOverrides,
+        studentProfile = sec.profile,
+        badges = sec.badges,
+        themePreference = sec.themePreference,
+        devShowDraftMisconceptions = showDrafts,
+        lastActiveCaseId = lastCaseId,
+        probabilisticMisconceptions = signals,
+        confidenceCalibrationNotes = calibration,
+        dueSm2Reviews = dueReviews,
       )
     }
       .stateIn(
@@ -193,120 +209,55 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
   }
 
-  suspend fun submitAnswer(
-    subject: Subject,
-    topic: Topic,
-    question: Question,
-    selectedOptionId: String,
-    mode: PracticeMode,
+  suspend fun submitCrimeSceneAttempt(
+    crimeCase: CrimeSceneCase,
+    selectedLines: Set<Int>,
+    selectedMisconceptionId: String,
+    selectedWhyOptionId: String,
+    selectedSolutionSteps: Map<Int, String>,
+    confidence: ConfidenceLevel,
     timeSpentMs: Long,
-  ): SubmissionOutcome {
-    return repository.submitAnswer(
-      subject = subject,
-      topic = topic,
-      question = question,
-      selectedOptionId = selectedOptionId,
-      mode = mode,
+  ): CrimeSubmissionOutcome =
+    repository.submitCrimeSceneAttempt(
+      crimeCase = crimeCase,
+      selectedLines = selectedLines,
+      selectedMisconceptionId = selectedMisconceptionId,
+      selectedWhyOptionId = selectedWhyOptionId,
+      selectedSolutionSteps = selectedSolutionSteps,
+      confidence = confidence,
       timeSpentMs = timeSpentMs,
     )
-  }
 
-  fun selectAdaptiveQuizQuestions(topic: Topic, count: Int = 5): List<Question> {
-    val state = uiState.value
-    val mastery = state.masteryByTopicId[topic.id]
-    val history = state.attempts.filter { it.topicId == topic.id }
-    return repository.adaptiveEngine.selectAdaptiveQuizQuestions(
-      topic = topic,
-      mastery = mastery,
-      history = history,
-      count = count,
+  suspend fun submitTeachDetectiveAttempt(
+    teachCase: TeachDetectiveCase,
+    firstValue: Int,
+    secondValue: Int,
+    selectedReasoningAnswers: Map<Int, String>,
+  ): TeachSubmissionOutcome =
+    repository.submitTeachDetectiveAttempt(
+      teachCase = teachCase,
+      firstValue = firstValue,
+      secondValue = secondValue,
+      selectedReasoningAnswers = selectedReasoningAnswers,
     )
+
+  fun findDirectPrerequisites(topicOrNodeId: String): List<PrerequisiteNode> {
+    val graph = uiState.value.curriculum?.prerequisiteGraph ?: return emptyList()
+    return repository.prerequisiteEngine.findDirectPrerequisites(topicOrNodeId, graph)
   }
 
-  fun selectTargetedQuestions(topic: Topic, caseFile: CaseFile?, limit: Int = 5): List<Question> {
-    val state = uiState.value
-    val history = state.attempts.filter { it.topicId == topic.id }
-    val weakTags =
-      history.filter { !it.isCorrect }.mapNotNull { it.misconceptionTag }.toSet()
-    val preferredTags =
-      weakTags +
-        caseFile?.recommendedQuestionIds.orEmpty().flatMap { qid ->
-          topic.lesson?.allQuestions?.firstOrNull { it.id == qid }?.misconceptionTags.orEmpty()
-        }
-    return repository.adaptiveEngine.selectTargetedPracticeQuestions(
-      topic = topic,
-      targetMisconception = caseFile?.primaryMisconception,
-      preferredTags = preferredTags,
-      limit = limit,
-    )
+  fun findPrerequisiteChain(topicOrNodeId: String): List<PrerequisiteNode> {
+    val graph = uiState.value.curriculum?.prerequisiteGraph ?: return emptyList()
+    return repository.prerequisiteEngine.findRootChain(topicOrNodeId, graph)
   }
 
-  fun recommendNextAction(): DetectiveRecommendation? {
-    val state = uiState.value
-    val curriculum = state.curriculum ?: return null
-
-    // ۱. اولویت با پرونده منتظر ارزیابی مجدد
-    val awaitingReeval = state.activeCases.firstOrNull { it.status == CaseStatus.AWAITING_REEVALUATION }
-    if (awaitingReeval != null) {
-      val topic = curriculum.findTopic(awaitingReeval.topicId)
-      if (topic?.lesson != null) {
-        return DetectiveRecommendation(
-          title = "ارزیابی مجدد پرونده «${topic.title}»",
-          subtitle = "تمرین‌های اختصاصی این پرونده انجام شده‌اند؛ با پاسخ مستقل پرونده را ببند.",
-          subjectId = topic.subjectId,
-          topicId = topic.id,
-          initialTabIndex = 8,
-          initialMode = PracticeMode.RE_EVALUATION,
-        )
+  suspend fun exportMentalProfilePdf(outputStream: OutputStream): Result<Unit> =
+    withContext(Dispatchers.IO) {
+      runCatching {
+        val summary = uiState.value.buildMentalProfileSummary()
+        pdfExporter.writePdfToStream(summary, outputStream)
       }
     }
-
-    // ۲. پرونده فعال نیازمند تمرین اختصاصی
-    val active = state.activeCases.firstOrNull()
-    if (active != null) {
-      val topic = curriculum.findTopic(active.topicId)
-      if (topic?.lesson != null) {
-        return DetectiveRecommendation(
-          title = "رفع سرنخ در «${topic.title}»",
-          subtitle = active.identifiedProblem,
-          subjectId = topic.subjectId,
-          topicId = topic.id,
-          initialTabIndex = 7,
-          initialMode = PracticeMode.TARGETED_PRACTICE,
-        )
-      }
-    }
-
-    // ۳. مبحث نیازمند مرور زمان‌بندی‌شده
-    val reviewDue = state.reviewDueTopics.firstOrNull { it.lesson != null }
-    if (reviewDue != null) {
-      return DetectiveRecommendation(
-        title = "مرور دوره‌ای «${reviewDue.title}»",
-        subtitle = "زمان مرور فاصله‌دار برای تثبیت حافظه بلندمدت فرا رسیده است.",
-        subjectId = reviewDue.subjectId,
-        topicId = reviewDue.id,
-        initialTabIndex = 5,
-        initialMode = PracticeMode.INDEPENDENT,
-      )
-    }
-
-    // ۴. اولین مبحث آماده مطالعه با بیشترین پوشش آموزشی
-    val nextTopic =
-      curriculum.allTopics.firstOrNull {
-        it.lesson != null && state.masteryByTopicId[it.id]?.status != MasteryStatus.MASTERED
-      } ?: curriculum.allTopics.firstOrNull { it.lesson != null }
-
-    return nextTopic?.let { topic ->
-      DetectiveRecommendation(
-        title = "شروع یادگیری «${topic.title}»",
-        subtitle = "درسنامه، نکات کلیدی و آزمون تطبیقی آماده بررسی کارآگاه است.",
-        subjectId = topic.subjectId,
-        topicId = topic.id,
-        initialTabIndex = 1,
-        initialMode = null,
-      )
-    }
-  }
 
   fun updateDisplayName(name: String) {
     viewModelScope.launch { repository.updateDisplayName(name) }
@@ -316,37 +267,15 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     viewModelScope.launch { repository.setThemePreference(pref) }
   }
 
-  fun setShowStepHints(enabled: Boolean) {
-    viewModelScope.launch { repository.setShowStepHints(enabled) }
+  fun setDevShowDraftMisconceptions(enabled: Boolean) {
+    viewModelScope.launch { repository.setDevShowDraftMisconceptions(enabled) }
   }
 
-  fun setAutoWifiUpdate(enabled: Boolean) {
-    viewModelScope.launch { repository.setAutoWifiUpdate(enabled) }
+  fun toggleTeacherApproval(misconceptionId: String, approved: Boolean) {
+    viewModelScope.launch { repository.toggleTeacherApproval(misconceptionId, approved) }
   }
 
-  fun setContentUpdateUrl(url: String) {
-    viewModelScope.launch { repository.setContentUpdateUrl(url) }
-  }
-
-  fun triggerContentUpdate() {
-    if (isUpdatingContent.value) return
-    viewModelScope.launch {
-      isUpdatingContent.value = true
-      updateStatusMessage.value = null
-      val result = repository.triggerContentUpdate()
-      updateStatusMessage.value =
-        when (result) {
-          is UpdateCheckResult.Updated ->
-            "بسته آموزشی نسخه ${result.newVersion} با موفقیت دریافت و تأیید شد."
-          is UpdateCheckResult.AlreadyUpToDate ->
-            "محتوای آموزشی شما به‌روز است (نسخه ${result.currentVersion})."
-          is UpdateCheckResult.Failed -> result.userMessage
-        }
-      isUpdatingContent.value = false
-    }
-  }
-
-  fun clearUpdateStatus() {
-    updateStatusMessage.value = null
+  fun markLastActiveCase(caseId: String?) {
+    viewModelScope.launch { repository.markLastActiveCase(caseId) }
   }
 }
