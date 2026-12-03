@@ -126,10 +126,10 @@ fun CaseRoomScreen(
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
               )
-              val firstChapterId = curriculum.chapters.firstOrNull()?.id
-              if (firstChapterId != null) {
-                Button(onClick = { onOpenChapter(firstChapterId) }) {
-                  Text("شروع از فصل ۴")
+              val firstChapter = curriculum.chapters.firstOrNull()
+              if (firstChapter != null) {
+                Button(onClick = { onOpenChapter(firstChapter.id) }) {
+                  Text("شروع از فصل ${firstChapter.officialNumber}")
                 }
               }
             }

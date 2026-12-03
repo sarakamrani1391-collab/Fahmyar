@@ -3,7 +3,7 @@
   "subject": {
     "id": "math_9",
     "title": "ریاضی پایه نهم",
-    "subtitle": "فصل‌های ۴، ۵ و ۶ کتاب رسمی (توان و ریشه، عبارت‌های جبری، خط و معادله‌های خطی)",
+    "subtitle": "پوشش جامع هر ۸ فصل کتاب رسمی ریاضی پایه نهم (مجموعه‌ها تا حجم و مساحت)",
     "textbookReference": "کتاب درسی ریاضی پایه نهم آموزش‌وپرورش (chap.sch.ir)",
     "accentColorHex": 4283129386
   },
@@ -96,7 +96,20 @@
       "exampleRight": "(2x + 3)² = 4x² + 12x + 9",
       "possibleRootCause": "تعمیم نادرست توان ضرب به توان جمع",
       "relatedCaseIds": ["case_ch5_01", "case_ch5_04", "case_ch5_13"],
-      "prerequisiteTopicId": "prereq_g8_algebra_mult",
+      "prerequisiteTopicId": "math9_ch5_t1",
+      "reviewStatus": "TEACHER_APPROVED"
+    },
+    {
+      "id": "mis_alg_common_term_mid",
+      "subjectId": "math_9",
+      "chapterId": "math9_ch5",
+      "title": "حذف جمله (a+b)x در اتحاد جمله مشترک",
+      "description": "در ضرب دو دوجمله‌ای (x + a)(x + b)، به اشتباه فقط جمله x² و حاصل‌ضرب ab نوشته می‌شود و جمله میانی (a + b)x فراموش می‌گردد.",
+      "exampleWrong": "(x + 2)(x + 5) = x² + 10",
+      "exampleRight": "(x + 2)(x + 5) = x² + 7x + 10",
+      "possibleRootCause": "تعمیم نادرست الگوی تک‌جمله‌ای به ضرب دوجمله‌ای‌ها بدون رسم جدول مساحت",
+      "relatedCaseIds": ["case_ch5_08", "teach_ch5_05"],
+      "prerequisiteTopicId": "math9_ch5_t3",
       "reviewStatus": "TEACHER_APPROVED"
     },
     {
@@ -202,6 +215,201 @@
       "relatedCaseIds": ["case_ch4_02", "case_ch5_03", "case_ch6_03"],
       "prerequisiteTopicId": "prereq_g7_signed_nums",
       "reviewStatus": "DRAFT"
+    },
+    {
+      "id": "mis_set_elem_vs_subset",
+      "subjectId": "math_9",
+      "chapterId": "math9_ch1",
+      "title": "اشتباه گرفتن نماد عضویت (∈) با زیرمجموعه (⊆)",
+      "description": "برای زیرمجموعه‌های تک‌عضوی یا اعضای مجموعه‌ای بین ∈ و ⊆ تمایز قائل نمی‌شوند، یا تکرار عضوها را در شمارش تعداد اعضا می‌آورند.",
+      "exampleWrong": "برای A = {1, {2}, 3} بنویسند 2 ∈ A یا {1} ∈ A",
+      "exampleRight": "{2} ∈ A و {1} ⊆ A و تکرار در مجموعه شمارش نمی‌شود",
+      "possibleRootCause": "نداشتن تصویر روشن از تفاوت «خود شیء درون مجموعه» با «مجموعه‌ای شامل آن عضو»",
+      "relatedCaseIds": ["case_ch1_01", "case_ch1_02", "case_ch1_04"],
+      "prerequisiteTopicId": "math9_ch1_t1",
+      "reviewStatus": "TEACHER_APPROVED"
+    },
+    {
+      "id": "mis_set_union_double_count",
+      "subjectId": "math_9",
+      "chapterId": "math9_ch1",
+      "title": "دوبار شمردن اعضای مشترک در اجتماع و احتمال",
+      "description": "در محاسبه n(A ∪ B) یا P(A ∪ B) به اشتباه n(A) + n(B) را جمع می‌زنند و اعضای اشتراک A ∩ B را کم نمی‌کنند.",
+      "exampleWrong": "n(A ∪ B) = n(A) + n(B) حتی با اشتراک ناتهی",
+      "exampleRight": "n(A ∪ B) = n(A) + n(B) − n(A ∩ B)",
+      "possibleRootCause": "تعمیم قانون مجموعه‌های جدا از هم به مجموعه‌های دارای هم‌پوشانی",
+      "relatedCaseIds": ["case_ch1_06", "case_ch1_08", "case_ch1_11"],
+      "prerequisiteTopicId": "math9_ch1_t3",
+      "reviewStatus": "TEACHER_APPROVED"
+    },
+    {
+      "id": "mis_set_diff_order_swap",
+      "subjectId": "math_9",
+      "chapterId": "math9_ch1",
+      "title": "جابه‌جایی ترتیب در تفاضل مجموعه‌ها و متمم",
+      "description": "تصور می‌شود A − B با B − A برابر است یا در متمم، عناصر مرجع U فراموش می‌شوند.",
+      "exampleWrong": "A − B = B − A یا (A − B) = (A ∪ B) − B بدون حذف درست",
+      "exampleRight": "A − B شامل اعضایی است که در A باشند ولی در B نباشند",
+      "possibleRootCause": "مقایسه نادرست تفاضل مجموعه‌ها با عمل جمع یا اجتماع جابه‌جایی‌پذیر",
+      "relatedCaseIds": ["case_ch1_07", "case_ch1_09", "case_ch1_12"],
+      "prerequisiteTopicId": "math9_ch1_t3",
+      "reviewStatus": "TEACHER_APPROVED"
+    },
+    {
+      "id": "mis_real_irrational_classify",
+      "subjectId": "math_9",
+      "chapterId": "math9_ch2",
+      "title": "تشخیص نادرست عددهای گنگ و گویا",
+      "description": "هر عبارتی را که علامت رادیکال یا π دارد بدون ساده‌سازی گنگ می‌دانند یا عددهای اعشاری متناوب را گنگ فرض می‌کنند.",
+      "exampleWrong": "√0.09 یا π/π گنگ است و 0.333... هم گنگ است",
+      "exampleRight": "√0.09 = 0.3 و π/π = 1 و 0.333... = 1/3 همگی گویا هستند",
+      "possibleRootCause": "تکیه بر ظاهر نماد به جای بررسی امکان نوشتن به صورت کسر صحیح a/b",
+      "relatedCaseIds": ["case_ch2_01", "case_ch2_02", "case_ch2_04"],
+      "prerequisiteTopicId": "math9_ch2_t1",
+      "reviewStatus": "TEACHER_APPROVED"
+    },
+    {
+      "id": "mis_real_interval_endpoints",
+      "subjectId": "math_9",
+      "chapterId": "math9_ch2",
+      "title": "خطا در نقطه‌های مرزی بازه و اشتراک بازه‌ها",
+      "description": "تفاوت کروشه [ ] (عضویت نقطه مرزی) و پرانتز ( ) (عدم عضویت) در محور و اشتراک/اجتماع بازه‌ها رعایت نمی‌شود.",
+      "exampleWrong": "[-2, 3) ∩ (3, 5] = {3}",
+      "exampleRight": "چون ۳ در بازه اول و دوم نیست، [-2, 3) ∩ (3, 5] = ∅",
+      "possibleRootCause": "توجه نکردن به دایره توپر و توخالی در نقاط انتهایی بازه‌ها",
+      "relatedCaseIds": ["case_ch2_05", "case_ch2_06", "case_ch2_08"],
+      "prerequisiteTopicId": "math9_ch2_t2",
+      "reviewStatus": "TEACHER_APPROVED"
+    },
+    {
+      "id": "mis_real_abs_and_sqrt_sq",
+      "subjectId": "math_9",
+      "chapterId": "math9_ch2",
+      "title": "حذف قدرمطلق در √(x²) و جمع قدرمطلق‌ها",
+      "description": "در √(x²) برای عددهای منفی به جای |x| = -x خود x نوشته می‌شود یا |a + b| را برابر |a| + |b| می‌گیرند.",
+      "exampleWrong": "√((-4)²) = -4  یا  |2 − √7| = 2 − √7",
+      "exampleRight": "√((-4)²) = |-4| = 4  و  |2 − √7| = √7 − 2",
+      "possibleRootCause": "بی‌توجهی به علامت عبارت درون قدرمطلق هنگام بیرون آوردن از قدرمطلق",
+      "relatedCaseIds": ["case_ch2_07", "case_ch2_09", "case_ch2_11", "case_ch2_12"],
+      "prerequisiteTopicId": "math9_ch2_t3",
+      "reviewStatus": "TEACHER_APPROVED"
+    },
+    {
+      "id": "mis_geom_aaa_congruence",
+      "subjectId": "math_9",
+      "chapterId": "math9_ch3",
+      "title": "پذیرفتن AAA یا SSA به عنوان حالت هم‌نهشتی مثلث‌ها",
+      "description": "دو مثلث با سه زاویه برابر (AAA) را به اشتباه هم‌نهشت می‌دانند، در حالی که تنها متشابه‌اند.",
+      "exampleWrong": "سه زاویه مثلث ABC با DEF برابر است پس ABC ≅ DEF",
+      "exampleRight": "برابری سه زاویه فقط تشابه (ABC ~ DEF) را نتیجه می‌دهد؛ برای هم‌نهشتی دست‌کم یک ضلع متناظر باید برابر باشد",
+      "possibleRootCause": "خلط کردن مفهوم شکلِ هم‌اندازه (هم‌نهشت) با شکلِ هم‌شکل (متشابه)",
+      "relatedCaseIds": ["case_ch3_03", "case_ch3_04", "case_ch3_06"],
+      "prerequisiteTopicId": "math9_ch3_t2",
+      "reviewStatus": "TEACHER_APPROVED"
+    },
+    {
+      "id": "mis_geom_triangle_ineq",
+      "subjectId": "math_9",
+      "chapterId": "math9_ch3",
+      "title": "نقض نامساوی مثلثی یا جابه‌جایی فرض و حکم",
+      "description": "سه پاره‌خط با مجموع دو ضلع کوچک‌تر مساوی یا کمتر از ضلع بزرگ‌تر را مثلث می‌پندارند یا در اثبات از حکم به عنوان فرض استفاده می‌کنند.",
+      "exampleWrong": "اضلاع ۳، ۵ و ۸ یک مثلث می‌سازند",
+      "exampleRight": "چون ۳ + ۵ = ۸ > ۸ برقرار نیست، مثلث تشکیل نمی‌شود",
+      "possibleRootCause": "رسم ذهنی بدون آزمون شرط لازم و کافی ساخت مثلث (a + b > c)",
+      "relatedCaseIds": ["case_ch3_01", "case_ch3_02", "case_ch3_05"],
+      "prerequisiteTopicId": "math9_ch3_t1",
+      "reviewStatus": "TEACHER_APPROVED"
+    },
+    {
+      "id": "mis_geom_sim_area_ratio",
+      "subjectId": "math_9",
+      "chapterId": "math9_ch3",
+      "title": "اشتباه گرفتن نسبت مساحت با نسبت تشابه",
+      "description": "وقتی اضلاع دو مثلث متشابه با نسبت k برابر می‌شوند، به اشتباه نسبت مساحت‌ها را هم برابر k می‌گیرند نه k².",
+      "exampleWrong": "اگر اضلاع مثلث ۳ برابر شوند، مساحت هم ۳ برابر می‌شود",
+      "exampleRight": "نسبت محیط‌ها k برابر ولی نسبت مساحت‌ها k² = 9 برابر می‌شود",
+      "possibleRootCause": "نادیده گرفتن دوبعدی بودن مساحت در مقایسه با تک‌بعدی بودن طول",
+      "relatedCaseIds": ["case_ch3_09", "case_ch3_10", "case_ch3_12"],
+      "prerequisiteTopicId": "math9_ch3_t4",
+      "reviewStatus": "TEACHER_APPROVED"
+    },
+    {
+      "id": "mis_rat_cancel_addend",
+      "subjectId": "math_9",
+      "chapterId": "math9_ch7",
+      "title": "خط زدن جملات جمع‌شونده در صورت و مخرج کسر گویا",
+      "description": "پیش از تجزیه صورت و مخرج، یک متغیر یا عدد را که در عمل جمع یا تفریق است به جای عامل ضربی خط می‌زنند.",
+      "exampleWrong": "(x + 4) / x = 5  یا  (x² − 9) / (x − 3) = x − 3 با خط زدن جمله‌ای",
+      "exampleRight": "ابتدا تجزیه: (x − 3)(x + 3) / (x − 3) = x + 3 (با شرط x ≠ 3)",
+      "possibleRootCause": "تعمیم قانون ساده‌سازی ضرب (a·b)/(a·c) به جمع (a+b)/(a+c)",
+      "relatedCaseIds": ["case_ch7_01", "case_ch7_02", "case_ch7_04"],
+      "prerequisiteTopicId": "math9_ch7_t1",
+      "reviewStatus": "TEACHER_APPROVED"
+    },
+    {
+      "id": "mis_rat_zero_denom_domain",
+      "subjectId": "math_9",
+      "chapterId": "math9_ch7",
+      "title": "فراموشی ریشه‌های صفرکننده مخرج و مقسوم‌علیه",
+      "description": "در تعیین مقادیر تعریف‌نشده عبارت گویا تنها مخرج نهایی بعد از ساده‌سازی یا فقط مخرج کسر اول در تقسیم بررسی می‌شود.",
+      "exampleWrong": "عبارت (x² − 1)/(x − 1) برای همه x ها تعریف‌شده است چون برابر x + 1 می‌شود",
+      "exampleRight": "در x = 1 مخرج اولیه صفر است، پس عبارت اصلی در x = 1 تعریف‌نشده است",
+      "possibleRootCause": "نادیده گرفتن اینکه ساده‌سازی فقط برای مقادیر خارج از ریشه‌های مخرج اولیه مجاز است",
+      "relatedCaseIds": ["case_ch7_03", "case_ch7_05", "case_ch7_06"],
+      "prerequisiteTopicId": "math9_ch7_t1",
+      "reviewStatus": "TEACHER_APPROVED"
+    },
+    {
+      "id": "mis_rat_sub_sign_poly_div",
+      "subjectId": "math_9",
+      "chapterId": "math9_ch7",
+      "title": "خطای علامت منفی بین دو کسر و توان غایب در تقسیم چندجمله‌ای",
+      "description": "هنگام تفریق دو کسر هم‌مخرج، علامت منفی به جمله دوم صورت داده نمی‌شود؛ یا در تقسیم چندجمله‌ای بر تک‌جمله‌ای/دوجمله‌ای فقط جمله اول تقسیم می‌شود.",
+      "exampleWrong": "(2x + 3)/x − (x − 4)/x = (x − 1)/x  یا  (x² + 4)/x = x + 4",
+      "exampleRight": "(2x + 3 − x + 4)/x = (x + 7)/x  و  (x² + 4)/x = x + 4/x",
+      "possibleRootCause": "بی‌توجهی به پرانتز نامرئی صورت کسر دوم یا ترتیب توان‌ها در تقسیم چکشی",
+      "relatedCaseIds": ["case_ch7_07", "case_ch7_08", "case_ch7_10", "case_ch7_12"],
+      "prerequisiteTopicId": "math9_ch7_t3",
+      "reviewStatus": "TEACHER_APPROVED"
+    },
+    {
+      "id": "mis_vol_sphere_scale_cube",
+      "subjectId": "math_9",
+      "chapterId": "math9_ch8",
+      "title": "نسبت خطی حجم کره یا حذف مساحت مقطع نیم‌کره",
+      "description": "تغییر شعاع با ضریب k را به صورت خطی روی حجم اثر می‌دهند (k برابر به جای k³) یا مساحت کل نیم‌کره توپر را فقط 2πr² می‌نویسند.",
+      "exampleWrong": "اگر شعاع کره ۲ برابر شود حجم هم ۲ برابر می‌شود؛ مساحت کل نیم‌کره = 2πr²",
+      "exampleRight": "حجم کره با r³ متناسب است پس ۲³=۸ برابر می‌شود؛ مساحت کل نیم‌کره توپر = 3πr²",
+      "possibleRootCause": "ندیدن توان ۳ در فرمول V = 4/3 πr³ و فراموش کردن دایره قاعده نیم‌کره",
+      "relatedCaseIds": ["case_ch8_01", "case_ch8_02", "case_ch8_03"],
+      "prerequisiteTopicId": "math9_ch8_t1",
+      "reviewStatus": "TEACHER_APPROVED"
+    },
+    {
+      "id": "mis_vol_cone_pyramid_third",
+      "subjectId": "math_9",
+      "chapterId": "math9_ch8",
+      "title": "فراموشی ضریب ۱/۳ یا اشتباه ارتفاع با مولد مخروط",
+      "description": "در محاسبه حجم هرم و مخروط ضریب ۱/۳ حذف می‌شود یا طول یال جانبی/مولد l به جای ارتفاع عمودی h در فرمول حجم قرار می‌گیرد.",
+      "exampleWrong": "حجم مخروط = πr²l  یا  حجم هرم = S × h",
+      "exampleRight": "حجم هرم و مخروط = 1/3 × S × h که h از فیثاغورس l² = r² + h² به دست می‌آید",
+      "possibleRootCause": "خلط فرمول حجم منشور و استوانه با هرم و مخروط و فرمول مساحت جانبی",
+      "relatedCaseIds": ["case_ch8_04", "case_ch8_05", "case_ch8_07"],
+      "prerequisiteTopicId": "math9_ch8_t2",
+      "reviewStatus": "TEACHER_APPROVED"
+    },
+    {
+      "id": "mis_vol_composite_hidden_face",
+      "subjectId": "math_9",
+      "chapterId": "math9_ch8",
+      "title": "محاسبه وجوه پنهان داخلی در مساحت کل احجام ترکیبی",
+      "description": "هنگام یافتن مساحت کل دو حجم چسبیده (مثلاً استوانه و مخروط هم‌قاعده)، مساحت دایره مشترک داخلی را هم در جمع سطح کل وارد می‌کنند.",
+      "exampleWrong": "مساحت کل استوانه و نیم‌کره = مساحت کل استوانه + مساحت کل نیم‌کره",
+      "exampleRight": "فقط سطوح بیرونی قابل لمس (یک قاعده استوانه + جانبی استوانه + رویه نیم‌کره) جمع می‌شوند",
+      "possibleRootCause": "اجرای مکانیکی جمع فرمول‌ها بدون تجسم سطح خارجی جسم ترکیبی",
+      "relatedCaseIds": ["case_ch8_08", "case_ch8_10", "case_ch8_12"],
+      "prerequisiteTopicId": "math9_ch8_t3",
+      "reviewStatus": "TEACHER_APPROVED"
     }
   ],
   "prerequisiteGraph": {
@@ -229,37 +437,189 @@
       },
       {
         "id": "math9_ch4_t1",
-        "title": "توان صحیح و نماد علمی (فصل ۴ ریاضی نهم)",
+        "title": "درس ۱: توان با نمای صحیح (فصل ۴ ریاضی نهم)",
+        "grade": 9,
+        "isQuickReminderOnly": false
+      },
+      {
+        "id": "math9_ch4_t3",
+        "title": "درس ۲: نماد علمی و محاسبات با آن (فصل ۴ ریاضی نهم)",
         "grade": 9,
         "isQuickReminderOnly": false
       },
       {
         "id": "math9_ch4_t2",
-        "title": "ریشه‌گیری و جمع و تفریق رادیکال‌ها (فصل ۴ ریاضی نهم)",
+        "title": "درس ۳: ریشه‌گیری و محاسبه رادیکال‌ها (فصل ۴ ریاضی نهم)",
         "grade": 9,
         "isQuickReminderOnly": false
       },
       {
         "id": "math9_ch5_t1",
-        "title": "عبارت‌های جبری و اتحادها (فصل ۵ ریاضی نهم)",
+        "title": "درس ۱: عبارت‌های جبری و اتحاد مربع دوجمله‌ای (فصل ۵ ریاضی نهم)",
+        "grade": 9,
+        "isQuickReminderOnly": false
+      },
+      {
+        "id": "math9_ch5_t3",
+        "title": "درس ۲: اتحاد مزدوج و جمله مشترک (فصل ۵ ریاضی نهم)",
+        "grade": 9,
+        "isQuickReminderOnly": false
+      },
+      {
+        "id": "math9_ch5_t4",
+        "title": "درس ۳: تجزیه عبارت‌های جبری و حل معادله (فصل ۵ ریاضی نهم)",
         "grade": 9,
         "isQuickReminderOnly": false
       },
       {
         "id": "math9_ch5_t2",
-        "title": "تجزیه، نابرابری‌ها و نامعادله‌ها (فصل ۵ ریاضی نهم)",
+        "title": "درس ۴: نابرابری‌ها و نامعادله‌های خطی (فصل ۵ ریاضی نهم)",
         "grade": 9,
         "isQuickReminderOnly": false
       },
       {
         "id": "math9_ch6_t1",
-        "title": "معادله خط، شیب و عرض از مبدأ (فصل ۶ ریاضی نهم)",
+        "title": "درس ۱: معادله خط و خطوط خاص (فصل ۶ ریاضی نهم)",
+        "grade": 9,
+        "isQuickReminderOnly": false
+      },
+      {
+        "id": "math9_ch6_t3",
+        "title": "درس ۲: شیب خط، عرض از مبدأ و خط‌های موازی (فصل ۶ ریاضی نهم)",
+        "grade": 9,
+        "isQuickReminderOnly": false
+      },
+      {
+        "id": "math9_ch6_t4",
+        "title": "درس ۳: دستگاه معادله خطی — روش ترسیمی و جایگذاری (فصل ۶ ریاضی نهم)",
         "grade": 9,
         "isQuickReminderOnly": false
       },
       {
         "id": "math9_ch6_t2",
-        "title": "دستگاه معادله‌های خطی (فصل ۶ ریاضی نهم)",
+        "title": "درس ۴: روش حذفی دستگاه و مسائل کاربردی (فصل ۶ ریاضی نهم)",
+        "grade": 9,
+        "isQuickReminderOnly": false
+      },
+      {
+        "id": "prereq_g8_pythagoras_angles",
+        "title": "یادآوری پایه هشتم: رابطه فیثاغورس، زاویه‌ها و خط‌های موازی",
+        "grade": 8,
+        "isQuickReminderOnly": true,
+        "shortReminderText": "در مثلث قائم‌الزاویه مربع وتر برابر مجموع مربعات دو ضلع دیگر است. دو خط موازی با مورب، زاویه‌های متبادل و متوافق مساوی می‌سازند."
+      },
+      {
+        "id": "prereq_g8_circle_prism",
+        "title": "یادآوری پایه هشتم: محیط و مساحت دایره، حجم منشور و استوانه",
+        "grade": 8,
+        "isQuickReminderOnly": true,
+        "shortReminderText": "مساحت دایره برابر πr² و محیط آن 2πr است. حجم هر منشور و استوانه برابر حاصل‌ضرب مساحت قاعده در ارتفاع (S × h) است."
+      },
+      {
+        "id": "math9_ch1_t1",
+        "title": "درس ۱: معرفی مجموعه و عضویت (فصل ۱ ریاضی نهم)",
+        "grade": 9,
+        "isQuickReminderOnly": false
+      },
+      {
+        "id": "math9_ch1_t2",
+        "title": "درس ۲: مجموعه‌های برابر و نمایش مجموعه‌ها (فصل ۱ ریاضی نهم)",
+        "grade": 9,
+        "isQuickReminderOnly": false
+      },
+      {
+        "id": "math9_ch1_t3",
+        "title": "درس ۳: اجتماع، اشتراک و تفاضل مجموعه‌ها (فصل ۱ ریاضی نهم)",
+        "grade": 9,
+        "isQuickReminderOnly": false
+      },
+      {
+        "id": "math9_ch1_t4",
+        "title": "درس ۴: مجموعه‌ها و احتمال (فصل ۱ ریاضی نهم)",
+        "grade": 9,
+        "isQuickReminderOnly": false
+      },
+      {
+        "id": "math9_ch2_t1",
+        "title": "درس ۱: عددهای گویا و گنگ (فصل ۲ ریاضی نهم)",
+        "grade": 9,
+        "isQuickReminderOnly": false
+      },
+      {
+        "id": "math9_ch2_t2",
+        "title": "درس ۲: محور اعداد حقیقی، بازه‌ها و تقریب (فصل ۲ ریاضی نهم)",
+        "grade": 9,
+        "isQuickReminderOnly": false
+      },
+      {
+        "id": "math9_ch2_t3",
+        "title": "درس ۳: قدرمطلق و محاسبات با عددهای حقیقی (فصل ۲ ریاضی نهم)",
+        "grade": 9,
+        "isQuickReminderOnly": false
+      },
+      {
+        "id": "math9_ch3_t1",
+        "title": "درس ۱: استدلال و آشنایی با اثبات (فصل ۳ ریاضی نهم)",
+        "grade": 9,
+        "isQuickReminderOnly": false
+      },
+      {
+        "id": "math9_ch3_t2",
+        "title": "درس ۲: هم‌نهشتی مثلث‌ها (فصل ۳ ریاضی نهم)",
+        "grade": 9,
+        "isQuickReminderOnly": false
+      },
+      {
+        "id": "math9_ch3_t3",
+        "title": "درس ۳: حل مسئله در هندسه و کاربرد هم‌نهشتی (فصل ۳ ریاضی نهم)",
+        "grade": 9,
+        "isQuickReminderOnly": false
+      },
+      {
+        "id": "math9_ch3_t4",
+        "title": "درس ۴: شکل‌های متشابه (فصل ۳ ریاضی نهم)",
+        "grade": 9,
+        "isQuickReminderOnly": false
+      },
+      {
+        "id": "math9_ch7_t1",
+        "title": "درس ۱: معرفی و ساده‌کردن عبارت‌های گویا (فصل ۷ ریاضی نهم)",
+        "grade": 9,
+        "isQuickReminderOnly": false
+      },
+      {
+        "id": "math9_ch7_t2",
+        "title": "درس ۲: ضرب و تقسیم عبارت‌های گویا (فصل ۷ ریاضی نهم)",
+        "grade": 9,
+        "isQuickReminderOnly": false
+      },
+      {
+        "id": "math9_ch7_t3",
+        "title": "درس ۳: جمع و تفریق عبارت‌های گویا (فصل ۷ ریاضی نهم)",
+        "grade": 9,
+        "isQuickReminderOnly": false
+      },
+      {
+        "id": "math9_ch7_t4",
+        "title": "درس ۴: تقسیم چندجمله‌ای بر تک‌جمله‌ای و دوجمله‌ای (فصل ۷ ریاضی نهم)",
+        "grade": 9,
+        "isQuickReminderOnly": false
+      },
+      {
+        "id": "math9_ch8_t1",
+        "title": "درس ۱: حجم و مساحت کره و نیم‌کره (فصل ۸ ریاضی نهم)",
+        "grade": 9,
+        "isQuickReminderOnly": false
+      },
+      {
+        "id": "math9_ch8_t2",
+        "title": "درس ۲: حجم هرم و مخروط (فصل ۸ ریاضی نهم)",
+        "grade": 9,
+        "isQuickReminderOnly": false
+      },
+      {
+        "id": "math9_ch8_t3",
+        "title": "درس ۳: مساحت جانبی، مساحت کل و احجام ترکیبی (فصل ۸ ریاضی نهم)",
         "grade": 9,
         "isQuickReminderOnly": false
       }
@@ -268,12 +628,46 @@
       { "fromNodeId": "prereq_g7_signed_nums", "toNodeId": "prereq_g8_pow_basics" },
       { "fromNodeId": "prereq_g7_signed_nums", "toNodeId": "prereq_g8_algebra_mult" },
       { "fromNodeId": "prereq_g8_pow_basics", "toNodeId": "math9_ch4_t1" },
+      { "fromNodeId": "math9_ch4_t1", "toNodeId": "math9_ch4_t3" },
       { "fromNodeId": "math9_ch4_t1", "toNodeId": "math9_ch4_t2" },
       { "fromNodeId": "prereq_g8_algebra_mult", "toNodeId": "math9_ch5_t1" },
       { "fromNodeId": "math9_ch4_t1", "toNodeId": "math9_ch5_t1" },
+      { "fromNodeId": "math9_ch5_t1", "toNodeId": "math9_ch5_t3" },
+      { "fromNodeId": "math9_ch5_t3", "toNodeId": "math9_ch5_t4" },
+      { "fromNodeId": "prereq_g7_signed_nums", "toNodeId": "math9_ch5_t2" },
       { "fromNodeId": "math9_ch5_t1", "toNodeId": "math9_ch5_t2" },
       { "fromNodeId": "math9_ch5_t2", "toNodeId": "math9_ch6_t1" },
-      { "fromNodeId": "math9_ch6_t1", "toNodeId": "math9_ch6_t2" }
+      { "fromNodeId": "math9_ch6_t1", "toNodeId": "math9_ch6_t3" },
+      { "fromNodeId": "math9_ch6_t3", "toNodeId": "math9_ch6_t4" },
+      { "fromNodeId": "math9_ch6_t4", "toNodeId": "math9_ch6_t2" },
+
+      { "fromNodeId": "prereq_g7_signed_nums", "toNodeId": "math9_ch1_t1" },
+      { "fromNodeId": "math9_ch1_t1", "toNodeId": "math9_ch1_t2" },
+      { "fromNodeId": "math9_ch1_t2", "toNodeId": "math9_ch1_t3" },
+      { "fromNodeId": "math9_ch1_t3", "toNodeId": "math9_ch1_t4" },
+
+      { "fromNodeId": "math9_ch1_t2", "toNodeId": "math9_ch2_t1" },
+      { "fromNodeId": "prereq_g8_pythagoras_angles", "toNodeId": "math9_ch2_t1" },
+      { "fromNodeId": "math9_ch2_t1", "toNodeId": "math9_ch2_t2" },
+      { "fromNodeId": "math9_ch2_t2", "toNodeId": "math9_ch2_t3" },
+
+      { "fromNodeId": "prereq_g8_pythagoras_angles", "toNodeId": "math9_ch3_t1" },
+      { "fromNodeId": "math9_ch3_t1", "toNodeId": "math9_ch3_t2" },
+      { "fromNodeId": "math9_ch3_t2", "toNodeId": "math9_ch3_t3" },
+      { "fromNodeId": "math9_ch3_t3", "toNodeId": "math9_ch3_t4" },
+
+      { "fromNodeId": "math9_ch5_t4", "toNodeId": "math9_ch7_t1" },
+      { "fromNodeId": "math9_ch7_t1", "toNodeId": "math9_ch7_t2" },
+      { "fromNodeId": "math9_ch7_t2", "toNodeId": "math9_ch7_t3" },
+      { "fromNodeId": "math9_ch7_t1", "toNodeId": "math9_ch7_t4" },
+      { "fromNodeId": "math9_ch5_t1", "toNodeId": "math9_ch7_t4" },
+
+      { "fromNodeId": "prereq_g8_circle_prism", "toNodeId": "math9_ch8_t1" },
+      { "fromNodeId": "prereq_g8_pythagoras_angles", "toNodeId": "math9_ch8_t2" },
+      { "fromNodeId": "prereq_g8_circle_prism", "toNodeId": "math9_ch8_t2" },
+      { "fromNodeId": "math9_ch8_t1", "toNodeId": "math9_ch8_t3" },
+      { "fromNodeId": "math9_ch8_t2", "toNodeId": "math9_ch8_t3" },
+      { "fromNodeId": "math9_ch3_t4", "toNodeId": "math9_ch8_t3" }
     ]
   }
 }

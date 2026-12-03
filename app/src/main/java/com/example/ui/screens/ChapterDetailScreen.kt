@@ -35,6 +35,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -45,6 +46,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.domain.model.CaseRoomStatus
 import com.example.domain.model.CrimeSceneDifficulty
@@ -87,11 +90,19 @@ fun ChapterDetailScreen(
 
   Column(modifier = Modifier.fillMaxSize()) {
     TopAppBar(
+      colors =
+        TopAppBarDefaults.topAppBarColors(
+          containerColor = MaterialTheme.colorScheme.surface,
+          titleContentColor = MaterialTheme.colorScheme.onSurface,
+          navigationIconContentColor = MaterialTheme.colorScheme.onSurface,
+        ),
       title = {
         Text(
           text = chapter.title,
           style = MaterialTheme.typography.titleMedium,
           fontWeight = FontWeight.Bold,
+          maxLines = 1,
+          overflow = TextOverflow.Ellipsis,
         )
       },
       navigationIcon = {
@@ -105,19 +116,40 @@ fun ChapterDetailScreen(
       Tab(
         selected = selectedTab == 0,
         onClick = { selectedTab = 0 },
-        text = { Text("صحنه‌ی جرم (${allChapterCases.size})") },
+        text = {
+          Text(
+            text = "صحنه‌ی جرم (${allChapterCases.size})",
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+            textAlign = TextAlign.Center,
+          )
+        },
         modifier = Modifier.testTag("chapter_tab_cases"),
       )
       Tab(
         selected = selectedTab == 1,
         onClick = { selectedTab = 1 },
-        text = { Text("درسنامه و مثال‌ها") },
+        text = {
+          Text(
+            text = "درسنامه و مثال‌ها",
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+            textAlign = TextAlign.Center,
+          )
+        },
         modifier = Modifier.testTag("chapter_tab_lesson"),
       )
       Tab(
         selected = selectedTab == 2,
         onClick = { selectedTab = 2 },
-        text = { Text("پیش‌نیازها") },
+        text = {
+          Text(
+            text = "پیش‌نیازها",
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+            textAlign = TextAlign.Center,
+          )
+        },
         modifier = Modifier.testTag("chapter_tab_prereq"),
       )
     }
@@ -440,13 +472,14 @@ fun ChapterDetailScreen(
                         ) {
                           Row(
                             modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
                             verticalAlignment = Alignment.CenterVertically,
                           ) {
                             Text(
                               text = node.title,
                               style = MaterialTheme.typography.titleSmall,
                               fontWeight = FontWeight.SemiBold,
+                              modifier = Modifier.weight(1f),
                             )
                             Surface(
                               shape = RoundedCornerShape(8.dp),

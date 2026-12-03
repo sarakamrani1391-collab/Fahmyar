@@ -1,0 +1,1240 @@
+{
+  "schemaVersion": 2,
+  "chapter": {
+    "id": "math9_ch7",
+    "subjectId": "math_9",
+    "officialNumber": 7,
+    "title": "فصل ۷: عبارت‌های گویا",
+    "description": "معرفی و دامنه تعریف عبارت‌های گویا، ساده‌سازی با تجزیه، ضرب و تقسیم، جمع و تفریق با مخرج مشترک و تقسیم چندجمله‌ای‌ها",
+    "targetCaseCount": 12,
+    "officialLessonsCount": 4,
+    "hasVisualDiagrams": true,
+    "topics": [
+      {
+        "id": "math9_ch7_t1",
+        "chapterId": "math9_ch7",
+        "officialLessonNumber": 1,
+        "title": "درس ۱: معرفی و ساده‌کردن عبارت‌های گویا",
+        "summary": "تعریف عبارت گویا P(x)/Q(x)، یافتن مقادیر تعریف‌نشده (ریشه‌های مخرج)، ساده‌سازی پس از تجزیه صورت و مخرج و پرهیز از خط زدن جمع‌شونده‌ها",
+        "objectives": [
+          "تشخیص عبارت گویا (نسبت دو چندجمله‌ای با مخرج غیرصفر) از عبارت‌های غیرگویا (مانند رادیکال روی متغیر)",
+          "یافتن تمام مقادیری که عبارت گویا به ازای آن‌ها تعریف‌نشده است (ریشه‌های مخرج پیش از ساده‌سازی)",
+          "ساده‌سازی دقیق کسرهای گویا تنها پس از تجزیه کامل صورت و مخرج به عامل‌های ضربی"
+        ],
+        "lessonSections": [
+          {
+            "heading": "۱. تعریف عبارت گویا و دامنه تعریف",
+            "body": "هر عبارت به شکل کسر P(x)/Q(x) که در آن صورت و مخرج هر دو «چندجمله‌ای» باشند (توان‌های متغیر عدد حسابی باشند، نه منفی و نه زیر رادیکال) و مخرج برابر صفر نباشد، یک عبارت گویا نام دارد. یک عبارت گویا دقیقاً به ازای ریشه‌های مخرجِ اولیه یعنی مقادیری که Q(x) = 0 می‌سازند «تعریف‌نشده» است.",
+            "keyFormula": "P(x) / Q(x)  تعریف‌شده است ⟺ Q(x) ≠ 0",
+            "diagram": {
+              "id": "diag_ch7_domain_line",
+              "type": "NUMBER_LINE",
+              "title": "نقاط تعریف‌نشده عبارت (x + 2) / (x² − 4) روی محور",
+              "caption": "پیش از ساده‌سازی، مخرج در x = -2 و x = +2 صفر می‌شود؛ پس هر دو نقطه روی محور توخالی (حذف‌شده) هستند.",
+              "numberLineSpec": {
+                "minValue": -4,
+                "maxValue": 4,
+                "showOrigin": true,
+                "points": [
+                  { "value": -2.0, "label": "x = -2 (تعریف‌نشده)", "isHollow": true },
+                  { "value": 2.0, "label": "x = 2 (تعریف‌نشده)", "isHollow": true }
+                ]
+              }
+            }
+          },
+          {
+            "heading": "۲. قانون طلایی ساده‌سازی: تجزیه قبل از خط زدن!",
+            "body": "در کسرهای گویا فقط «عامل‌های ضرب‌شده» در کل صورت و کل مخرج قابل خط زدن هستند؛ هرگز حق ندارید جملاتی را که با + یا − کنار هم نشسته‌اند خط بزنید! برای مثال (x + 5)/x هرگز برابر 6 نیست! همیشه ابتدا با فاکتورگیری و اتحادها (مزدوج، مربع و جمله مشترک) صورت و مخرج را به صورت ضرب بنویسید و سپس عامل مشترک غیرصفر را ساده کنید.",
+            "keyFormula": "(A · C) / (B · C) = A / B  (C ≠ 0)   اما   (x + a) / x ≠ 1 + a",
+            "diagram": {
+              "id": "diag_ch7_factor_cancel",
+              "type": "ALGEBRA_AREA_MODEL",
+              "title": "تجزیه صورت کسر پیش از ساده‌سازی",
+              "caption": "صورت x² + 5x + 6 به (x + 2)(x + 3) تجزیه می‌شود تا عامل ضربی (x + 2) با مخرج ساده شود.",
+              "algebraAreaSpec": {
+                "expressionTitle": "(x + 2)(x + 3)",
+                "rowParts": ["x", "+2"],
+                "colParts": ["x", "+3"],
+                "cellProducts": ["x²", "3x", "2x", "6"],
+                "summaryFormula": "x² + 5x + 6"
+              }
+            }
+          },
+          {
+            "heading": "۳. تساوی دو عبارت گویا و نسبت قرینه‌ها",
+            "body": "دو عبارت (a − b) و (b − a) قرینه یکدیگرند، یعنی (b − a) = -(a − b). بنابراین حاصل تقسیم هر دو جمله قرینه بر هم (به شرط نامساوی بودن a و b) برابر -1 است، نه +1! همچنین دو کسر گویا پس از ساده‌سازی فقط روی دامنه مشترکشان معادل هم هستند.",
+            "keyFormula": "(a − b) / (b − a) = -1   (a ≠ b)"
+          }
+        ],
+        "keyPoints": [
+          "برای یافتن مقادیر تعریف‌نشده حتماً ریشه‌های مخرج را «قبل» از خط زدن عامل مشترک پیدا کنید!",
+          "اگر مخرج کسر برابر x² + 4 باشد، چون x² + 4 ≥ 4 > 0 هیچ ریشه‌ای ندارد و عبارت برای همه اعداد حقیقی تعریف‌شده است.",
+          "عبارت‌هایی مانند √x / (x + 1) چون متغیر زیر رادیکال دارد چندجمله‌ای نیست و عبارت گویا محسوب نمی‌شود."
+        ],
+        "workedExamples": [
+          {
+            "id": "ex_ch7_1",
+            "title": "تعیین مقادیر تعریف‌نشده و ساده‌سازی با دو اتحاد",
+            "problem": "عبارت گویای (x² − 9) / (x² + 5x + 6) به ازای چه مقادیری تعریف‌نشده است و شکل ساده‌شده آن کدام است؟",
+            "steps": [
+              "ابتدا مخرج را تجزیه می‌کنیم تا ریشه‌های مخرج پیدا شوند: x² + 5x + 6 = (x + 2)(x + 3).",
+              "مخرج وقتی صفر است که x = -2 یا x = -3 باشد؛ پس عبارت به ازای x = -2 و x = -3 تعریف‌نشده است.",
+              "صورت را با اتحاد مزدوج تجزیه می‌کنیم: x² − 9 = (x − 3)(x + 3).",
+              "حالا عامل مشترک (x + 3) را (با فرض x ≠ -3) خط می‌زنیم: حاصل می‌شود (x − 3) / (x + 2)."
+            ],
+            "finalAnswer": "تعریف‌نشده در x = -2, -3  |  ساده‌شده: (x − 3) / (x + 2)",
+            "commonTrap": "فراموش کردن x = -3 به عنوان مقدار تعریف‌نشده چون پس از ساده‌سازی از مخرج ناپدید شده است!"
+          },
+          {
+            "id": "ex_ch7_2",
+            "title": "ساده‌سازی کسر دارای جملات قرینه",
+            "problem": "عبارت (4 − x²) / (x² − 2x) را به شرط x ≠ 0, 2 ساده کنید.",
+            "steps": [
+              "صورت با اتحاد مزدوج تجزیه می‌شود: 4 − x² = (2 − x)(2 + x).",
+              "در مخرج از x فاکتور می‌گیریم: x² − 2x = x(x − 2).",
+              "چون (2 − x) قرینه (x − 2) است، می‌نویسیم 2 − x = -(x − 2).",
+              "با خط زدن (x − 2) حاصل می‌شود: -(x + 2) / x (یا (-x − 2)/x)."
+            ],
+            "finalAnswer": "-(x + 2) / x",
+            "commonTrap": "ساده کردن (2 − x) و (x − 2) با ضریب +1 به جای -1."
+          },
+          {
+            "id": "ex_ch7_3",
+            "title": "پیدا کردن عدد صفرکننده کسر در برابر تعریف‌نشده",
+            "problem": "به ازای چه مقداری از x، مقدار عبارت گویای (x² − 4) / (x − 2) برابر صفر و به ازای چه مقداری تعریف‌نشده است؟",
+            "steps": [
+              "یک کسر زمانی تعریف‌نشده است که مخرج صفر شود: x − 2 = 0 ⇒ x = 2.",
+              "یک کسر زمانی صفر می‌شود که صورت صفر و هم‌زمان مخرج «غیرصفر» باشد!",
+              "ریشه‌های صورت: x² − 4 = 0 ⇒ x = 2 یا x = -2.",
+              "چون x = 2 مخرج را هم صفر می‌کند (۰/۰ تعریف‌نشده است)، تنها به ازای x = -2 کسر برابر صفر می‌شود."
+            ],
+            "finalAnswer": "تعریف‌نشده در x = 2  |  صفر در x = -2",
+            "commonTrap": "معرفی هر دو ریشه صورت (2 و -2) به عنوان صفرکننده‌های کسر بدون حذف ریشه مشترک با مخرج!"
+          }
+        ]
+      },
+      {
+        "id": "math9_ch7_t2",
+        "chapterId": "math9_ch7",
+        "officialLessonNumber": 2,
+        "title": "درس ۲: ضرب و تقسیم عبارت‌های گویا",
+        "summary": "ضرب عبارت‌های گویا پس از تجزیه عامل‌ها، تقسیم به روش ضرب در معکوس کسر دوم و بررسی کامل شرط‌های مخرج و مقسوم‌علیه",
+        "objectives": [
+          "ضرب دو یا چند عبارت گویا با تجزیه تمامی صورت‌ها و مخرج‌ها و خط زدن عامل‌های ضربدری مشترک",
+          "تبدیل تقسیم دو عبارت گویا به ضرب در معکوس کسر دوم بدون فراموش کردن ترتیب پرانتزها",
+          "تعیین تمام مقادیری که در تقسیم عبارت‌های گویا باعث تقسیم بر صفر می‌شوند"
+        ],
+        "lessonSections": [
+          {
+            "heading": "۱. راهبرد چهارگامی در ضرب عبارت‌های گویا",
+            "body": "در ضرب (A/B) × (C/D)، هرگز پیش از تجزیه صورت‌ها را در هم ضرب نکنید (چون عبارتی پیچیده با درجه بالا می‌سازید!). ابتدا تمام صورت‌ها و مخرج‌ها را به کمک فاکتورگیری و اتحادها تجزیه کنید، سپس هر عامل ضربی مشترک در هر صورت را با همان عامل در هر مخرج ساده کنید و در پایان باقی‌مانده‌ها را در هم ضرب نمایید.",
+            "keyFormula": "(A / B) × (C / D) = (A · C) / (B · D)   (B ≠ 0 , D ≠ 0)"
+          },
+          {
+            "heading": "۲. تقسیم عبارت‌های گویا و شرط‌های دامنه",
+            "body": "تقسیم کسر اول بر کسر دوم یعنی ضرب کسر اول در معکوس کسر دوم: (A/B) ÷ (C/D) = (A/B) × (D/C). نکته کلیدی دامنه تعریف در تقسیم آن است که هم مخرج کسر اول (B)، هم مخرج کسر دوم (D) و هم «صورت کسر دوم (C)» (چون پس از معکوس شدن در مخرج قرار می‌گیرد!) نباید صفر شوند.",
+            "keyFormula": "(A / B) ÷ (C / D) = (A · D) / (B · C)   (شرط: B ≠ 0 , D ≠ 0 , C ≠ 0)"
+          }
+        ],
+        "keyPoints": [
+          "اگر بعد از خط زدن همه عامل‌های صورت و مخرج هیچ عاملی نماند، حاصل ۱ است نه ۰!",
+          "در تقسیم، کسر «دوم» (مقسوم‌علیه) معکوس می‌شود نه کسر اول!",
+          "اگر عبارت بدون مخرج (چندجمله‌ای تنها مثل x + 2) دیدید، مخرجش را ۱ در نظر بگیرید تا در معکوس کردن اشتباه نکنید."
+        ],
+        "workedExamples": [
+          {
+            "id": "ex_ch7_4",
+            "title": "ضرب عبارت‌های گویا با تجزیه چندمرحله‌ای",
+            "problem": "حاصل ضرب ((x² − 1) / (x² + 4x + 4)) × ((2x + 4) / (x − 1)) را ساده کنید.",
+            "steps": [
+              "صورت و مخرج کسر اول را تجزیه می‌کنیم: x² − 1 = (x − 1)(x + 1) و x² + 4x + 4 = (x + 2)².",
+              "صورت کسر دوم را فاکتور می‌گیریم: 2x + 4 = 2(x + 2).",
+              "در کنار هم می‌نویسیم: [(x − 1)(x + 1) / (x + 2)²] × [2(x + 2) / (x − 1)].",
+              "عامل‌های (x − 1) و یک عدد (x + 2) ساده می‌شوند؛ می‌ماند 2(x + 1) / (x + 2)."
+            ],
+            "finalAnswer": "2(x + 1) / (x + 2)   (x ≠ -2, 1)",
+            "commonTrap": "خط زدن کل (x + 2)² با یک (x + 2) و جا انداختن توان اولِ (x + 2) در مخرج!"
+          },
+          {
+            "id": "ex_ch7_5",
+            "title": "تقسیم عبارت‌های گویا و تعیین همه نقاط تعریف‌نشده",
+            "problem": "حاصل تقسیم ((x² − 4) / (x² − x − 6)) ÷ ((x − 2) / (x − 3)) را به دست آورید و مقادیر غیرمجاز x را نام ببرید.",
+            "steps": [
+              "عبارت را به ضرب در معکوس کسر دوم تبدیل و همه‌جا را تجزیه می‌کنیم:",
+              "[(x − 2)(x + 2) / ((x − 3)(x + 2))] × [(x − 3) / (x − 2)].",
+              "مقادیر غیرمجاز از مخرج اول (x=3, -2)، مخرج دوم (x=3) و صورت دوم (x=2) عبارت‌اند از: x ∈ {-2, 2, 3}.",
+              "با ساده کردن عامل‌های (x − 2)، (x + 2) و (x − 3) همه عامل‌ها حذف می‌شوند و حاصل برابر ۱ است."
+            ],
+            "finalAnswer": "1   (با شرط x ≠ -2, 2, 3)",
+            "commonTrap": "نوشتن ۰ هنگام حذف همه عامل‌های صورت و مخرج به جای ۱، یا ندیدن x = 2 به عنوان مقدار تعریف‌نشده در تقسیم."
+          }
+        ]
+      },
+      {
+        "id": "math9_ch7_t3",
+        "chapterId": "math9_ch7",
+        "officialLessonNumber": 3,
+        "title": "درس ۳: جمع و تفریق عبارت‌های گویا",
+        "summary": "جمع و تفریق با مخرج مساوی و قرینه، یافتن کوچک‌ترین مضرب مشترک (ک.م.م) مخرج‌ها با تجزیه، هم‌مخرج کردن و پخش علامت منفی روی کل صورت",
+        "objectives": [
+          "اجرای دقیق جمع و تفریق کسرهای گویا با مخرج‌های مساوی و مخرج‌های قرینه مانند (x − a) و (a − x)",
+          "یافتن ک.م.م دو چندجمله‌ای از طریق تجزیه عامل‌های اول و هم‌مخرج کردن کسرها",
+          "اثر دادن کامل علامت منفی بین دو کسر روی تمام جملات صورت کسر دوم با گذاشتن پرانتز"
+        ],
+        "lessonSections": [
+          {
+            "heading": "۱. جمع و تفریق با مخرج مساوی و ترفند مخرج قرینه",
+            "body": "وقتی مخرج دو کسر یکسان است، مخرج مشترک حفظ می‌شود و فقط صورت‌ها را جمع یا کم می‌کنیم. اگر یکی از مخرج‌ها قرینه دیگری باشد (مثل x − 3 و 3 − x)، کافی است علامت پشت کسر دوم را تغییر دهید تا مخرج دوم به x − 3 تبدیل شود! این کار هم‌مخرج کردن را بدون ضرب اضافی انجام می‌دهد.",
+            "keyFormula": "A / (x − a) + B / (a − x) = A / (x − a) − B / (x − a) = (A − B) / (x − a)"
+          },
+          {
+            "heading": "۲. یافتن ک.م.م مخرج‌ها (کوچک‌ترین مضرب مشترک)",
+            "body": "برای کسرهایی با مخرج متفاوت، ابتدا هر مخرج را تجزیه کنید؛ ک.م.م شامل «همه عامل‌های مشترک و غیرمشترک با بیشترین توان» است. مثلاً برای دو مخرج x(x − 2) و (x − 2)²، کوچک‌ترین مخرج مشترک برابر x(x − 2)² است، نه حاصل‌ضرب کل مخرج‌ها که محاسبه را سنگین می‌کند!",
+            "keyFormula": "ک.م.م = عامل‌های مشترک و غیرمشترک با بزرگ‌ترین توان"
+          },
+          {
+            "heading": "۳. پرانتز پنهان در تفریق کسرها",
+            "body": "خط کسری مانند پرانتز عمل می‌کند! در تفریق P/D − (ax + b)/D، علامت منفی متعلق به کل صورت دوم است: -(ax + b) = -ax − b. نبستن پرانتز باعث می‌شود علامت جمله دوم (+b) تغییر نکند که یکی از پرتکرارترین اشتباهات جبری در پایه نهم است.",
+            "keyFormula": "A/D − (B − C)/D = (A − (B − C)) / D = (A − B + C) / D"
+          }
+        ],
+        "keyPoints": [
+          "پس از به دست آوردن صورتِ جمع یا تفریق، همیشه چک کنید آیا صورت نهایی قابل تجزیه و ساده‌سازی با مخرج هست یا خیر!",
+          "هر عدد یا عبارت غیرکسری مثل ۳ را به صورت 3/1 بنویسید و در مخرج مشترک ضرب کنید.",
+          "برای هم‌مخرج کردن، هم صورت و هم مخرج هر کسر را در عامل کمبود مخرج آن کسر ضرب کنید."
+        ],
+        "workedExamples": [
+          {
+            "id": "ex_ch7_6",
+            "title": "جمع با مخرج‌های قرینه و ساده‌سازی پایانی",
+            "problem": "حاصل (2x / (x − 3)) + (6 / (3 − x)) را به ساده‌ترین صورت بنویسید.",
+            "steps": [
+              "توجه می‌کنیم که 3 − x = -(x − 3) است؛ پس علامت کسر دوم را منفی می‌کنیم و مخرجش را به (x − 3) تغییر می‌دهیم.",
+              "عبارت تبدیل می‌شود به: (2x / (x − 3)) − (6 / (x − 3)).",
+              "مخرج مشترک می‌گیریم و از ۲ فاکتور می‌گیریم: (2x − 6) / (x − 3) = 2(x − 3) / (x − 3).",
+              "با خط زدن (x − 3) (به شرط x ≠ 3) پاسخ نهایی ۲ به دست می‌آید."
+            ],
+            "finalAnswer": "2   (x ≠ 3)",
+            "commonTrap": "نگه داشتن علامت + و نوشتن (2x + 6)/(x − 3) بدون برعکس کردن علامت کسر دوم!"
+          },
+          {
+            "id": "ex_ch7_7",
+            "title": "تفریق با ک.م.م مخرج‌ها و پخش علامت منفی",
+            "problem": "عبارت ((2x + 1) / (x² − 1)) − (1 / (x − 1)) را ساده کنید.",
+            "steps": [
+              "مخرج اول را تجزیه می‌کنیم: x² − 1 = (x − 1)(x + 1).",
+              "کوچک‌ترین مخرج مشترک (ک.م.م) برابر (x − 1)(x + 1) است.",
+              "صورت و مخرج کسر دوم را در (x + 1) ضرب می‌کنیم: [(2x + 1) − (x + 1)] / [(x − 1)(x + 1)].",
+              "منفی را در پرانتز پخش می‌کنیم: (2x + 1 − x − 1) / (x² − 1) = x / (x² − 1)."
+            ],
+            "finalAnswer": "x / (x² − 1)",
+            "commonTrap": "نوشتن 2x + 1 − x + 1 در صورت به جای −1 و رسیدن به (x + 2)!"
+          },
+          {
+            "id": "ex_ch7_8",
+            "title": "ساده‌سازی کسر مرکب (کسر در صورت و مخرج)",
+            "problem": "عبارت (1 + 1/x) / (1 − 1/x²) را ساده کنید.",
+            "steps": [
+              "صورت را هم‌مخرج می‌کنیم: 1 + 1/x = (x + 1) / x.",
+              "مخرج را هم‌مخرج و تجزیه می‌کنیم: 1 − 1/x² = (x² − 1) / x² = (x − 1)(x + 1) / x².",
+              "تقسیم دو کسر را به ضرب در معکوس تبدیل می‌کنیم: [(x + 1) / x] × [x² / ((x − 1)(x + 1))].",
+              "عامل‌های (x + 1) و x ساده می‌شوند و حاصل برابر x / (x − 1) است (x ≠ 0, 1, -1)."
+            ],
+            "finalAnswer": "x / (x − 1)",
+            "commonTrap": "خط زدن x² با x در گام اول بدون هم‌مخرج کردن کل صورت و مخرج."
+          }
+        ]
+      },
+      {
+        "id": "math9_ch7_t4",
+        "chapterId": "math9_ch7",
+        "officialLessonNumber": 4,
+        "title": "درس ۴: تقسیم چندجمله‌ای بر تک‌جمله‌ای و دوجمله‌ای",
+        "summary": "تقسیم چندجمله‌ای بر تک‌جمله‌ای (تقسیم جمله به جمله)، تقسیم چکشی چندجمله‌ای بر دوجمله‌ای، جمله‌های با ضریب صفر و رابطه امتحان تقسیم",
+        "objectives": [
+          "تقسیم صحیح چندجمله‌ای بر یک تک‌جمله‌ای با شکستن کسر روی تک‌تک جملات صورت",
+          "اجرای دقیق الگوریتم تقسیم چکشی چندجمله‌ای بر دوجمله‌ای پس از مرتب‌سازی نزولی توان‌ها",
+          "تعیین خارج‌قسمت Q(x) و باقیمانده R(x) و امتحان درستی با P(x) = Q(x)·D(x) + R(x)"
+        ],
+        "lessonSections": [
+          {
+            "heading": "۱. تقسیم چندجمله‌ای بر تک‌جمله‌ای",
+            "body": "برای تقسیم چندجمله‌ای (A + B − C) بر تک‌جمله‌ای M، تک‌جمله‌ای M مخرجِ مشترکِ همه جملات صورت است؛ پس باید تک‌تک جملات را بر M تقسیم کنیم: (A/M) + (B/M) − (C/M). هیچ‌گاه فقط جمله اول را تقسیم نکنید!",
+            "keyFormula": "(A + B + C) / M = A/M + B/M + C/M   (M ≠ 0)"
+          },
+          {
+            "heading": "۲. الگوریتم تقسیم چندجمله‌ای بر دوجمله‌ای (تقسیم چکشی)",
+            "body": "گام ۱: هر دو چندجمله‌ای مقسوم و مقسوم‌علیه را از بزرگ‌ترین توان x به کوچک‌ترین مرتب کنید و برای توان‌های غایب جا خالی یا +0xⁿ بگذارید. گام ۲: بزرگ‌ترین جمله باقیمانده فعلی را بر بزرگ‌ترین جمله مقسوم‌علیه تقسیم کرده و در خارج‌قسمت بنویسید. گام ۳: حاصل را در کل مقسوم‌علیه ضرب، قرینه کرده و زیر مقسوم جمع کنید تا درجه باقیمانده از درجه مقسوم‌علیه (معمولاً ۱، یعنی باقیمانده عددی ثابت) کمتر شود.",
+            "keyFormula": "P(x) = Q(x) · D(x) + R(x)   (درجه R < درجه D)"
+          }
+        ],
+        "keyPoints": [
+          "در تقسیم چکشی هنگام کم کردن سطر پایین از بالا، علامت «هر دو جمله» سطر پایین قرینه می‌شود!",
+          "اگر جمله‌ای مثل x² در مقسوم غایب بود (مثل x³ − 8)، حتماً آن را به شکل x³ + 0x² + 0x − 8 بنویسید تا ستون‌ها به هم نریزند.",
+          "وقتی مقسوم‌علیه از درجه ۱ باشد (مثل x − a)، باقیمانده حتماً یک عدد ثابت (درجه صفر) است؛ و برای امتحان می‌توان با جایگذاری x = a در P(x) مقدار باقیمانده را پیدا کرد!"
+        ],
+        "workedExamples": [
+          {
+            "id": "ex_ch7_9",
+            "title": "تقسیم چندجمله‌ای بر تک‌جمله‌ای منفی",
+            "problem": "حاصل تقسیم (6x³ − 9x² + 3x) ÷ (-3x) را بیابید.",
+            "steps": [
+              "تک‌تک جملات را بر (-3x) تقسیم می‌کنیم:",
+              "(6x³) / (-3x) = -2x²",
+              "(-9x²) / (-3x) = +3x",
+              "(+3x) / (-3x) = -1",
+              "حاصل کل: -2x² + 3x − 1."
+            ],
+            "finalAnswer": "-2x² + 3x − 1",
+            "commonTrap": "حذف کردن جمله آخر (3x / -3x) به جای نوشتن -1، یا جا انداختن علامت منفی در تقسیم تک‌جمله‌ای‌ها."
+          },
+          {
+            "id": "ex_ch7_10",
+            "title": "تقسیم چکشی چندجمله‌ای دارای جمله غایب",
+            "problem": "در تقسیم چندجمله‌ای 2x³ − 3x + 5 بر دوجمله‌ای x − 2، خارج‌قسمت و باقیمانده را بیابید.",
+            "steps": [
+              "مقسوم را با جمله غایب 0x² می‌نویسیم: 2x³ + 0x² − 3x + 5.",
+              "گام ۱: 2x³ ÷ x = 2x². ضرب در (x−2) می‌شود 2x³ − 4x². پس از تفریق می‌ماند: +4x² − 3x + 5.",
+              "گام ۲: 4x² ÷ x = +4x. ضرب در (x−2) می‌شود 4x² − 8x. پس از تفریق (-3x − (-8x)) می‌ماند: +5x + 5.",
+              "گام ۳: 5x ÷ x = +5. ضرب در (x−2) می‌شود 5x − 10. پس از تفریق (5 − (-10)) باقیمانده ۱۵ به دست می‌آید.",
+              "امتحان با جایگذاری x = 2: 2(2)³ − 3(2) + 5 = 16 − 6 + 5 = 15 (کاملاً درست!)."
+            ],
+            "finalAnswer": "خارج‌قسمت: 2x² + 4x + 5   |   باقیمانده: 15",
+            "commonTrap": "فراموش کردن 0x² و نوشتن تفریق -3x − (-8x) به اشتباه -11x یا +5x − 10 = -5."
+          }
+        ]
+      }
+    ]
+  },
+  "crimeSceneCases": [
+    {
+      "id": "case_ch7_01",
+      "chapterId": "math9_ch7",
+      "topicId": "math9_ch7_t1",
+      "title": "کشتنِ جمع‌شونده در ساده‌سازی کسر",
+      "studentPersona": "حلِ کاوه",
+      "difficultyTier": "CONCEPTUAL_MISCONCEPTION",
+      "problemStatement": "عبارت (x + 5) / x را به ازای x = 2 ساده یا محاسبه کنید.",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "عبارت: (x + 5) / x", "isErrorLine": false },
+        { "lineNumber": 2, "expression": "x در صورت با x در مخرج خط می‌خورد: 1 + 5 = 6", "isErrorLine": true, "hintIfMissed": "آیا x در صورت به 5 ضرب شده یا جمع؟" }
+      ],
+      "primaryMisconceptionId": "mis_rat_cancel_addend",
+      "distractorMisconceptionIds": ["mis_rat_zero_denom_domain", "mis_rat_sub_sign_poly_div", "mis_arith_slip"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "x در صورت یک «جمله جمع‌شونده» است نه عامل ضربی! هیچ‌وقت نمی‌توان جملات جمع را خط زد؛ به ازای x = 2 حاصل (2+5)/2 = 3.5 است نه 6.", "isCorrect": true },
+        { "id": "w2", "text": "خط زدن x درست است ولی حاصل ۰ + ۵ = ۵ می‌شود.", "isCorrect": false },
+        { "id": "w3", "text": "کسر باید برابر x + 5 بماند بدون هیچ مخرجی.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "شکل معادل تقسیم جمله به جمله کدام است؟",
+          "options": [
+            { "id": "s1", "text": "x/x + 5/x = 1 + 5/x (بیش از این ساده نمی‌شود)", "isCorrect": true },
+            { "id": "s2", "text": "1 + 5 = 6", "isCorrect": false },
+            { "id": "s3", "text": "5", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "خط زدن فقط برای عامل‌های ضربی است؛ ۵ هم مثل x سهمی از مخرج دارد!"
+    },
+    {
+      "id": "case_ch7_02",
+      "chapterId": "math9_ch7",
+      "topicId": "math9_ch7_t1",
+      "title": "ساده‌سازی بدون تجزیه اتحاد",
+      "studentPersona": "حلِ مینا",
+      "difficultyTier": "CONCEPTUAL_MISCONCEPTION",
+      "problemStatement": "عبارت (x² − 16) / (x − 4) را ساده کنید.",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "(x² − 16) / (x − 4)", "isErrorLine": false },
+        { "lineNumber": 2, "expression": "x² با x و 16 با 4 ساده می‌شود ← x − 4", "isErrorLine": true, "hintIfMissed": "پیش از خط زدن باید صورت را با اتحاد مزدوج تجزیه کنی!" }
+      ],
+      "primaryMisconceptionId": "mis_rat_cancel_addend",
+      "secondaryMisconceptionId": "mis_alg_diff_squares_factor",
+      "distractorMisconceptionIds": ["mis_rat_zero_denom_domain", "mis_arith_slip"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "ابتدا صورت با اتحاد مزدوج می‌شود (x − 4)(x + 4)؛ سپس عامل ضربی (x − 4) با مخرج خط می‌خورد و جواب درست (x + 4) به دست می‌آید نه (x − 4).", "isCorrect": true },
+        { "id": "w2", "text": "جواب درست x − 12 است.", "isCorrect": false },
+        { "id": "w3", "text": "عبارت اصلاً قابل تجزیه نیست.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "شکل ساده‌شده درست (x ≠ 4) کدام است؟",
+          "options": [
+            { "id": "s1", "text": "(x − 4)(x + 4) / (x − 4) = x + 4", "isCorrect": true },
+            { "id": "s2", "text": "x − 4", "isCorrect": false },
+            { "id": "s3", "text": "x + 12", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "تجزیه کلید طلایی کسرهای گویاست؛ بدون تجزیه حتی علامت وسط پاسخ را هم غلط می‌نویسی!"
+    },
+    {
+      "id": "case_ch7_03",
+      "chapterId": "math9_ch7",
+      "topicId": "math9_ch7_t1",
+      "title": "مخرج ناپدید شده در دامنه تعریف",
+      "studentPersona": "حلِ فرهاد",
+      "difficultyTier": "CONCEPTUAL_MISCONCEPTION",
+      "problemStatement": "عبارت گویای (x² − 2x) / (x² − 4) به ازای چه مقادیری از x تعریف‌نشده است؟",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "پس از تجزیه و ساده‌سازی: x(x − 2) / [(x − 2)(x + 2)] = x / (x + 2)", "isErrorLine": false },
+        { "lineNumber": 2, "expression": "چون در مخرج نهایی فقط (x + 2) مانده، عبارت تنها در x = -2 تعریف‌نشده است.", "isErrorLine": true, "hintIfMissed": "آیا عبارت اصلی در x = 2 تعریف‌شده است؟ مخرج اولیه چه می‌شود؟" }
+      ],
+      "primaryMisconceptionId": "mis_rat_zero_denom_domain",
+      "distractorMisconceptionIds": ["mis_rat_cancel_addend", "mis_alg_diff_squares_factor", "mis_arith_slip"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "دامنه تعریف همیشه بر اساس «مخرج اولیه پیش از ساده‌سازی» تعیین می‌شود: x² − 4 = 0 در x = 2 و x = -2 صفر می‌شود؛ پس هر دو غیرمجازند.", "isCorrect": true },
+        { "id": "w2", "text": "ریشه صورت یعنی x = 0 هم باعث تعریف‌نشده شدن می‌شود.", "isCorrect": false },
+        { "id": "w3", "text": "فقط x = 2 تعریف‌نشده است نه -2.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "تمام مقادیر تعریف‌نشده عبارت اصلی کدام‌اند؟",
+          "options": [
+            { "id": "s1", "text": "x = 2 و x = -2", "isCorrect": true },
+            { "id": "s2", "text": "فقط x = -2", "isCorrect": false },
+            { "id": "s3", "text": "x = 0, 2, -2", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "مراقب ریشه‌هایی که در ساده‌سازی خط می‌خورند باش؛ عبارت اصلی هرگز اجازه صفر کردن آن‌ها را ندارد!"
+    },
+    {
+      "id": "case_ch7_04",
+      "chapterId": "math9_ch7",
+      "topicId": "math9_ch7_t1",
+      "title": "علامت قرینه در ساده‌سازی کسر",
+      "studentPersona": "حلِ آرام",
+      "difficultyTier": "SIGN_OR_PRIORITY",
+      "problemStatement": "عبارت (5 − x) / (x² − 25) را به شرط x ≠ 5, -5 ساده کنید.",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "(5 − x) / [(x − 5)(x + 5)]", "isErrorLine": false },
+        { "lineNumber": 2, "expression": "چون (5 − x) و (x − 5) مشابهند، ساده می‌شوند و می‌ماند 1 / (x + 5)", "isErrorLine": true, "hintIfMissed": "آیا (5 − x) با (x − 5) برابر است یا قرینه آن؟" }
+      ],
+      "primaryMisconceptionId": "mis_arith_slip",
+      "distractorMisconceptionIds": ["mis_rat_cancel_addend", "mis_alg_minus_paren", "mis_rat_zero_denom_domain"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "حاصل تقسیم (5 − x) بر (x − 5) برابر -1 است نه +1؛ پس نتیجه ساده‌شده برابر -1 / (x + 5) می‌شود.", "isCorrect": true },
+        { "id": "w2", "text": "عبارت اصلاً قابل ساده شدن نیست.", "isCorrect": false },
+        { "id": "w3", "text": "باید x − 5 باقی بماند در صورت.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "حاصل درست ساده‌سازی کدام است؟",
+          "options": [
+            { "id": "s1", "text": "-1 / (x + 5)", "isCorrect": true },
+            { "id": "s2", "text": "1 / (x + 5)", "isCorrect": false },
+            { "id": "s3", "text": "1 / (x − 5)", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "هر وقت جای دو جمله در تفریق جابه‌جا بود (a − b و b − a)، حتماً یک منفی کنار خط زدن بگذار!"
+    },
+    {
+      "id": "case_ch7_05",
+      "chapterId": "math9_ch7",
+      "topicId": "math9_ch7_t2",
+      "title": "معکوس کردن کسر اول به جای دوم در تقسیم",
+      "studentPersona": "حلِ بهراد",
+      "difficultyTier": "SIGN_OR_PRIORITY",
+      "problemStatement": "حاصل (x / (x + 1)) ÷ (x² / (x + 1)) را بیابید.",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "تبدیل به ضرب: ((x + 1) / x) × (x² / (x + 1))", "isErrorLine": true, "hintIfMissed": "در تقسیم دو کسر کدام کسر باید معکوس شود؟ مقسوم یا مقسوم‌علیه؟" },
+        { "lineNumber": 2, "expression": "با ساده‌سازی حاصل می‌شود x", "isErrorLine": false }
+      ],
+      "primaryMisconceptionId": "mis_rat_zero_denom_domain",
+      "distractorMisconceptionIds": ["mis_rat_cancel_addend", "mis_arith_slip", "mis_set_diff_order_swap"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "در تقسیم (A ÷ B) همیشه کسر دوم (مقسوم‌علیه) معکوس می‌شود: [x / (x + 1)] × [(x + 1) / x²] = x / x² = 1 / x.", "isCorrect": true },
+        { "id": "w2", "text": "هر دو کسر باید معکوس شوند.", "isCorrect": false },
+        { "id": "w3", "text": "مخرج‌های مساوی (x + 1) را باید نگه می‌داشت.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "حاصل درست تقسیم کدام است؟",
+          "options": [
+            { "id": "s1", "text": "[x / (x + 1)] × [(x + 1) / x²] = 1 / x", "isCorrect": true },
+            { "id": "s2", "text": "x", "isCorrect": false },
+            { "id": "s3", "text": "x³ / (x + 1)²", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "تقسیم نیز مانند تفریق جابه‌جایی‌پذیر نیست؛ مقسوم سر جایش می‌ماند و تنها مقسوم‌علیه (کسر دوم) معکوس می‌شود."
+    },
+    {
+      "id": "case_ch7_06",
+      "chapterId": "math9_ch7",
+      "topicId": "math9_ch7_t2",
+      "title": "تله صفرکننده پنهان در تقسیم گویا",
+      "studentPersona": "حلِ رویا",
+      "difficultyTier": "CONCEPTUAL_MISCONCEPTION",
+      "problemStatement": "عبارت [(x + 1) / (x − 2)] ÷ [(x − 5) / (x + 3)] به ازای چه مقادیری از x تعریف‌نشده است؟",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "مخرج‌های نوشته شده عبارت‌اند از (x − 2) و (x + 3).", "isErrorLine": false },
+        { "lineNumber": 2, "expression": "پس عبارت فقط در x = 2 و x = -3 تعریف‌نشده است.", "isErrorLine": true, "hintIfMissed": "وقتی بر (x − 5) / (x + 3) تقسیم می‌کنیم، اگر x = 5 باشد تقسیم بر چه عددی رخ می‌دهد؟" }
+      ],
+      "primaryMisconceptionId": "mis_rat_zero_denom_domain",
+      "distractorMisconceptionIds": ["mis_rat_cancel_addend", "mis_rat_sub_sign_poly_div", "mis_arith_slip"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "مقسوم‌علیه حق ندارد صفر شود؛ وقتی بر (x − 5)/(x + 3) تقسیم می‌کنیم، در x = 5 صورت کسر دوم صفر شده و عمل تقسیم بر صفر پیش می‌آید. پس x ∈ {2, -3, 5}.", "isCorrect": true },
+        { "id": "w2", "text": "تنها ریشه x = -1 تعریف‌نشده است.", "isCorrect": false },
+        { "id": "w3", "text": "فقط در x = 5 تعریف‌نشده است.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "مجموعه مقادیر غیرمجاز برای این تقسیم کدام است؟",
+          "options": [
+            { "id": "s1", "text": "{2, -3, 5}", "isCorrect": true },
+            { "id": "s2", "text": "{2, -3}", "isCorrect": false },
+            { "id": "s3", "text": "{-1, 2, -3, 5}", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "در تقسیم دو کسر گویا باید مراقب ۳ صفرکننده باشیم: مخرج اول، مخرج دوم و صورت دوم!"
+    },
+    {
+      "id": "case_ch7_07",
+      "chapterId": "math9_ch7",
+      "topicId": "math9_ch7_t3",
+      "title": "فراموشی علامت منفی روی صورت کسر دوم",
+      "studentPersona": "حلِ یاسر",
+      "difficultyTier": "SIGN_OR_PRIORITY",
+      "problemStatement": "تفریق (3x + 2)/(x − 1) − (x − 4)/(x − 1) را محاسبه کنید.",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "مخرج‌ها مساوی‌اند پس صورت‌ها را کم می‌کنیم:", "isErrorLine": false },
+        { "lineNumber": 2, "expression": "(3x + 2 − x − 4) / (x − 1) = (2x − 2) / (x − 1) = 2", "isErrorLine": true, "hintIfMissed": "پشت (x − 4) علامت منفی است؛ وقتی منفی در -4 ضرب شود چه علامتی می‌گیرد؟" }
+      ],
+      "primaryMisconceptionId": "mis_rat_sub_sign_poly_div",
+      "secondaryMisconceptionId": "mis_alg_minus_paren",
+      "distractorMisconceptionIds": ["mis_rat_cancel_addend", "mis_arith_slip"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "علامت منفی پشت خط کسری به کل پرانتز (x − 4) پخش می‌شود: 3x + 2 − x + 4 = 2x + 6. بنابراین پاسخ درست (2x + 6) / (x − 1) است.", "isCorrect": true },
+        { "id": "w2", "text": "مخرج‌ها هم باید از هم کم می‌شدند و صفر می‌شدند.", "isCorrect": false },
+        { "id": "w3", "text": "حاصل برابر 4x − 2 بر روی x − 1 است.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "صورت درست بعد از اعمال پرانتز منفی چیست؟",
+          "options": [
+            { "id": "s1", "text": "3x + 2 − (x − 4) = 2x + 6", "isCorrect": true },
+            { "id": "s2", "text": "2x − 2", "isCorrect": false },
+            { "id": "s3", "text": "2x + 2", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "خط کسری یعنی یک پرانتز نامرئی دور کل صورت! همیشه هنگام تفریق، صورت کسر دوم را در پرانتز بگذار."
+    },
+    {
+      "id": "case_ch7_08",
+      "chapterId": "math9_ch7",
+      "topicId": "math9_ch7_t3",
+      "title": "مخرج‌های قرینه و جابه‌جایی بی‌مورد",
+      "studentPersona": "حلِ ثمین",
+      "difficultyTier": "SIGN_OR_PRIORITY",
+      "problemStatement": "حاصل (x / (x − 4)) + (4 / (4 − x)) را ساده کنید.",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "چون (x − 4) و (4 − x) دو مخرج دارند، هر دو را یکی می‌گیریم:", "isErrorLine": false },
+        { "lineNumber": 2, "expression": "= (x + 4) / (x − 4)", "isErrorLine": true, "hintIfMissed": "آیا 4 − x بدون قرینه شدن برابر x − 4 است؟" }
+      ],
+      "primaryMisconceptionId": "mis_rat_sub_sign_poly_div",
+      "distractorMisconceptionIds": ["mis_alg_minus_paren", "mis_rat_cancel_addend", "mis_arith_slip"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "برای تبدیل (4 − x) به (x − 4) باید یک منفی بیرون بکشیم: 4/(4 − x) = -4/(x − 4). آن‌وقت (x − 4)/(x − 4) = 1 می‌شود (x ≠ 4).", "isCorrect": true },
+        { "id": "w2", "text": "جواب درست -1 است.", "isCorrect": false },
+        { "id": "w3", "text": "ک.م.م مخرج‌ها حتماً باید x² − 16 گرفته شود.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "حاصل صحیح جمع پس از هم‌مخرج کردن کدام است؟",
+          "options": [
+            { "id": "s1", "text": "(x − 4) / (x − 4) = 1", "isCorrect": true },
+            { "id": "s2", "text": "(x + 4) / (x − 4)", "isCorrect": false },
+            { "id": "s3", "text": "0", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "مخرج قرینه نعمت بزرگی است؛ با تغییر علامت پشت کسر دوم فوراً هر دو کسر هم‌مخرج می‌شوند!"
+    },
+    {
+      "id": "case_ch7_09",
+      "chapterId": "math9_ch7",
+      "topicId": "math9_ch7_t3",
+      "title": "ضرب نادرست ک.م.م در حل جمع کسرها",
+      "studentPersona": "حلِ فرشاد",
+      "difficultyTier": "DOUBLE_ERROR",
+      "problemStatement": "جمع (1 / x) + (2 / (x + 3)) را به صورت یک کسر بنویسید.",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "مخرج مشترک می‌شود x + 3 (با اضافه کردن ۳ به مخرج اول!)", "isErrorLine": true, "hintIfMissed": "آیا می‌توان با جمع کردن عدد ۳ به صورت و مخرج کسر معادل ساخت؟" },
+        { "lineNumber": 2, "expression": "پس صورت‌ها را مستقیم جمع می‌کنیم: (1 + 2) / (x + 3) = 3 / (x + 3)", "isErrorLine": true, "hintIfMissed": "مخرج مشترک دو عبارت x و (x + 3) ضربشان است نه +3!" }
+      ],
+      "primaryMisconceptionId": "mis_rat_cancel_addend",
+      "secondaryMisconceptionId": "mis_arith_slip",
+      "distractorMisconceptionIds": ["mis_rat_sub_sign_poly_div", "mis_rat_zero_denom_domain"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "هم‌مخرج کردن فقط با «ضرب» انجام می‌شود نه با جمع! ک.م.م دو مخرج برابر x(x + 3) است و صورت می‌شود 1(x+3) + 2x = 3x + 3.", "isCorrect": true },
+        { "id": "w2", "text": "صورت درست برابر x + 5 است.", "isCorrect": false },
+        { "id": "w3", "text": "مخرج مشترک برابر 2x + 3 است.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "مخرج مشترک و عبارت هم‌مخرج‌شده صحیح کدام است؟",
+          "options": [
+            { "id": "s1", "text": "[(x + 3) + 2x] / [x(x + 3)] = (3x + 3) / [x(x + 3)]", "isCorrect": true },
+            { "id": "s2", "text": "3 / (x + 3)", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "اضافه کردن یک عدد به صورت و مخرج، مقدار کسر را عوض می‌کند؛ برای هم‌مخرج کردن فقط حق «ضرب» داریم!"
+    },
+    {
+      "id": "case_ch7_10",
+      "chapterId": "math9_ch7",
+      "topicId": "math9_ch7_t4",
+      "title": "تقسیم ناقصِ چندجمله‌ای بر تک‌جمله‌ای",
+      "studentPersona": "حلِ پریا",
+      "difficultyTier": "CONCEPTUAL_MISCONCEPTION",
+      "problemStatement": "تقسیم (4x³ + 8x² + 2x) ÷ (2x) را انجام دهید.",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "(4x³ + 8x² + 2x) / (2x)", "isErrorLine": false },
+        { "lineNumber": 2, "expression": "4x³ را بر 2x تقسیم می‌کنیم: 2x² + 8x² + 2x", "isErrorLine": true, "hintIfMissed": "آیا مخرج 2x فقط متعلق به جمله اول است یا همه جملات صورت؟" }
+      ],
+      "primaryMisconceptionId": "mis_rat_cancel_addend",
+      "distractorMisconceptionIds": ["mis_rat_sub_sign_poly_div", "mis_pow_mul_exp", "mis_arith_slip"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "مخرج مشترک 2x باید به تمام جملات صورت تقسیم شود: (4x³/2x) + (8x²/2x) + (2x/2x) = 2x² + 4x + 1.", "isCorrect": true },
+        { "id": "w2", "text": "جواب درست 2x² + 4x است چون 2x/2x حذف می‌شود.", "isCorrect": false },
+        { "id": "w3", "text": "فقط توان x ها یکی کم می‌شود و ضریب‌ها تغییر نمی‌کنند.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "خارج‌قسمت کامل این تقسیم کدام است؟",
+          "options": [
+            { "id": "s1", "text": "2x² + 4x + 1", "isCorrect": true },
+            { "id": "s2", "text": "2x² + 4x", "isCorrect": false },
+            { "id": "s3", "text": "2x² + 8x² + 2x", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "یادت باشد 2x ÷ 2x برابر ۱ است نه ۰! هیچ جمله تقسیم‌شده‌ای نباید بی‌سبب ناپدید شود."
+    },
+    {
+      "id": "case_ch7_11",
+      "chapterId": "math9_ch7",
+      "topicId": "math9_ch7_t4",
+      "title": "نامرتب بودن توان‌ها در تقسیم چکشی",
+      "studentPersona": "حلِ داوود",
+      "difficultyTier": "SIGN_OR_PRIORITY",
+      "problemStatement": "باقیمانده تقسیم چندجمله‌ای (5 − 2x + x²) بر (x − 1) را پیدا کنید.",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "بدون مرتب‌سازی، اولین جمله ۵ را بر x تقسیم می‌کنیم که غیرممکن است ← باقیمانده = ۵!", "isErrorLine": true, "hintIfMissed": "پیش از شروع تقسیم چکشی باید مقسوم را بر حسب توان نزولی x مرتب کنی!" }
+      ],
+      "primaryMisconceptionId": "mis_rat_sub_sign_poly_div",
+      "distractorMisconceptionIds": ["mis_arith_slip", "mis_rat_cancel_addend", "mis_rat_zero_denom_domain"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "ابتدا مرتب می‌کنیم: x² − 2x + 5. حال x² ÷ x = x ← می‌ماند -x + 5. سپس -x ÷ x = -1 ← باقیمانده ۵ − ۱ = ۴ می‌شود (چک با x=1: 1−2+5=4).", "isCorrect": true },
+        { "id": "w2", "text": "خارج‌قسمت x + 1 و باقیمانده ۶ است.", "isCorrect": false },
+        { "id": "w3", "text": "باقیمانده برابر صفر است.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "خارج‌قسمت و باقیمانده تقسیم (x² − 2x + 5) بر (x − 1) کدام است؟",
+          "options": [
+            { "id": "s1", "text": "خارج‌قسمت: x − 1  |  باقیمانده: 4", "isCorrect": true },
+            { "id": "s2", "text": "خارج‌قسمت: x + 1  |  باقیمانده: 6", "isCorrect": false },
+            { "id": "s3", "text": "خارج‌قسمت: x − 3  |  باقیمانده: 2", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "قانون شماره ۱ تقسیم چندجمله‌ای‌ها: اول از بالاترین توان به کمترین توان مرتب کن!"
+    },
+    {
+      "id": "case_ch7_12",
+      "chapterId": "math9_ch7",
+      "topicId": "math9_ch7_t4",
+      "title": "دو خطای هم‌زمان در تقسیم x³ − 1",
+      "studentPersona": "حلِ فرناز",
+      "difficultyTier": "DOUBLE_ERROR",
+      "problemStatement": "تقسیم (x³ − 1) ÷ (x − 1) را انجام دهید.",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "سطر اول تقسیم: x³ ÷ x = x² ← ضرب در (x−1) می‌شود x³ − x²", "isErrorLine": false },
+        { "lineNumber": 2, "expression": "کم می‌کنیم: (x³ − 1) − (x³ − x²) = -x² − 1 ← پس خارج‌قسمت x² − x − 1 و باقیمانده -2 است.", "isErrorLine": true, "hintIfMissed": "وقتی 0x² منهای (-x²) شود حاصل +x² است نه -x²!" }
+      ],
+      "primaryMisconceptionId": "mis_rat_sub_sign_poly_div",
+      "secondaryMisconceptionId": "mis_alg_minus_paren",
+      "distractorMisconceptionIds": ["mis_arith_slip", "mis_rat_cancel_addend"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "در مقسوم ضریب x² برابر ۰ است؛ هنگام تفریق داریم 0x² − (-x²) = +x². ادامه تقسیم می‌دهد خارج‌قسمت x² + x + 1 و باقیمانده ۰.", "isCorrect": true },
+        { "id": "w2", "text": "خارج‌قسمت x² − 1 و باقیمانده ۰ است.", "isCorrect": false },
+        { "id": "w3", "text": "درج باقیمانده باید ۲ باشد.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "خارج‌قسمت و باقیمانده صحیح (x³ − 1) ÷ (x − 1) کدام است؟",
+          "options": [
+            { "id": "s1", "text": "خارج‌قسمت: x² + x + 1  |  باقیمانده: 0", "isCorrect": true },
+            { "id": "s2", "text": "خارج‌قسمت: x² − x − 1  |  باقیمانده: -2", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "نوشتن ستون‌های +0x² و +0x باعث می‌شود در تغییر علامت تفریق هرگز گم نشوی!"
+    }
+  ],
+  "teachDetectiveCases": [
+    {
+      "id": "teach_ch7_01",
+      "chapterId": "math9_ch7",
+      "topicId": "math9_ch7_t1",
+      "title": "چرا نمی‌توان جمع‌شونده‌ها را خط زد؟",
+      "relatedMisconceptionId": "mis_rat_cancel_addend",
+      "detectiveWrongBelief": "کارآگاه خیال می‌کند در کسر گویای (x + b) / x می‌توان x صورت را با x مخرج خط زد و رسید به 1 + b!",
+      "evaluationRule": "RATIONAL_EXPR_CANCEL_ADDEND",
+      "firstVarLabel": "مقدار عددی x (بزرگ‌تر از ۱)",
+      "secondVarLabel": "عدد جمع‌شونده (b)",
+      "candidateFirstValues": [1, 2, 3, 4],
+      "candidateSecondValues": [0, 2, 3],
+      "diagram": {
+        "id": "diag_teach_ch7_01",
+        "type": "ALGEBRA_AREA_MODEL",
+        "title": "تفکیک دو جمله صورت روی مخرج مشترک",
+        "caption": "عبارت (x + b)/x یعنی مجموع x/x + b/x؛ پس b هم بر x تقسیم می‌شود نه اینکه دست‌نخورده بماند.",
+        "algebraAreaSpec": {
+          "expressionTitle": "(x + b) / x",
+          "rowParts": ["1/x"],
+          "colParts": ["x", "+b"],
+          "cellProducts": ["x/x = 1", "b/x"],
+          "summaryFormula": "1 + b/x  ≠  1 + b"
+        }
+      },
+      "reasoningBlanks": [
+        {
+          "prompt": "چرا خط زدن x در (x + b) / x خطای ریاضی است؟",
+          "options": [
+            "چون در صورت عمل جمع داریم و x عامل ضربی کل صورت نیست؛ هم x و هم b باید بر مخرج x تقسیم شوند (1 + b/x).",
+            "چون مخرج x همواره برابر ۱ است.",
+            "چون در کسر گویا هیچ وقت نمی‌توان هیچ متغیری را ساده کرد."
+          ],
+          "correctOption": "چون در صورت عمل جمع داریم و x عامل ضربی کل صورت نیست؛ هم x و هم b باید بر مخرج x تقسیم شوند (1 + b/x)."
+        }
+      ],
+      "convincedMessage": "درست است! کسر (2 + 3)/2 برابر 5/2 = 2.5 است نه 1 + 3 = 4! فقط عامل‌های ضرب‌شده خط می‌خورند.",
+      "counterExampleHint": "برای نمایش خطا، x > 1 (مثل ۲ یا ۳) و b غیرصفر انتخاب کن."
+    },
+    {
+      "id": "teach_ch7_02",
+      "chapterId": "math9_ch7",
+      "topicId": "math9_ch7_t1",
+      "title": "کمینِ خطرناک مخرجِ صفر!",
+      "relatedMisconceptionId": "mis_rat_zero_denom_domain",
+      "detectiveWrongBelief": "کارآگاه ادعا می‌کند عبارت گویای (x + 3) / (x − 3) برای تمام عددهای حقیقی تعریف‌شده و همیشه یک عدد معتبر می‌سازد!",
+      "evaluationRule": "RATIONAL_UNDEFINED_ZERO_DENOMINATOR",
+      "firstVarLabel": "مقدار جایگذاری‌شده برای x",
+      "secondVarLabel": "عدد ثابت مخرج در (x − b)",
+      "candidateFirstValues": [1, 2, 3, 5],
+      "candidateSecondValues": [3],
+      "reasoningBlanks": [
+        {
+          "prompt": "چرا به ازای x = 3 عبارت (x + 3)/(x − 3) تعریف‌نشده است؟",
+          "options": [
+            "چون با جایگذاری x = 3 مخرج صفر می‌شود (6 ÷ 0) و تقسیم بر صفر در ریاضی بی‌معناست.",
+            "چون صورت صفر می‌شود و کسر صفر تعریف‌نشده است.",
+            "چون صورت و مخرج هر دو فرد می‌شوند."
+          ],
+          "correctOption": "چون با جایگذاری x = 3 مخرج صفر می‌شود (6 ÷ 0) و تقسیم بر صفر در ریاضی بی‌معناست."
+        }
+      ],
+      "convincedMessage": "فهمیدم! پس هر عبارت گویا قبل از هر محاسبه‌ای باید ریشه‌های مخرجش را از دامنه کنار بگذارد.",
+      "counterExampleHint": "مقداری برای x انتخاب کن که مخرج (x − 3) را صفر کند (یعنی x = 3)."
+    },
+    {
+      "id": "teach_ch7_03",
+      "chapterId": "math9_ch7",
+      "topicId": "math9_ch7_t4",
+      "title": "دام خط زدنِ تنها یک جمله در تقسیم",
+      "relatedMisconceptionId": "mis_rat_cancel_addend",
+      "detectiveWrongBelief": "کارآگاه می‌گوید هنگام تقسیم چندجمله‌ای (a + b) بر تک‌جمله‌ای a، فقط کافی است اولی را ساده کنیم و دومی بماند!",
+      "evaluationRule": "RATIONAL_EXPR_CANCEL_ADDEND",
+      "firstVarLabel": "تک‌جمله‌ای مخرج (a)",
+      "secondVarLabel": "جمله دوم صورت (b)",
+      "candidateFirstValues": [2, 4, 5],
+      "candidateSecondValues": [0, 3, 6],
+      "reasoningBlanks": [
+        {
+          "prompt": "در تقسیم (a + b) ÷ a، سهم جمله دوم (b) از تقسیم چیست؟",
+          "options": [
+            "جمله b نیز باید بر a تقسیم شود (a/a + b/a = 1 + b/a)؛ نمی‌توان مخرج را برای b فراموش کرد.",
+            "جمله b دست‌نخورده می‌ماند.",
+            "جمله b خودبه‌خود حذف می‌شود."
+          ],
+          "correctOption": "جمله b نیز باید بر a تقسیم شود (a/a + b/a = 1 + b/a)؛ نمی‌توان مخرج را برای b فراموش کرد."
+        }
+      ],
+      "convincedMessage": "حواسم جمع شد! مخرج مثل سقف مشترک بالای سر همه جملات صورت است.",
+      "counterExampleHint": "عدد مخرج a > 1 و جمله دوم b ≠ 0 انتخاب کن تا اختلاف 1 + b و (a+b)/a دیده شود."
+    }
+  ],
+  "practiceExercises": [
+    {
+      "id": "prac_ch7_01",
+      "chapterId": "math9_ch7",
+      "topicId": "math9_ch7_t1",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "BASIC",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "کدام یک از عبارت‌های زیر یک «عبارت گویا» نیست؟",
+      "options": [
+        { "id": "o1", "text": "(√x + 2) / (x − 1)", "isCorrect": true },
+        { "id": "o2", "text": "(x² − 3) / (x + 5)", "isCorrect": false, "misconceptionHintId": "mis_rat_zero_denom_domain" },
+        { "id": "o3", "text": "(x√2 + 1) / 3", "isCorrect": false, "misconceptionHintId": "mis_real_irrational_classify" },
+        { "id": "o4", "text": "7 / (x² + 1)", "isCorrect": false, "misconceptionHintId": "mis_rat_zero_denom_domain" }
+      ],
+      "finalAnswerSummary": "(√x + 2) / (x − 1)",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "بررسی چندجمله‌ای بودن صورت و مخرج", "mathematicalWork": "در (√x + 2) متغیر x زیر رادیکال است (توان 1/2 ∉ W)", "explanation": "عبارت گویا باید کسر دو چندجمله‌ای باشد؛ چندجمله‌ای توان غیرصحیح برای متغیر نمی‌پذیرد." },
+        { "stepNumber": 2, "title": "بررسی گزینه‌های دیگر", "mathematicalWork": "در گزینه ۳ عدد ثابت √2 ضریب x است و خود x توان ۱ دارد؛ پس چندجمله‌ای و گویاست!", "explanation": "ضرایب می‌توانند رادیکالی باشند، اما خود متغیر نباید زیر رادیکال باشد." }
+      ],
+      "commonPitfallNote": "تفاوت داشتن √2 (ضریب گنگ که مجاز است) با √x (متغیر زیر رادیکال که غیرگویاست) نکته بسیار ظریفی است.",
+      "relatedMisconceptionId": "mis_real_irrational_classify",
+      "prerequisiteNodeId": "math9_ch7_t1"
+    },
+    {
+      "id": "prac_ch7_02",
+      "chapterId": "math9_ch7",
+      "topicId": "math9_ch7_t1",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "INTERMEDIATE",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "شکل ساده‌شده عبارت (x² − x − 6) / (x² − 9) به شرط x ≠ 3, -3 کدام است؟",
+      "options": [
+        { "id": "o1", "text": "(x + 2) / (x + 3)", "isCorrect": true },
+        { "id": "o2", "text": "(x − 2) / (x − 3)", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o3", "text": "(-x − 6) / -9", "isCorrect": false, "misconceptionHintId": "mis_rat_cancel_addend" },
+        { "id": "o4", "text": "(x − 2) / (x + 3)", "isCorrect": false, "misconceptionHintId": "mis_alg_diff_squares_factor" }
+      ],
+      "finalAnswerSummary": "(x + 2) / (x + 3)",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "تجزیه صورت با اتحاد جمله مشترک", "mathematicalWork": "x² − x − 6 = (x − 3)(x + 2)", "explanation": "دو عدد با ضرب -6 و جمع -1 برابر -3 و +2 هستند." },
+        { "stepNumber": 2, "title": "تجزیه مخرج با اتحاد مزدوج و ساده‌سازی", "mathematicalWork": "x² − 9 = (x − 3)(x + 3)  ⇒  [(x−3)(x+2)] / [(x−3)(x+3)] = (x + 2) / (x + 3)", "explanation": "عامل مشترک (x − 3) خط می‌خورد." }
+      ],
+      "commonPitfallNote": "ساده کردن مستقیم x² در صورت و مخرج و رها کردن (-x−6)/-9 خطای مرگبار خط زدن جملات جمع است.",
+      "relatedMisconceptionId": "mis_rat_cancel_addend",
+      "prerequisiteNodeId": "math9_ch7_t1"
+    },
+    {
+      "id": "prac_ch7_03",
+      "chapterId": "math9_ch7",
+      "topicId": "math9_ch7_t1",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "ADVANCED",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "به ازای چه مقدارهایی از x، عبارت (x² − 5x + 6) / (x² − 4) برابر صفر می‌شود؟",
+      "options": [
+        { "id": "o1", "text": "فقط x = 3", "isCorrect": true },
+        { "id": "o2", "text": "x = 2 و x = 3", "isCorrect": false, "misconceptionHintId": "mis_rat_zero_denom_domain" },
+        { "id": "o3", "text": "x = 2 و x = -2", "isCorrect": false, "misconceptionHintId": "mis_rat_zero_denom_domain" },
+        { "id": "o4", "text": "فقط x = 2", "isCorrect": false, "misconceptionHintId": "mis_rat_zero_denom_domain" }
+      ],
+      "finalAnswerSummary": "فقط x = 3",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "تجزیه صورت و مخرج", "mathematicalWork": "[(x − 2)(x − 3)] / [(x − 2)(x + 2)]", "explanation": "ریشه‌های صورت ۲ و ۳ و ریشه‌های مخرج ۲ و ۲- هستند." },
+        { "stepNumber": 2, "title": "حذف ریشه مخرج از جواب‌ها", "mathematicalWork": "در x = 2 مخرج صفر است (تعریف‌نشده)  |  در x = 3 صورت صفر و مخرج ۵ ≠ ۰  ⇒  جواب = ۳", "explanation": "کسر فقط وقتی صفر است که صورت صفر و مخرج غیرصفر باشد." }
+      ],
+      "commonPitfallNote": "معرفی x = 2 بدون چک کردن مخرج یکی از تله‌های کلاسیک امتحانات تستی نهم است.",
+      "relatedMisconceptionId": "mis_rat_zero_denom_domain",
+      "prerequisiteNodeId": "math9_ch7_t1"
+    },
+    {
+      "id": "prac_ch7_04",
+      "chapterId": "math9_ch7",
+      "topicId": "math9_ch7_t2",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "BASIC",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "حاصل ضرب ((3x² − 12) / (x + 1)) × ((x + 1) / (x − 2)) به شرط تعریف‌شدگی کدام است؟",
+      "options": [
+        { "id": "o1", "text": "3(x + 2)", "isCorrect": true },
+        { "id": "o2", "text": "3(x − 2)", "isCorrect": false, "misconceptionHintId": "mis_alg_diff_squares_factor" },
+        { "id": "o3", "text": "x + 2", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o4", "text": "3(x² − 4)", "isCorrect": false, "misconceptionHintId": "mis_rat_cancel_addend" }
+      ],
+      "finalAnswerSummary": "3(x + 2)  (یا 3x + 6)",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "فاکتورگیری از ۳ و تجزیه مزدوج", "mathematicalWork": "3x² − 12 = 3(x² − 4) = 3(x − 2)(x + 2)", "explanation": "اول از عامل مشترک ۳ فاکتور می‌گیریم تا اتحاد مزدوج آشکار شود." },
+        { "stepNumber": 2, "title": "خط زدن عامل‌های مشترک", "mathematicalWork": "[3(x − 2)(x + 2) / (x + 1)] × [(x + 1) / (x − 2)] = 3(x + 2)", "explanation": "عامل‌های (x + 1) و (x − 2) ساده می‌شوند." }
+      ],
+      "commonPitfallNote": "فراموش کردن ضریب ۳ یا حذف نکردن (x − 2) پس از فاکتورگیری خطاست.",
+      "relatedMisconceptionId": "mis_alg_diff_squares_factor",
+      "prerequisiteNodeId": "math9_ch7_t2"
+    },
+    {
+      "id": "prac_ch7_05",
+      "chapterId": "math9_ch7",
+      "topicId": "math9_ch7_t2",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "INTERMEDIATE",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "حاصل تقسیم ((x² − 4x + 4) / (x² − 1)) ÷ ((x − 2) / (x + 1)) کدام است؟",
+      "options": [
+        { "id": "o1", "text": "(x − 2) / (x − 1)", "isCorrect": true },
+        { "id": "o2", "text": "(x − 1) / (x − 2)", "isCorrect": false, "misconceptionHintId": "mis_rat_zero_denom_domain" },
+        { "id": "o3", "text": "(x − 2)³ / (x − 1)(x + 1)²", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o4", "text": "(x + 2) / (x − 1)", "isCorrect": false, "misconceptionHintId": "mis_alg_diff_squares_factor" }
+      ],
+      "finalAnswerSummary": "(x − 2) / (x − 1)",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "تجزیه و ضرب در معکوس", "mathematicalWork": "[(x − 2)² / ((x − 1)(x + 1))] × [(x + 1) / (x − 2)]", "explanation": "x² − 4x + 4 = (x − 2)² است و کسر دوم معکوس می‌شود." },
+        { "stepNumber": 2, "title": "ساده‌سازی", "mathematicalWork": "(x − 2) / (x − 1)", "explanation": "عامل (x + 1) کامل و یکی از توان‌های (x − 2) ساده می‌شود." }
+      ],
+      "commonPitfallNote": "معکوس نکردن کسر دوم یا خط زدن کل توان ۲ به جای یکی از عامل‌های (x − 2) خطاست.",
+      "relatedMisconceptionId": "mis_rat_zero_denom_domain",
+      "prerequisiteNodeId": "math9_ch7_t2"
+    },
+    {
+      "id": "prac_ch7_06",
+      "chapterId": "math9_ch7",
+      "topicId": "math9_ch7_t2",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "ADVANCED",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "اگر حاصل عبارت [(x² + ax) / (x² − 4)] ÷ [x / (x − 2)] پس از ساده‌سازی برابر (x + 5) / (x + 2) باشد، مقدار a کدام است؟",
+      "options": [
+        { "id": "o1", "text": "5", "isCorrect": true },
+        { "id": "o2", "text": "-5", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o3", "text": "3", "isCorrect": false, "misconceptionHintId": "mis_rat_zero_denom_domain" },
+        { "id": "o4", "text": "10", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" }
+      ],
+      "finalAnswerSummary": "5",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "تجزیه و انجام تقسیم", "mathematicalWork": "[x(x + a) / ((x − 2)(x + 2))] × [(x − 2) / x]", "explanation": "x در صورت و مخرج با هم، و (x − 2) با (x − 2) ساده می‌شوند." },
+        { "stepNumber": 2, "title": "مقایسه با پاسخ داده‌شده", "mathematicalWork": "(x + a) / (x + 2) = (x + 5) / (x + 2)  ⇒  a = 5", "explanation": "از برابری دو صورت، مقدار a دقیقاً ۵ به دست می‌آید." }
+      ],
+      "commonPitfallNote": "نگاه نکردن به معکوس شدن (x − 2) و خط زدن نادرست عامل‌های مخرج.",
+      "relatedMisconceptionId": "mis_rat_zero_denom_domain",
+      "prerequisiteNodeId": "math9_ch7_t2"
+    },
+    {
+      "id": "prac_ch7_07",
+      "chapterId": "math9_ch7",
+      "topicId": "math9_ch7_t3",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "BASIC",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "حاصل تفریق ((5x + 1) / (x + 2)) − ((3x − 3) / (x + 2)) پس از ساده‌سازی کدام است؟",
+      "options": [
+        { "id": "o1", "text": "2", "isCorrect": true },
+        { "id": "o2", "text": "(2x − 2) / (x + 2)", "isCorrect": false, "misconceptionHintId": "mis_rat_sub_sign_poly_div" },
+        { "id": "o3", "text": "(8x − 2) / (x + 2)", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o4", "text": "2 / (x + 2)", "isCorrect": false, "misconceptionHintId": "mis_rat_cancel_addend" }
+      ],
+      "finalAnswerSummary": "2",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "اعمال منفی با پرانتز روی صورت دوم", "mathematicalWork": "[5x + 1 − (3x − 3)] / (x + 2) = (5x + 1 − 3x + 3) / (x + 2)", "explanation": "علامت منفی -3x را منفی و -3 را مثبت (+3) می‌کند." },
+        { "stepNumber": 2, "title": "جمع جملات متشابه و فاکتورگیری", "mathematicalWork": "(2x + 4) / (x + 2) = 2(x + 2) / (x + 2) = 2", "explanation": "با ساده‌سازی عامل مشترک (x + 2) حاصل ۲ به دست می‌آید (x ≠ -2)." }
+      ],
+      "commonPitfallNote": "فراموش کردن تغییر علامت -3 به +3 باعث می‌شود صورت 2x − 2 شود و با مخرج ساده نشود.",
+      "relatedMisconceptionId": "mis_rat_sub_sign_poly_div",
+      "prerequisiteNodeId": "math9_ch7_t3"
+    },
+    {
+      "id": "prac_ch7_08",
+      "chapterId": "math9_ch7",
+      "topicId": "math9_ch7_t3",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "INTERMEDIATE",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "حاصل عبارت (1 / (x − 2)) − (4 / (x² − 4)) کدام است؟",
+      "options": [
+        { "id": "o1", "text": "1 / (x + 2)", "isCorrect": true },
+        { "id": "o2", "text": "(x − 2) / (x + 2)", "isCorrect": false, "misconceptionHintId": "mis_rat_sub_sign_poly_div" },
+        { "id": "o3", "text": "-3 / (x² − 4)", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o4", "text": "(x + 6) / (x² − 4)", "isCorrect": false, "misconceptionHintId": "mis_rat_sub_sign_poly_div" }
+      ],
+      "finalAnswerSummary": "1 / (x + 2)",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "تجزیه مخرج دوم و یافتن ک.م.م", "mathematicalWork": "x² − 4 = (x − 2)(x + 2)  ←  ک.م.م = (x − 2)(x + 2)", "explanation": "کسر اول را در (x + 2) ضرب می‌کنیم." },
+        { "stepNumber": 2, "title": "تفریق و ساده‌سازی پایانی", "mathematicalWork": "[(x + 2) − 4] / [(x − 2)(x + 2)] = (x − 2) / [(x − 2)(x + 2)] = 1 / (x + 2)", "explanation": "عامل (x − 2) در صورت و مخرج ساده می‌شود." }
+      ],
+      "commonPitfallNote": "توقف در (x − 2)/(x² − 4) بدون بررسی اینکه آیا صورت با مخرج دوباره ساده می‌شود یا خیر.",
+      "relatedMisconceptionId": "mis_rat_cancel_addend",
+      "prerequisiteNodeId": "math9_ch7_t3"
+    },
+    {
+      "id": "prac_ch7_09",
+      "chapterId": "math9_ch7",
+      "topicId": "math9_ch7_t3",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "ADVANCED",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "عبارت (x / (x − 1)) + (x / (1 − x)) − (1 / (x + 1)) برابر کدام گزینه است؟",
+      "options": [
+        { "id": "o1", "text": "-1 / (x + 1)", "isCorrect": true },
+        { "id": "o2", "text": "(2x² + x + 1) / (x² − 1)", "isCorrect": false, "misconceptionHintId": "mis_rat_sub_sign_poly_div" },
+        { "id": "o3", "text": "1 / (x + 1)", "isCorrect": false, "misconceptionHintId": "mis_alg_minus_paren" },
+        { "id": "o4", "text": "(2x − 1) / (x² − 1)", "isCorrect": false, "misconceptionHintId": "mis_rat_sub_sign_poly_div" }
+      ],
+      "finalAnswerSummary": "-1 / (x + 1)",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "توجه به قرینه بودن دو کسر اول", "mathematicalWork": "x / (1 − x) = -x / (x − 1)", "explanation": "مخرج (1 − x) قرینه (x − 1) است." },
+        { "stepNumber": 2, "title": "جمع دو کسر اول و تفریق کسر سوم", "mathematicalWork": "[x / (x − 1) − x / (x − 1)] − 1/(x + 1) = 0 − 1/(x + 1) = -1 / (x + 1)", "explanation": "دو کسر اول کاملاً همدیگر را خنثی می‌کنند!" }
+      ],
+      "commonPitfallNote": "نادیده گرفتن رابطه قرینگی (x − 1) و (1 − x) محاسبه را بی‌دلیل بسیار طولانی می‌کند و به خطای علامت می‌کشاند.",
+      "relatedMisconceptionId": "mis_rat_sub_sign_poly_div",
+      "prerequisiteNodeId": "math9_ch7_t3"
+    },
+    {
+      "id": "prac_ch7_10",
+      "chapterId": "math9_ch7",
+      "topicId": "math9_ch7_t4",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "BASIC",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "خارج‌قسمت و باقیمانده تقسیم (x² + 5x + 8) ÷ (x + 2) کدام است؟",
+      "options": [
+        { "id": "o1", "text": "خارج‌قسمت: x + 3  ،  باقیمانده: 2", "isCorrect": true },
+        { "id": "o2", "text": "خارج‌قسمت: x + 3  ،  باقیمانده: 14", "isCorrect": false, "misconceptionHintId": "mis_rat_sub_sign_poly_div" },
+        { "id": "o3", "text": "خارج‌قسمت: x + 7  ،  باقیمانده: -6", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o4", "text": "خارج‌قسمت: x + 2  ،  باقیمانده: 4", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" }
+      ],
+      "finalAnswerSummary": "خارج‌قسمت: x + 3  ،  باقیمانده: 2",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "گام اول تقسیم چکشی", "mathematicalWork": "x² ÷ x = x  →  x(x + 2) = x² + 2x  →  کم می‌کنیم: 3x + 8", "explanation": "ضرب خارج‌قسمت در مقسوم‌علیه را از مقسوم کم می‌کنیم." },
+        { "stepNumber": 2, "title": "گام دوم و امتحان", "mathematicalWork": "3x ÷ x = +3  →  3(x + 2) = 3x + 6  →  باقیمانده: 8 − 6 = 2", "explanation": "امتحان: (x + 2)(x + 3) + 2 = x² + 5x + 6 + 2 = x² + 5x + 8." }
+      ],
+      "commonPitfallNote": "جمع کردن ۶ و ۸ به جای کم کردن در مرحله آخر باقیمانده غلط ۱۴ می‌دهد.",
+      "relatedMisconceptionId": "mis_rat_sub_sign_poly_div",
+      "prerequisiteNodeId": "math9_ch7_t4"
+    },
+    {
+      "id": "prac_ch7_11",
+      "chapterId": "math9_ch7",
+      "topicId": "math9_ch7_t4",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "INTERMEDIATE",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "حاصل عبارت (12x⁴ − 8x³ + 4x²) ÷ (-4x²) کدام است؟",
+      "options": [
+        { "id": "o1", "text": "-3x² + 2x − 1", "isCorrect": true },
+        { "id": "o2", "text": "-3x² + 2x", "isCorrect": false, "misconceptionHintId": "mis_alg_common_factor_miss" },
+        { "id": "o3", "text": "-3x² − 2x − 1", "isCorrect": false, "misconceptionHintId": "mis_rat_sub_sign_poly_div" },
+        { "id": "o4", "text": "-3x² + 2x + 1", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" }
+      ],
+      "finalAnswerSummary": "-3x² + 2x − 1",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "تقسیم تک‌تک جملات بر -4x²", "mathematicalWork": "12x⁴ / (-4x²) = -3x²   |   -8x³ / (-4x²) = +2x   |   +4x² / (-4x²) = -1", "explanation": "هنگام تقسیم بر منفی علامت هر سه جمله تغییر می‌کند و توان‌ها کم می‌شوند." }
+      ],
+      "commonPitfallNote": "حذف کردن جمله سوم به جای -1 (یا ندیدن مثبت شدن جمله وسط) خطای رایج تقسیم بر تک‌جمله‌ای است.",
+      "relatedMisconceptionId": "mis_alg_common_factor_miss",
+      "prerequisiteNodeId": "math9_ch7_t4"
+    },
+    {
+      "id": "prac_ch7_12",
+      "chapterId": "math9_ch7",
+      "topicId": "math9_ch7_t4",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "ADVANCED",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "اگر چندجمله‌ای x³ + ax + 6 بر (x − 2) بخش‌پذیر باشد (باقیمانده صفر شود)، مقدار a و خارج‌قسمت کدام است؟",
+      "options": [
+        { "id": "o1", "text": "a = -7  و  خارج‌قسمت: x² + 2x − 3", "isCorrect": true },
+        { "id": "o2", "text": "a = 7  و  خارج‌قسمت: x² − 2x + 3", "isCorrect": false, "misconceptionHintId": "mis_rat_sub_sign_poly_div" },
+        { "id": "o3", "text": "a = -5  و  خارج‌قسمت: x² + 2x − 1", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o4", "text": "a = -1  و  خارج‌قسمت: x² + 2x + 3", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" }
+      ],
+      "finalAnswerSummary": "a = -7  و  خارج‌قسمت: x² + 2x − 3",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "یافتن a با صفر شدن باقیمانده در x = 2", "mathematicalWork": "(2)³ + a(2) + 6 = 0  ⇒  8 + 2a + 6 = 0  ⇒  2a = -14  ⇒  a = -7", "explanation": "اگر بر (x − 2) بخش‌پذیر باشد مقدار چندجمله‌ای در x = 2 باید صفر شود." },
+        { "stepNumber": 2, "title": "تقسیم x³ + 0x² − 7x + 6 بر x − 2", "mathematicalWork": "x³÷x = x² → 2x²−7x → +2x → -3x+6 → -3  (باقیمانده ۰)", "explanation": "امتحان: (x − 2)(x² + 2x − 3) = x³ + 2x² − 3x − 2x² − 4x + 6 = x³ − 7x + 6." }
+      ],
+      "commonPitfallNote": "فراموش کردن 0x² در تقسیم چکشی یا قرار دادن x = -2 به جای +2.",
+      "relatedMisconceptionId": "mis_rat_sub_sign_poly_div",
+      "prerequisiteNodeId": "math9_ch7_t4"
+    }
+  ],
+  "chapterExamQuestions": [
+    {
+      "id": "exam_ch7_01",
+      "chapterId": "math9_ch7",
+      "topicId": "math9_ch7_t1",
+      "kind": "CHAPTER_EXAM",
+      "difficulty": "BASIC",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "عبارت گویای (x + 4) / (x² − 5x + 6) به ازای چه مقادیری از x تعریف‌نشده است؟",
+      "options": [
+        { "id": "o1", "text": "x = 2 و x = 3", "isCorrect": true },
+        { "id": "o2", "text": "x = -2 و x = -3", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o3", "text": "فقط x = -4", "isCorrect": false, "misconceptionHintId": "mis_rat_zero_denom_domain" },
+        { "id": "o4", "text": "x = -1 و x = 6", "isCorrect": false, "misconceptionHintId": "mis_alg_common_term_mid" }
+      ],
+      "finalAnswerSummary": "x = 2 و x = 3",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "تجزیه مخرج با اتحاد جمله مشترک", "mathematicalWork": "x² − 5x + 6 = (x − 2)(x − 3)", "explanation": "مجموع -5 و ضرب +6 از -2 و -3 ساخته می‌شود." },
+        { "stepNumber": 2, "title": "تعیین ریشه‌های مخرج", "mathematicalWork": "x − 2 = 0 ⇒ x = 2   |   x − 3 = 0 ⇒ x = 3", "explanation": "صفر شدن صورت (-4) عبارت را صفر می‌کند نه تعریف‌نشده." }
+      ],
+      "commonPitfallNote": "درخواست تعریف‌نشده بودن مربوط به ریشه «مخرج» است نه صورت.",
+      "relatedMisconceptionId": "mis_rat_zero_denom_domain",
+      "prerequisiteNodeId": "math9_ch7_t1"
+    },
+    {
+      "id": "exam_ch7_02",
+      "chapterId": "math9_ch7",
+      "topicId": "math9_ch7_t1",
+      "kind": "CHAPTER_EXAM",
+      "difficulty": "INTERMEDIATE",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "شکل ساده‌شده عبارت (3x² − 3) / (x² − 2x + 1) کدام است؟",
+      "options": [
+        { "id": "o1", "text": "3(x + 1) / (x − 1)", "isCorrect": true },
+        { "id": "o2", "text": "3 / (-2x + 1)", "isCorrect": false, "misconceptionHintId": "mis_rat_cancel_addend" },
+        { "id": "o3", "text": "3(x − 1) / (x + 1)", "isCorrect": false, "misconceptionHintId": "mis_alg_diff_squares_factor" },
+        { "id": "o4", "text": "3", "isCorrect": false, "misconceptionHintId": "mis_rat_cancel_addend" }
+      ],
+      "finalAnswerSummary": "3(x + 1) / (x − 1)",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "تجزیه کامل صورت و مخرج", "mathematicalWork": "صورت = 3(x² − 1) = 3(x − 1)(x + 1)   |   مخرج = (x − 1)²", "explanation": "در صورت از ۳ فاکتور گرفته و مزدوج زدیم؛ مخرج اتحاد مربع تفاضل است." },
+        { "stepNumber": 2, "title": "حذف یک عامل (x − 1)", "mathematicalWork": "[3(x − 1)(x + 1)] / (x − 1)² = 3(x + 1) / (x − 1)", "explanation": "یک (x − 1) در مخرج باقی می‌ماند (x ≠ 1)." }
+      ],
+      "commonPitfallNote": "نوشتن x² − 2x + 1 به صورت (x − 1)(x + 1) اشتباه تشخیص اتحاد مربع و مزدوج است.",
+      "relatedMisconceptionId": "mis_alg_diff_squares_factor",
+      "prerequisiteNodeId": "math9_ch7_t1"
+    },
+    {
+      "id": "exam_ch7_03",
+      "chapterId": "math9_ch7",
+      "topicId": "math9_ch7_t2",
+      "kind": "CHAPTER_EXAM",
+      "difficulty": "INTERMEDIATE",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "حاصل عبارت [(x² + 3x) / (x² − 9)] ÷ [x / (x² − 6x + 9)] کدام است؟",
+      "options": [
+        { "id": "o1", "text": "x − 3", "isCorrect": true },
+        { "id": "o2", "text": "1 / (x − 3)", "isCorrect": false, "misconceptionHintId": "mis_rat_zero_denom_domain" },
+        { "id": "o3", "text": "x + 3", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o4", "text": "x² − 3x", "isCorrect": false, "misconceptionHintId": "mis_rat_cancel_addend" }
+      ],
+      "finalAnswerSummary": "x − 3",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "تجزیه همه قسمت‌ها و تبدیل تقسیم به ضرب", "mathematicalWork": "[x(x + 3) / ((x − 3)(x + 3))] × [(x − 3)² / x]", "explanation": "x² − 6x + 9 = (x − 3)² است و پس از معکوس شدن در صورت قرار می‌گیرد." },
+        { "stepNumber": 2, "title": "ساده‌سازی عامل‌های مشترک", "mathematicalWork": "x با x ، (x + 3) با (x + 3) و یک (x − 3) ساده می‌شود ⇒ می‌ماند x − 3", "explanation": "برای x ≠ 0, 3, -3 حاصل برابر x − 3 است." }
+      ],
+      "commonPitfallNote": "فراموش کردن معکوس کردن کسر دوم باعث به دست آمدن کسر وارونه می‌شود.",
+      "relatedMisconceptionId": "mis_rat_zero_denom_domain",
+      "prerequisiteNodeId": "math9_ch7_t2"
+    },
+    {
+      "id": "exam_ch7_04",
+      "chapterId": "math9_ch7",
+      "topicId": "math9_ch7_t3",
+      "kind": "CHAPTER_EXAM",
+      "difficulty": "INTERMEDIATE",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "حاصل عبارت [(x + 2) / (x − 2)] − [(x − 2) / (x + 2)] کدام است؟",
+      "options": [
+        { "id": "o1", "text": "8x / (x² − 4)", "isCorrect": true },
+        { "id": "o2", "text": "0", "isCorrect": false, "misconceptionHintId": "mis_rat_cancel_addend" },
+        { "id": "o3", "text": "8 / (x² − 4)", "isCorrect": false, "misconceptionHintId": "mis_alg_binomial_middle_term" },
+        { "id": "o4", "text": "(2x² + 8) / (x² − 4)", "isCorrect": false, "misconceptionHintId": "mis_rat_sub_sign_poly_div" }
+      ],
+      "finalAnswerSummary": "8x / (x² − 4)",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "هم‌مخرج کردن با ک.م.م (x − 2)(x + 2)", "mathematicalWork": "[(x + 2)² − (x − 2)²] / (x² − 4)", "explanation": "صورت هر کسر در عامل کمبود مخرجش ضرب می‌شود." },
+        { "stepNumber": 2, "title": "بسط مربع دوجمله‌ای‌ها و تفریق", "mathematicalWork": "[(x² + 4x + 4) − (x² − 4x + 4)] / (x² − 4) = 8x / (x² − 4)", "explanation": "جملات x² و 4 خط می‌خورند و 4x − (-4x) = 8x باقی می‌ماند." }
+      ],
+      "commonPitfallNote": "نوشتن (x + 2)² = x² + 4 و (x − 2)² = x² − 4 با حذف جمله وسط باعث می‌شود صورت ۸ به دست آید!",
+      "relatedMisconceptionId": "mis_alg_binomial_middle_term",
+      "prerequisiteNodeId": "math9_ch7_t3"
+    },
+    {
+      "id": "exam_ch7_05",
+      "chapterId": "math9_ch7",
+      "topicId": "math9_ch7_t3",
+      "kind": "CHAPTER_EXAM",
+      "difficulty": "ADVANCED",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "اگر 3 / (x² − 1) = A / (x − 1) + B / (x + 1) برای تمام x ≠ 1, -1 برقرار باشد، مقدار A − B کدام است؟",
+      "options": [
+        { "id": "o1", "text": "3", "isCorrect": true },
+        { "id": "o2", "text": "0", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o3", "text": "-3", "isCorrect": false, "misconceptionHintId": "mis_rat_sub_sign_poly_div" },
+        { "id": "o4", "text": "6", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" }
+      ],
+      "finalAnswerSummary": "3  (A = 3/2 و B = -3/2)",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "هم‌مخرج کردن سمت راست", "mathematicalWork": "[A(x + 1) + B(x − 1)] / (x² − 1) = [(A + B)x + (A − B)] / (x² − 1)", "explanation": "صورت سمت راست را بر حسب ضریب x و عدد ثابت مرتب می‌کنیم." },
+        { "stepNumber": 2, "title": "برابر قرار دادن با صورت سمت چپ (0x + 3)", "mathematicalWork": "A + B = 0   و   A − B = 3", "explanation": "مستقیماً از ضریب عدد ثابت داریم A − B = 3 (و به طور خاص A = 1.5 و B = -1.5)." }
+      ],
+      "commonPitfallNote": "در هم‌مخرج کردن اگر علامت منفی B(x − 1) دقیق نوشته نشود به دست آوردن A − B اشتباه می‌شود.",
+      "relatedMisconceptionId": "mis_rat_sub_sign_poly_div",
+      "prerequisiteNodeId": "math9_ch7_t3"
+    },
+    {
+      "id": "exam_ch7_06",
+      "chapterId": "math9_ch7",
+      "topicId": "math9_ch7_t4",
+      "kind": "CHAPTER_EXAM",
+      "difficulty": "INTERMEDIATE",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "در تقسیم چندجمله‌ای x³ + 2x² − 5x − 6 بر (x − 2)، خارج‌قسمت کدام است؟",
+      "options": [
+        { "id": "o1", "text": "x² + 4x + 3", "isCorrect": true },
+        { "id": "o2", "text": "x² + 3", "isCorrect": false, "misconceptionHintId": "mis_rat_sub_sign_poly_div" },
+        { "id": "o3", "text": "x² − 4x + 3", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o4", "text": "x² + 4x − 3", "isCorrect": false, "misconceptionHintId": "mis_rat_sub_sign_poly_div" }
+      ],
+      "finalAnswerSummary": "x² + 4x + 3  (باقیمانده = 0)",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "گام‌های تقسیم چکشی", "mathematicalWork": "x³ ÷ x = x² → کم کردن (x³ − 2x²) می‌دهد +4x² − 5x − 6", "explanation": "دقت کنید 2x² − (-2x²) = +4x² می‌شود." },
+        { "stepNumber": 2, "title": "ادامه تا پایان", "mathematicalWork": "4x²÷x = +4x → کم کردن (4x² − 8x) می‌دهد +3x − 6 → 3x÷x = +3 (باقیمانده ۰)", "explanation": "خارج‌قسمت برابر x² + 4x + 3 و قابل تجزیه به (x + 1)(x + 3) است." }
+      ],
+      "commonPitfallNote": "خط زدن 2x² با -2x² به جای جمع کردنشان (+4x²) سبب حذف جمله 4x در خارج‌قسمت می‌شود.",
+      "relatedMisconceptionId": "mis_rat_sub_sign_poly_div",
+      "prerequisiteNodeId": "math9_ch7_t4"
+    },
+    {
+      "id": "exam_ch7_07",
+      "chapterId": "math9_ch7",
+      "topicId": "math9_ch7_t2",
+      "kind": "CHAPTER_EXAM",
+      "difficulty": "ADVANCED",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "اگر مساحت یک مستطیل برابر (x² + 7x + 12) / (x − 1) و عرض آن برابر (x + 3) / (x² − 1) باشد، طول مستطیل کدام است؟",
+      "options": [
+        { "id": "o1", "text": "(x + 4)(x + 1)", "isCorrect": true },
+        { "id": "o2", "text": "(x + 4) / (x + 1)", "isCorrect": false, "misconceptionHintId": "mis_rat_zero_denom_domain" },
+        { "id": "o3", "text": "(x + 3) / (x − 1)", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o4", "text": "(x − 4)(x + 1)", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" }
+      ],
+      "finalAnswerSummary": "(x + 4)(x + 1)",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "نوشتن طول = مساحت ÷ عرض", "mathematicalWork": "[(x + 3)(x + 4) / (x − 1)] ÷ [(x + 3) / ((x − 1)(x + 1))]", "explanation": "مساحت و مخرج عرض را تجزیه می‌کنیم." },
+        { "stepNumber": 2, "title": "ضرب در معکوس و ساده‌سازی", "mathematicalWork": "[(x + 3)(x + 4) / (x − 1)] × [(x − 1)(x + 1) / (x + 3)] = (x + 4)(x + 1)", "explanation": "عامل‌های (x + 3) و (x − 1) حذف می‌شوند." }
+      ],
+      "commonPitfallNote": "ضرب کردن مساحت در عرض به جای تقسیم کردن مساحت بر عرض!",
+      "relatedMisconceptionId": "mis_rat_zero_denom_domain",
+      "prerequisiteNodeId": "math9_ch7_t2"
+    },
+    {
+      "id": "exam_ch7_08",
+      "chapterId": "math9_ch7",
+      "topicId": "math9_ch7_t3",
+      "kind": "CHAPTER_EXAM",
+      "difficulty": "ADVANCED",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "ساده‌شده عبارت گویای [1 − 4 / (x + 2)] ÷ [1 − 2 / x] به شرط تعریف‌شدگی کدام است؟",
+      "options": [
+        { "id": "o1", "text": "x / (x + 2)", "isCorrect": true },
+        { "id": "o2", "text": "(x − 2) / (x + 2)", "isCorrect": false, "misconceptionHintId": "mis_rat_cancel_addend" },
+        { "id": "o3", "text": "(x + 2) / x", "isCorrect": false, "misconceptionHintId": "mis_rat_zero_denom_domain" },
+        { "id": "o4", "text": "1", "isCorrect": false, "misconceptionHintId": "mis_rat_sub_sign_poly_div" }
+      ],
+      "finalAnswerSummary": "x / (x + 2)",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "هم‌مخرج کردن داخل هر پرانتز", "mathematicalWork": "پرانتز اول: (x + 2 − 4)/(x + 2) = (x − 2)/(x + 2)   |   پرانتز دوم: (x − 2)/x", "explanation": "عدد ۱ را بر حسب مخرج هر کسر هم‌مخرج می‌کنیم." },
+        { "stepNumber": 2, "title": "تقسیم دو کسر", "mathematicalWork": "[(x − 2) / (x + 2)] × [x / (x − 2)] = x / (x + 2)", "explanation": "عامل مشترک (x − 2) ساده می‌شود (x ≠ 0, 2, -2)." }
+      ],
+      "commonPitfallNote": "انجام تقسیم بدون هم‌مخرج کردن داخل پرانتزها و تغییر علامت نادرست تفریق.",
+      "relatedMisconceptionId": "mis_rat_sub_sign_poly_div",
+      "prerequisiteNodeId": "math9_ch7_t3"
+    }
+  ]
+}

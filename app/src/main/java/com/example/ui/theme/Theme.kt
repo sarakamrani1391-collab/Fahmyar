@@ -4,60 +4,46 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.Color
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.unit.dp
+import com.example.domain.model.AppColorTheme
+import com.example.domain.model.FontScaleLevel
 import com.example.domain.model.ThemePreference
 
-private val LightColorScheme =
-  lightColorScheme(
-    primary = OlivePrimary,
-    onPrimary = Color.White,
-    primaryContainer = OliveLightContainer,
-    onPrimaryContainer = OnOliveLightContainer,
-    secondary = SageSecondary,
-    onSecondary = Color.White,
-    secondaryContainer = SageContainer,
-    onSecondaryContainer = OnSageContainer,
-    tertiary = ClueGoldTertiary,
-    onTertiary = Color.White,
-    tertiaryContainer = ClueGoldContainer,
-    onTertiaryContainer = OnClueGoldContainer,
-    background = WarmWhiteBackground,
-    onBackground = TextPrimaryLight,
-    surface = CardWhiteSurface,
-    onSurface = TextPrimaryLight,
-    surfaceVariant = SoftSageSurface,
-    onSurfaceVariant = TextSecondaryLight,
-    outline = SoftOutline,
-    error = StatusError,
-  )
+val LocalAppSemanticColors = staticCompositionLocalOf<AppSemanticColors> {
+  themePaletteFor(AppColorTheme.FOREST_GREEN).lightSemantic
+}
 
-private val DarkColorScheme =
-  darkColorScheme(
-    primary = OlivePrimaryDark,
-    onPrimary = OnOlivePrimaryDark,
-    primaryContainer = OliveContainerDark,
-    onPrimaryContainer = OnOliveContainerDark,
-    secondary = SageSecondaryDark,
-    onSecondary = OnOlivePrimaryDark,
-    secondaryContainer = SageContainerDark,
-    onSecondaryContainer = OnSageContainerDark,
-    tertiary = ClueGoldDark,
-    onTertiary = OnClueGoldContainer,
-    tertiaryContainer = ClueGoldContainerDark,
-    onTertiaryContainer = ClueGoldContainer,
-    background = DarkBackground,
-    onBackground = TextPrimaryDark,
-    surface = DarkSurface,
-    onSurface = TextPrimaryDark,
-    surfaceVariant = DarkSurfaceElevated,
-    onSurfaceVariant = TextSecondaryDark,
-    outline = DarkOutline,
-    error = Color(0xFFFF8989),
-  )
+val LocalAppColorTheme = staticCompositionLocalOf { AppColorTheme.FOREST_GREEN }
+
+val LocalFontScaleLevel = staticCompositionLocalOf { FontScaleLevel.NORMAL }
+
+val LocalIsDarkTheme = staticCompositionLocalOf { false }
+
+object AppTheme {
+  val semanticColors: AppSemanticColors
+    @Composable
+    @ReadOnlyComposable
+    get() = LocalAppSemanticColors.current
+
+  val colorTheme: AppColorTheme
+    @Composable
+    @ReadOnlyComposable
+    get() = LocalAppColorTheme.current
+
+  val fontScaleLevel: FontScaleLevel
+    @Composable
+    @ReadOnlyComposable
+    get() = LocalFontScaleLevel.current
+
+  val isDark: Boolean
+    @Composable
+    @ReadOnlyComposable
+    get() = LocalIsDarkTheme.current
+}
 
 val AppShapes =
   Shapes(
@@ -70,6 +56,8 @@ val AppShapes =
 @Composable
 fun KaragahYadgiriTheme(
   themePreference: ThemePreference = ThemePreference.SYSTEM,
+  colorTheme: AppColorTheme = AppColorTheme.FOREST_GREEN,
+  fontScaleLevel: FontScaleLevel = FontScaleLevel.NORMAL,
   content: @Composable () -> Unit,
 ) {
   val isDark =
@@ -79,12 +67,22 @@ fun KaragahYadgiriTheme(
       ThemePreference.DARK -> true
     }
 
-  val colorScheme = if (isDark) DarkColorScheme else LightColorScheme
+  val palette = themePaletteFor(colorTheme)
+  val colorScheme = palette.colorScheme(isDark)
+  val semanticColors = palette.semanticColors(isDark)
+  val typography = scaledTypography(fontScaleLevel)
 
-  MaterialTheme(
-    colorScheme = colorScheme,
-    typography = AppTypography,
-    shapes = AppShapes,
-    content = content,
-  )
+  CompositionLocalProvider(
+    LocalAppSemanticColors provides semanticColors,
+    LocalAppColorTheme provides colorTheme,
+    LocalFontScaleLevel provides fontScaleLevel,
+    LocalIsDarkTheme provides isDark,
+  ) {
+    MaterialTheme(
+      colorScheme = colorScheme,
+      typography = typography,
+      shapes = AppShapes,
+      content = content,
+    )
+  }
 }

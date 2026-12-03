@@ -1,28 +1,31 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "chapter": {
     "id": "math9_ch4",
     "subjectId": "math_9",
     "officialNumber": 4,
     "title": "فصل ۴: توان و ریشه",
-    "description": "توان صحیح، نماد علمی، ریشه‌گیری، جمع و تفریق رادیکال‌ها",
+    "description": "توان با نمای صحیح، نماد علمی و عملیات با آن، ریشه‌گیری، ریشه nام و محاسبه رادیکال‌ها",
     "targetCaseCount": 15,
+    "officialLessonsCount": 3,
+    "hasVisualDiagrams": true,
     "topics": [
       {
         "id": "math9_ch4_t1",
         "chapterId": "math9_ch4",
-        "title": "توان صحیح و نماد علمی",
-        "summary": "قوانین توان‌های صحیح مثبت، صفر و منفی، اولویت علامت در پایه‌های منفی و نوشتن عددها با نماد علمی",
+        "officialLessonNumber": 1,
+        "title": "درس ۱: توان با نمای صحیح",
+        "summary": "قوانین توان‌های صحیح مثبت، صفر و منفی، تفاوت (-a)ⁿ و -aⁿ، ضرب و تقسیم پایه‌های برابر یا توان‌های برابر",
         "objectives": [
-          "تفکیک دقیق (-a)ⁿ با -aⁿ در توان‌های زوج و فرد",
-          "تفسیر صحیح توان منفی (معکوس کردن پایه) بدون منفی شدن علامت",
-          "تبدیل عددهای بسیار بزرگ یا بسیار کوچک به نماد علمی استاندارد a × 10ⁿ (1 ≤ a < 10)"
+          "تفکیک دقیق (-a)ⁿ با -aⁿ در توان‌های زوج و فرد با تکیه بر اولویت عملیات",
+          "تفسیر صحیح توان منفی (معکوس کردن پایه یا کسر) بدون منفی شدن علامت",
+          "به کار بردن قوانین ضرب و تقسیم توان‌های هم‌پایه، هم‌توان و توانِ توان در ساده‌سازی عبارت‌ها"
         ],
         "lessonSections": [
           {
-            "heading": "۱. توان منفی و توان صفر",
-            "body": "برای هر عدد غیرصفر a، عبارت a⁰ برابر ۱ است و توان منفی یعنی معکوس توان مثبت: a⁻ⁿ = 1 / aⁿ. بنابراین توان منفی، علامت عدد را منفی نمی‌کند بلکه جای صورت و مخرج را عوض می‌کند.",
-            "keyFormula": "a⁻ⁿ = 1 / aⁿ   |   a⁰ = 1 (a ≠ 0)"
+            "heading": "۱. توان صفر و توان منفی",
+            "body": "برای هر عدد غیرصفر a، عبارت a⁰ برابر ۱ است و توان منفی یعنی معکوس توان مثبت: a⁻ⁿ = 1 / aⁿ. بنابراین توان منفی، علامت عدد را منفی نمی‌کند بلکه جای صورت و مخرج را عوض می‌کند؛ به همین ترتیب (a/b)⁻ⁿ = (b/a)ⁿ است.",
+            "keyFormula": "a⁻ⁿ = 1 / aⁿ   |   (a/b)⁻ⁿ = (b/a)ⁿ   |   a⁰ = 1 (a ≠ 0)"
           },
           {
             "heading": "۲. تفاوت (-a)² و -a²",
@@ -30,15 +33,16 @@
             "keyFormula": "(-a)² = +a²   اما   -a² = -(a²)"
           },
           {
-            "heading": "۳. نماد علمی",
-            "body": "در نماد علمی a × 10ⁿ، عدد a حتماً باید بزرگ‌تر یا مساوی ۱ و کوچک‌تر از ۱۰ باشد. اگر عدد اولیه بین ۰ و ۱ باشد توان n منفی است و اگر ≥ ۱۰ باشد توان n مثبت یا صفر است.",
-            "keyFormula": "a × 10ⁿ   (1 ≤ a < 10 , n ∈ ℤ)"
+            "heading": "۳. قوانین ضرب، تقسیم و توانِ توان",
+            "body": "در ضرب دو عدد توان‌دار هم‌پایه توان‌ها جمع می‌شوند و در تقسیم توان مخرج از صورت کم می‌شود. در توانِ توان ((aᵐ)ⁿ) توان‌ها در هم ضرب می‌شوند. اگر توان‌ها برابر و پایه‌ها متفاوت باشند، پایه‌ها در هم ضرب یا بر هم تقسیم می‌شوند و توان مشترک حفظ می‌گردد.",
+            "keyFormula": "aᵐ × aⁿ = aᵐ⁺ⁿ   |   (aᵐ)ⁿ = aᵐⁿ   |   aⁿ × bⁿ = (a × b)ⁿ"
           }
         ],
         "keyPoints": [
-          "در ضرب پایه‌های برابر توان‌ها جمع می‌شوند (نه ضرب!).",
+          "در ضرب پایه‌های برابر توان‌ها جمع می‌شوند، نه ضرب!",
           "در توانِ توان ((a^m)^n)، توان‌ها در هم ضرب می‌شوند.",
-          "توان منفی عدد مثبت همیشه مثبت می‌ماند."
+          "توان منفیِ یک پایه مثبت، همیشه عددی مثبت و بین ۰ و ۱ یا معکوس آن است.",
+          "برای حل معادله‌های توانی ساده، ابتدا هر دو طرف را به پایه مشترک برسانید."
         ],
         "workedExamples": [
           {
@@ -55,6 +59,61 @@
             "commonTrap": "بسیاری -2² را +4 و 2⁻² را -4 حساب می‌کنند!"
           },
           {
+            "id": "ex_ch4_4",
+            "title": "ساده‌سازی کسر توان‌دار با تبدیل به پایه ۲",
+            "problem": "حاصل عبارت (2⁻³ × 4²) ÷ 8⁻¹ را بیابید.",
+            "steps": [
+              "همه پایه‌ها را بر حسب ۲ می‌نویسیم: 4² = (2²)² = 2⁴ و 8⁻¹ = (2³)⁻¹ = 2⁻³.",
+              "صورت کسر: 2⁻³ × 2⁴ = 2^(-3+4) = 2¹.",
+              "تقسیم بر مخرج: 2¹ ÷ 2⁻³ = 2^(1 − (-3)) = 2⁴ = 16."
+            ],
+            "finalAnswer": "16",
+            "commonTrap": "هنگام تفریق توان منفی مخرج (-(-3))، علامت به اشتباه -3 در نظر گرفته می‌شود و به جای 2⁴ می‌نویسند 2⁻²."
+          },
+          {
+            "id": "ex_ch4_5",
+            "title": "حل معادله توانی با یکسان‌سازی پایه",
+            "problem": "اگر 9ˣ⁻¹ = 27² باشد، مقدار x را به دست آورید.",
+            "steps": [
+              "هر دو عدد ۹ و ۲۷ توان‌هایی از ۳ هستند: 9 = 3² و 27 = 3³.",
+              "جایگذاری می‌کنیم: (3²)ˣ⁻¹ = (3³)² ← 3^(2x−2) = 3⁶.",
+              "چون پایه‌ها برابر و بزرگ‌تر از ۱ هستند، توان‌ها مساوی‌اند: 2x − 2 = 6 → 2x = 8 → x = 4."
+            ],
+            "finalAnswer": "x = 4",
+            "commonTrap": "ضرب نکردن ۲ در (-1) هنگام محاسبه 2(x − 1)."
+          }
+        ]
+      },
+      {
+        "id": "math9_ch4_t3",
+        "chapterId": "math9_ch4",
+        "officialLessonNumber": 2,
+        "title": "درس ۲: نماد علمی و عملیات با آن",
+        "summary": "نمایش عددهای بسیار بزرگ و بسیار کوچک به صورت a × 10ⁿ (1 ≤ a < 10)، مقایسه و چهار عمل با نماد علمی",
+        "objectives": [
+          "تبدیل استاندارد عددهای خیلی بزرگ و خیلی کوچک به نماد علمی با شرط 1 ≤ a < 10",
+          "تعیین دقیق علامت توان ۱۰ بر اساس جابه‌جایی ممیز به چپ یا راست",
+          "اجرای ضرب، تقسیم، جمع و تفریق دو عدد با نماد علمی همراه با استانداردسازی پاسخ نهایی"
+        ],
+        "lessonSections": [
+          {
+            "heading": "۱. تعریف استاندارد نماد علمی",
+            "body": "نماد علمی نمایش یک عدد به صورت حاصل‌ضرب a × 10ⁿ است، به شرط آنکه 1 ≤ a < 10 (یک رقم غیرصفر قبل از ممیز) و n یک عدد صحیح باشد. اگر عدد اصلی کوچک‌تر از ۱ باشد توان n منفی، و اگر بزرگ‌تر یا مساوی ۱۰ باشد توان n مثبت است.",
+            "keyFormula": "a × 10ⁿ   (1 ≤ a < 10 , n ∈ ℤ)"
+          },
+          {
+            "heading": "۲. ضرب، تقسیم و هم‌مرتبه‌سازی در جمع",
+            "body": "در ضرب دو نماد علمی، ضریب‌ها را در هم ضرب و توان‌های ۱۰ را با هم جمع می‌کنیم؛ در تقسیم، ضریب‌ها تقسیم و توان‌ها از هم کم می‌شوند. در جمع و تفریق اما باید ابتدا توان ۱۰ هر دو عدد را یکسان (هم‌مرتبه) کنیم و سپس ضریب‌ها را جمع یا کم نماییم.",
+            "keyFormula": "(a×10ᵐ)(b×10ⁿ) = (a·b)×10ᵐ⁺ⁿ   |   در جمع: ابتدا هم‌توان‌سازی"
+          }
+        ],
+        "keyPoints": [
+          "اگر بعد از ضرب، ضریب ≥ ۱۰ یا < ۱ شد، باید ممیز را جابه‌جا و توان ۱۰ را اصلاح کنید.",
+          "عددهایی مثل 12 × 10³ یا 0.45 × 10⁻² هنوز نماد علمی استاندارد نیستند!",
+          "هر حرکت ممیز به چپ توان ۱۰ را ۱ واحد زیاد، و هر حرکت به راست توان ۱۰ را ۱ واحد کم می‌کند."
+        ],
+        "workedExamples": [
+          {
             "id": "ex_ch4_2",
             "title": "نماد علمی ضرب دو عدد",
             "problem": "حاصل (4 × 10⁵) × (3 × 10⁻²) را به نماد علمی بنویسید.",
@@ -65,34 +124,86 @@
             ],
             "finalAnswer": "1.2 × 10⁴",
             "commonTrap": "رها کردن 12 × 10³ به عنوان نماد علمی، در حالی که ۱۲ بین ۱ و ۱۰ نیست."
+          },
+          {
+            "id": "ex_ch4_6",
+            "title": "تقسیم با تبدیل عدد اعشاری کوچک",
+            "problem": "حاصل (0.00072) ÷ (9 × 10⁻⁶) را به نماد علمی محاسبه کنید.",
+            "steps": [
+              "ابتدا صورت را ساده می‌نویسیم: 0.00072 = 7.2 × 10⁻⁴ = 72 × 10⁻⁵.",
+              "تقسیم ضریب‌ها و توان‌ها: (72 ÷ 9) × 10^(-5 − (-6)) = 8 × 10¹."
+            ],
+            "finalAnswer": "8 × 10¹",
+            "commonTrap": "اشتباه در شمارش تعداد صفرها و گذاشتن توان -3 به جای -4 یا فراموشی منفی در منفی توان مخرج."
+          },
+          {
+            "id": "ex_ch4_7",
+            "title": "جمع دو عدد با توان‌های متفاوت ۱۰",
+            "problem": "حاصل 3.4 × 10⁵ + 6 × 10⁴ را به نماد علمی بنویسید.",
+            "steps": [
+              "ابتدا توان هر دو عدد را به ۱۰⁵ تبدیل می‌کنیم: 6 × 10⁴ = 0.6 × 10⁵.",
+              "اکنون از عامل 10⁵ فاکتور می‌گیریم: (3.4 + 0.6) × 10⁵ = 4 × 10⁵."
+            ],
+            "finalAnswer": "4 × 10⁵",
+            "commonTrap": "جمع کردن مستقیم 3.4 + 6 = 9.4 و نوشتن 9.4 × 10⁹!"
           }
         ]
       },
       {
         "id": "math9_ch4_t2",
         "chapterId": "math9_ch4",
-        "title": "ریشه‌گیری و جمع و تفریق رادیکال‌ها",
-        "summary": "قوانین ضرب و تقسیم رادیکال‌ها، ساده‌سازی رادیکال و جمع رادیکال‌های متشابه",
+        "officialLessonNumber": 3,
+        "title": "درس ۳: ریشه‌گیری، ریشه nام و محاسبات رادیکال‌ها",
+        "summary": "مفهوم ریشه دوم، سوم و nام، قانون √(a²) = |a|، ضرب و تقسیم رادیکال‌ها، ساده‌سازی، جمع رادیکال‌های متشابه و گویا کردن مخرج",
         "objectives": [
           "پرهیز از جدا کردن رادیکال روی جمع و تفریق",
-          "ساده کردن رادیکال با بیرون آوردن عامل مربع کامل",
-          "جمع و تفریق رادیکال‌های متشابه پس از ساده‌سازی"
+          "تشخیص تفاوت ریشه زوج (√(a²) = |a|) و ریشه فرد (³√(a³) = a)",
+          "ساده کردن رادیکال با بیرون آوردن عامل مربع کامل، جمع متشابه‌ها و گویا کردن مخرج ساده"
         ],
         "lessonSections": [
           {
-            "heading": "۱. رادیکال و جمع/تفریق",
-            "body": "رادیکال روی ضرب و تقسیم پخش می‌شود (√(a·b) = √a · √b)، اما هرگز روی جمع و تفریق پخش نمی‌شود! یعنی برای √(a + b) ابتدا باید جمع زیر رادیکال انجام شود.",
-            "keyFormula": "√(a + b) ≠ √a + √b"
+            "heading": "۱. رادیکال روی جمع و تفریق پخش نمی‌شود",
+            "body": "رادیکال روی ضرب و تقسیم پخش می‌شود (√(a·b) = √a · √b و √(a/b) = √a / √b)، اما هرگز روی جمع و تفریق پخش نمی‌شود! یعنی برای √(a + b) ابتدا باید جمع زیر رادیکال انجام شود.",
+            "keyFormula": "√(a + b) ≠ √a + √b   |   √(a·b) = √a · √b (a,b ≥ 0)"
           },
           {
-            "heading": "۲. جمع و تفریق رادیکال‌ها",
-            "body": "فقط رادیکال‌های متشابه (با عدد زیر رادیکال یکسان پس از ساده‌سازی) با هم جمع می‌شوند؛ دقیقاً مانند جملات متشابه جبری، فقط ضریب‌ها جمع می‌شوند و زیر رادیکال تغییر نمی‌کند.",
-            "keyFormula": "m√a + n√a = (m + n)√a"
+            "heading": "۲. ساده‌سازی و جمع رادیکال‌های متشابه",
+            "body": "فقط رادیکال‌های متشابه (با عدد زیر رادیکال یکسان پس از ساده‌سازی) با هم جمع می‌شوند؛ مانند جملات متشابه جبری، فقط ضریب‌ها جمع می‌شوند و زیر رادیکال ثابت می‌ماند. برای ساده‌سازی، بزرگ‌ترین مربع کامل مقسوم‌علیه را از زیر رادیکال خارج می‌کنیم.",
+            "keyFormula": "m√a + n√a = (m + n)√a   |   √(k²·b) = k√b (k ≥ 0)"
+          },
+          {
+            "heading": "۳. ریشه nام و نمایش روی محور اعداد",
+            "body": "ریشه با فرجه زوج تنها برای عددهای نامنفی تعریف می‌شود و حاصل آن همیشه نامنفی است؛ بنابراین √(a²) = |a|. اما ریشه با فرجه فرد (مثل ³√) برای عددهای منفی نیز تعریف می‌شود و علامت خود عدد را حفظ می‌کند (³√(-27) = -3). عددهای رادیکالی غیرمربع کامل مثل √2 و √5 عددهای گنگ‌اند که جایگاه دقیقی روی محور اعداد دارند.",
+            "keyFormula": "√(a²) = |a|   |   ³√(a³) = a",
+            "diagram": {
+              "id": "diag_ch4_rad_line",
+              "type": "NUMBER_LINE",
+              "title": "جایگاه ریشه‌های دوم روی محور اعداد",
+              "caption": "مقایسه تقریبی √2 ≈ 1.41 و √5 ≈ 2.24 با اعداد صحیح ۱، ۲ و ۳",
+              "numberLineSpec": {
+                "minValue": 0,
+                "maxValue": 4,
+                "showOrigin": true,
+                "points": [
+                  { "value": 1.0, "label": "√1 = 1", "isIrrational": false },
+                  { "value": 1.414, "label": "√2 ≈ 1.41", "isIrrational": true },
+                  { "value": 2.0, "label": "³√8 = 2", "isIrrational": false },
+                  { "value": 2.236, "label": "√5 ≈ 2.24", "isIrrational": true },
+                  { "value": 3.0, "label": "√9 = 3", "isIrrational": false }
+                ]
+              }
+            }
+          },
+          {
+            "heading": "۴. گویا کردن مخرج کسرهای ساده",
+            "body": "برای حذف رادیکال از مخرج کسر a / √b، صورت و مخرج را در √b ضرب می‌کنیم تا مخرج به عدد گویای b تبدیل شود.",
+            "keyFormula": "a / √b = (a√b) / b   (b > 0)"
           }
         ],
         "keyPoints": [
-          "برای ساده‌سازی √12 آن را به صورت √(4 × 3) = 2√3 می‌نویسیم.",
-          "عدد زیر رادیکال با فرجه زوج نمی‌تواند منفی باشد."
+          "در ساده‌سازی √12 می‌نویسیم √(4 × 3) = 2√3.",
+          "حاصل √x هرگز منفی نیست؛ بنابراین √((-5)²) = +5 است نه -5!",
+          "پیش از رد یا قبول جمع دو رادیکال، ابتدا هر دو را تا آخرین حد ساده کنید."
         ],
         "workedExamples": [
           {
@@ -106,6 +217,31 @@
             ],
             "finalAnswer": "8√2",
             "commonTrap": "جمع کردن ۱۸ + ۵۰ زیر رادیکال و نوشتن √68 غلط است."
+          },
+          {
+            "id": "ex_ch4_8",
+            "title": "تفاوت ریشه زوج و ریشه فرد",
+            "problem": "حاصل √((-5)²) + ³√(-27) − √(9 + 16) را بیابید.",
+            "steps": [
+              "√((-5)²) = |-5| = 5 (ریشه دوم نامنفی است).",
+              "³√(-27) = ³√((-3)³) = -3 (ریشه سوم عدد منفی، منفی است).",
+              "√(9 + 16) = √25 = 5 (جمع زیر رادیکال جدا نمی‌شود).",
+              "حاصل کل: 5 + (-3) − 5 = -3."
+            ],
+            "finalAnswer": "-3",
+            "commonTrap": "گرفتن -5 از √((-5)²) یا شکستن √(9+16) به 3 + 4 = 7."
+          },
+          {
+            "id": "ex_ch4_9",
+            "title": "ضرب، تقسیم و گویا کردن مخرج رادیکالی",
+            "problem": "عبارت (√12 × √6) / √2 + 6 / √3 را ساده کنید.",
+            "steps": [
+              "در جمله اول همه زیر یک رادیکال می‌روند: √((12 × 6) / 2) = √36 = 6.",
+              "در جمله دوم مخرج را گویا می‌کنیم: (6 × √3) / (√3 × √3) = 6√3 / 3 = 2√3.",
+              "پاسخ نهایی: 6 + 2√3."
+            ],
+            "finalAnswer": "6 + 2√3",
+            "commonTrap": "جمع کردن ۶ و ۲√۳ به صورت ۸√۳ در گام پایانی (یک عدد گویا با یک رادیکال جمع نمی‌شود)."
           }
         ]
       }
@@ -710,7 +846,485 @@
           "correctOption": "۱"
         }
       ],
-      "convincedMessage": "درست است! برای هر پایه غیرصفر، توان صفر برابر ۱ است."
+      "convincedMessage": "درست است! برای هر پایه غیرصفر، توان صفر برابر ۱ است.",
+      "counterExampleHint": "دو عدد انتخاب کن که جمعشان صفر نشود."
+    }
+  ],
+  "practiceExercises": [
+    {
+      "id": "prac_ch4_01",
+      "chapterId": "math9_ch4",
+      "topicId": "math9_ch4_t1",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "BASIC",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "حاصل عبارت (-3)² − 3² + 3⁰ کدام است؟",
+      "options": [
+        { "id": "o1", "text": "1", "isCorrect": true },
+        { "id": "o2", "text": "19", "isCorrect": false, "misconceptionHintId": "mis_pow_neg_base_paren" },
+        { "id": "o3", "text": "0", "isCorrect": false, "misconceptionHintId": "mis_pow_neg_exp_sign" },
+        { "id": "o4", "text": "-1", "isCorrect": false, "misconceptionHintId": "mis_pow_neg_base_paren" }
+      ],
+      "finalAnswerSummary": "1",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "محاسبه (-3)²", "mathematicalWork": "(-3)² = (-3)×(-3) = +9", "explanation": "علامت منفی داخل پرانتز است و با توان زوج مثبت می‌شود." },
+        { "stepNumber": 2, "title": "محاسبه -3² و 3⁰", "mathematicalWork": "-3² = -(3×3) = -9   |   3⁰ = 1", "explanation": "در -3² ابتدا توان اجرا و سپس قرینه می‌شود؛ هر عدد غیرصفر به توان صفر برابر ۱ است." },
+        { "stepNumber": 3, "title": "جمع نهایی", "mathematicalWork": "9 − 9 + 1 = 1", "explanation": "۹ و -۹ یکدیگر را خنثی می‌کنند و ۱ باقی می‌ماند." }
+      ],
+      "commonPitfallNote": "در -3² پرانتز وجود ندارد؛ اگر آن را +9 بگیرید پاسخ غلط ۱۹ به دست می‌آید.",
+      "relatedMisconceptionId": "mis_pow_neg_base_paren",
+      "prerequisiteNodeId": "prereq_g7_signed_nums"
+    },
+    {
+      "id": "prac_ch4_02",
+      "chapterId": "math9_ch4",
+      "topicId": "math9_ch4_t1",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "INTERMEDIATE",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "اگر a = (2/3)⁻² و b = -2⁻² باشد، حاصل a + 4b کدام است؟",
+      "options": [
+        { "id": "o1", "text": "5/4", "isCorrect": true },
+        { "id": "o2", "text": "13/4", "isCorrect": false, "misconceptionHintId": "mis_pow_neg_base_paren" },
+        { "id": "o3", "text": "-5/4", "isCorrect": false, "misconceptionHintId": "mis_pow_neg_exp_sign" },
+        { "id": "o4", "text": "25/4", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" }
+      ],
+      "finalAnswerSummary": "5/4",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "یافتن مقدار a", "mathematicalWork": "a = (2/3)⁻² = (3/2)² = 9/4", "explanation": "توان منفی کسر را معکوس می‌کند و توان مثبت می‌گیرد." },
+        { "stepNumber": 2, "title": "یافتن مقدار b", "mathematicalWork": "b = -(2⁻²) = -(1/4) = -1/4", "explanation": "در -2⁻² علامت منفی بیرون توان قرار دارد؛ ابتدا 2⁻² = 1/4 و سپس منفی می‌شود." },
+        { "stepNumber": 3, "title": "محاسبه a + 4b", "mathematicalWork": "9/4 + 4×(-1/4) = 9/4 − 1 = 5/4", "explanation": "کسرها با مخرج مشترک ۴ کم می‌شوند." }
+      ],
+      "commonPitfallNote": "در -2⁻² دو منفی در هم ضرب نمی‌شوند و حاصل +1/4 نیست؛ زیرا منفی جلوی پایه بیرون از عمل توان است.",
+      "relatedMisconceptionId": "mis_pow_neg_exp_sign",
+      "prerequisiteNodeId": "math9_ch4_t1"
+    },
+    {
+      "id": "prac_ch4_03",
+      "chapterId": "math9_ch4",
+      "topicId": "math9_ch4_t1",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "INTERMEDIATE",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "حاصل ساده شده عبارت (5³ × 25⁻²) ÷ 125⁻¹ کدام است؟",
+      "options": [
+        { "id": "o1", "text": "25", "isCorrect": true },
+        { "id": "o2", "text": "1/625", "isCorrect": false, "misconceptionHintId": "mis_pow_mul_exp" },
+        { "id": "o3", "text": "1/25", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o4", "text": "5", "isCorrect": false, "misconceptionHintId": "mis_pow_mul_exp" }
+      ],
+      "finalAnswerSummary": "25",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "تبدیل همه پایه‌ها به ۵", "mathematicalWork": "25⁻² = (5²)⁻² = 5⁻⁴   |   125⁻¹ = (5³)⁻¹ = 5⁻³", "explanation": "عددهای ۲۵ و ۱۲۵ توان‌هایی از ۵ هستند." },
+        { "stepNumber": 2, "title": "ضرب در صورت", "mathematicalWork": "5³ × 5⁻⁴ = 5^(3 + (-4)) = 5⁻¹", "explanation": "در ضرب پایه‌های برابر توان‌ها جمع می‌شوند." },
+        { "stepNumber": 3, "title": "تقسیم بر مخرج", "mathematicalWork": "5⁻¹ ÷ 5⁻³ = 5^(-1 − (-3)) = 5² = 25", "explanation": "تفریق توان منفی مخرج به جمع (+3) تبدیل می‌شود." }
+      ],
+      "commonPitfallNote": "در تقسیم بر 5⁻³ بسیاری به اشتباه -1 − 3 = -4 می‌نویسند و علامت منفی دوم را جا می‌اندازند.",
+      "relatedMisconceptionId": "mis_pow_mul_exp",
+      "prerequisiteNodeId": "prereq_g8_pow_basics"
+    },
+    {
+      "id": "prac_ch4_04",
+      "chapterId": "math9_ch4",
+      "topicId": "math9_ch4_t1",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "ADVANCED",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "اگر 2ˣ = 5 باشد، حاصل عبارت 8ˣ − 2ˣ⁺² کدام است؟",
+      "options": [
+        { "id": "o1", "text": "105", "isCorrect": true },
+        { "id": "o2", "text": "8", "isCorrect": false, "misconceptionHintId": "mis_pow_mul_exp" },
+        { "id": "o3", "text": "118", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o4", "text": "15", "isCorrect": false, "misconceptionHintId": "mis_pow_mul_exp" }
+      ],
+      "finalAnswerSummary": "105",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "بازنویسی 8ˣ بر حسب 2ˣ", "mathematicalWork": "8ˣ = (2³)ˣ = (2ˣ)³ = 5³ = 125", "explanation": "در توانِ توان می‌توان جای دو توان را عوض کرد." },
+        { "stepNumber": 2, "title": "بازنویسی 2ˣ⁺²", "mathematicalWork": "2ˣ⁺² = 2ˣ × 2² = 5 × 4 = 20", "explanation": "جمع توان‌ها معادل ضرب دو پایه برابر است." },
+        { "stepNumber": 3, "title": "محاسبه تفاضل", "mathematicalWork": "125 − 20 = 105", "explanation": "بدون نیاز به یافتن خود x مسئله حل شد." }
+      ],
+      "commonPitfallNote": "گرفتن 8ˣ برابر 3×5 = 15 یا نوشتن 2ˣ⁺² = 5 + 2 = 7 نشان‌دهنده خلط قوانین توان با جمع است.",
+      "relatedMisconceptionId": "mis_pow_mul_exp",
+      "prerequisiteNodeId": "math9_ch4_t1"
+    },
+    {
+      "id": "prac_ch4_05",
+      "chapterId": "math9_ch4",
+      "topicId": "math9_ch4_t3",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "BASIC",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "نماد علمی استاندارد عدد 0.000083 کدام است؟",
+      "options": [
+        { "id": "o1", "text": "8.3 × 10⁻⁵", "isCorrect": true },
+        { "id": "o2", "text": "8.3 × 10⁵", "isCorrect": false, "misconceptionHintId": "mis_pow_sci_notation_range" },
+        { "id": "o3", "text": "83 × 10⁻⁶", "isCorrect": false, "misconceptionHintId": "mis_pow_sci_notation_range" },
+        { "id": "o4", "text": "8.3 × 10⁻⁴", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" }
+      ],
+      "finalAnswerSummary": "8.3 × 10⁻⁵",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "انتخاب ضریب بین ۱ و ۱۰", "mathematicalWork": "a = 8.3   (1 ≤ 8.3 < 10)", "explanation": "ممیز باید بعد از اولین رقم غیرصفر یعنی ۸ قرار گیرد." },
+        { "stepNumber": 2, "title": "شمارش حرکت ممیز", "mathematicalWork": "۰.۰۰۰۰۸۳ ← ۵ خانه به راست ← توان -5", "explanation": "چون عدد از ۱ کوچک‌تر است، علامت توان منفی خواهد بود: 8.3 × 10⁻⁵." }
+      ],
+      "commonPitfallNote": "گزینه 83 × 10⁻⁶ از نظر عددی مساوی است ولی نماد علمی نیست چون ۸۳ کوچک‌تر از ۱۰ نیست.",
+      "relatedMisconceptionId": "mis_pow_sci_notation_range",
+      "prerequisiteNodeId": "math9_ch4_t3"
+    },
+    {
+      "id": "prac_ch4_06",
+      "chapterId": "math9_ch4",
+      "topicId": "math9_ch4_t3",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "INTERMEDIATE",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "حاصل (6 × 10⁻³) × (5 × 10⁻⁴) به نماد علمی کدام است؟",
+      "options": [
+        { "id": "o1", "text": "3 × 10⁻⁶", "isCorrect": true },
+        { "id": "o2", "text": "30 × 10⁻⁷", "isCorrect": false, "misconceptionHintId": "mis_pow_sci_notation_range" },
+        { "id": "o3", "text": "3 × 10⁻⁸", "isCorrect": false, "misconceptionHintId": "mis_pow_sci_notation_range" },
+        { "id": "o4", "text": "3 × 10¹²", "isCorrect": false, "misconceptionHintId": "mis_pow_mul_exp" }
+      ],
+      "finalAnswerSummary": "3 × 10⁻⁶",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "ضرب ضریب‌ها و توان‌های ۱۰", "mathematicalWork": "(6 × 5) × 10^(-3 + (-4)) = 30 × 10⁻⁷", "explanation": "در ضرب پایه‌های ۱۰ توان‌ها جمع می‌شوند." },
+        { "stepNumber": 2, "title": "استانداردسازی ضریب", "mathematicalWork": "30 × 10⁻⁷ = (3 × 10¹) × 10⁻⁷ = 3 × 10⁻⁶", "explanation": "تبدیل ۳۰ به 3×10¹ توان -7 را یکی افزایش می‌دهد (-7 + 1 = -6)." }
+      ],
+      "commonPitfallNote": "بسیاری هنگام تبدیل ۳۰ به ۳ توان را به اشتباه -8 می‌کنند، در حالی که کوچک شدن ضریب (۳۰ ← ۳) باعث بزرگ شدن توان (-7 ← -6) می‌شود.",
+      "relatedMisconceptionId": "mis_pow_sci_notation_range",
+      "prerequisiteNodeId": "math9_ch4_t3"
+    },
+    {
+      "id": "prac_ch4_07",
+      "chapterId": "math9_ch4",
+      "topicId": "math9_ch4_t3",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "INTERMEDIATE",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "جرم ذره اول 2.4 × 10⁻²³ گرم و جرم ذره دوم 6 × 10⁻²⁴ گرم است. مجموع جرم دو ذره به نماد علمی کدام است؟",
+      "options": [
+        { "id": "o1", "text": "3 × 10⁻²³", "isCorrect": true },
+        { "id": "o2", "text": "8.4 × 10⁻²⁴", "isCorrect": false, "misconceptionHintId": "mis_pow_sci_notation_range" },
+        { "id": "o3", "text": "8.4 × 10⁻⁴⁷", "isCorrect": false, "misconceptionHintId": "mis_pow_mul_exp" },
+        { "id": "o4", "text": "3 × 10⁻²⁴", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" }
+      ],
+      "finalAnswerSummary": "3 × 10⁻²³",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "هم‌مرتبه کردن توان‌های ۱۰", "mathematicalWork": "6 × 10⁻²⁴ = 0.6 × 10⁻²³", "explanation": "پیش از جمع باید توان ۱۰ هر دو عدد دقیقاً برابر -23 شود." },
+        { "stepNumber": 2, "title": "جمع ضریب‌ها", "mathematicalWork": "(2.4 + 0.6) × 10⁻²³ = 3 × 10⁻²³", "explanation": "حاصل ۳ بین ۱ و ۱۰ است و آماده نمایش استاندارد می‌باشد." }
+      ],
+      "commonPitfallNote": "جمع کردن ۲.۴ و ۶ بدون هم‌توان کردن (یا جمع کردن توان‌های -23 و -24) خطای بسیار متداول در نماد علمی است.",
+      "relatedMisconceptionId": "mis_pow_sci_notation_range",
+      "prerequisiteNodeId": "math9_ch4_t3"
+    },
+    {
+      "id": "prac_ch4_08",
+      "chapterId": "math9_ch4",
+      "topicId": "math9_ch4_t3",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "ADVANCED",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "اگر A = 4.2 × 10⁻⁶ ، B = 0.000038 و C = 39 × 10⁻⁷ باشد، ترتیب درست از کوچک به بزرگ کدام است؟",
+      "options": [
+        { "id": "o1", "text": "C < A < B", "isCorrect": true },
+        { "id": "o2", "text": "B < A < C", "isCorrect": false, "misconceptionHintId": "mis_pow_sci_notation_range" },
+        { "id": "o3", "text": "A < C < B", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o4", "text": "A < B < C", "isCorrect": false, "misconceptionHintId": "mis_pow_sci_notation_range" }
+      ],
+      "finalAnswerSummary": "C < A < B",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "تبدیل همه به نماد علمی استاندارد", "mathematicalWork": "A = 4.2 × 10⁻⁶  |  B = 3.8 × 10⁻⁵  |  C = 3.9 × 10⁻⁶", "explanation": "مقایسه زمانی معتبر است که هر سه عدد ضریب بین ۱ و ۱۰ داشته باشند." },
+        { "stepNumber": 2, "title": "مقایسه توان ۱۰ سپس ضریب", "mathematicalWork": "10⁻⁶ < 10⁻⁵  و  3.9 < 4.2  ←  C < A < B", "explanation": "عددهای دارای توان -6 از توان -5 کوچک‌ترند، و در بین دو عدد با توان -6، عدد 3.9 کوچک‌تر از 4.2 است." }
+      ],
+      "commonPitfallNote": "مقایسه ضریب 39 در C با 4.2 پیش از استانداردسازی باعث می‌شود C به اشتباه بزرگ‌ترین فرض شود.",
+      "relatedMisconceptionId": "mis_pow_sci_notation_range",
+      "prerequisiteNodeId": "math9_ch4_t3"
+    },
+    {
+      "id": "prac_ch4_09",
+      "chapterId": "math9_ch4",
+      "topicId": "math9_ch4_t2",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "BASIC",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "حاصل عبارت √75 − √27 کدام است؟",
+      "options": [
+        { "id": "o1", "text": "2√3", "isCorrect": true },
+        { "id": "o2", "text": "√48", "isCorrect": false, "misconceptionHintId": "mis_rad_unlike_add" },
+        { "id": "o3", "text": "8√3", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o4", "text": "4√3", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" }
+      ],
+      "finalAnswerSummary": "2√3",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "ساده‌سازی هر رادیکال", "mathematicalWork": "√75 = √(25×3) = 5√3   |   √27 = √(9×3) = 3√3", "explanation": "بزرگ‌ترین مربع کامل داخل هر عدد را بیرون می‌آوریم." },
+        { "stepNumber": 2, "title": "تفریق ضریب‌های متشابه", "mathematicalWork": "5√3 − 3√3 = 2√3", "explanation": "ریشه √3 مشترک است و تنها ضرایب کم می‌شوند." }
+      ],
+      "commonPitfallNote": "کم کردن مستقیم 75 − 27 = 48 زیر رادیکال و نوشتن √48 (یعنی 4√3) نادرست است.",
+      "relatedMisconceptionId": "mis_rad_unlike_add",
+      "prerequisiteNodeId": "math9_ch4_t2"
+    },
+    {
+      "id": "prac_ch4_10",
+      "chapterId": "math9_ch4",
+      "topicId": "math9_ch4_t2",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "INTERMEDIATE",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "اگر x < 0 باشد، حاصل عبارت √(4x²) + ³√(8x³) کدام است؟",
+      "options": [
+        { "id": "o1", "text": "0", "isCorrect": true },
+        { "id": "o2", "text": "4x", "isCorrect": false, "misconceptionHintId": "mis_pow_neg_base_paren" },
+        { "id": "o3", "text": "-4x", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o4", "text": "2x", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" }
+      ],
+      "finalAnswerSummary": "0",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "محاسبه ریشه زوج", "mathematicalWork": "√(4x²) = |2x| = -2x   (چون x < 0)", "explanation": "ریشه دوم یک مربع همیشه نامنفی است؛ چون x منفی است قدرمطلق آن برابر -2x (مثبت) می‌شود." },
+        { "stepNumber": 2, "title": "محاسبه ریشه فرد", "mathematicalWork": "³√(8x³) = 2x", "explanation": "ریشه سوم بدون قدرمطلق خارج می‌شود و علامت x را نگه می‌دارد." },
+        { "stepNumber": 3, "title": "جمع دو جمله", "mathematicalWork": "-2x + 2x = 0", "explanation": "دو عبارت قرینه هم هستند و حاصل صفر می‌شود." }
+      ],
+      "commonPitfallNote": "نوشتن √(4x²) = 2x هنگام منفی بودن x باعث می‌شود پاسخ نادرست 4x به دست آید.",
+      "relatedMisconceptionId": "mis_pow_neg_base_paren",
+      "prerequisiteNodeId": "math9_ch4_t2"
+    },
+    {
+      "id": "prac_ch4_11",
+      "chapterId": "math9_ch4",
+      "topicId": "math9_ch4_t2",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "INTERMEDIATE",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "حاصل عبارت √45 − (10 / √5) کدام است؟",
+      "options": [
+        { "id": "o1", "text": "√5", "isCorrect": true },
+        { "id": "o2", "text": "5√5", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o3", "text": "√35", "isCorrect": false, "misconceptionHintId": "mis_rad_unlike_add" },
+        { "id": "o4", "text": "3√5 − 2", "isCorrect": false, "misconceptionHintId": "mis_rad_unlike_add" }
+      ],
+      "finalAnswerSummary": "√5",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "گویا کردن مخرج کسر", "mathematicalWork": "10 / √5 = (10√5) / 5 = 2√5", "explanation": "صورت و مخرج را در √5 ضرب می‌کنیم تا مخرج گویا شود." },
+        { "stepNumber": 2, "title": "ساده‌سازی √45 و تفریق", "mathematicalWork": "√45 = √(9×5) = 3√5   →   3√5 − 2√5 = √5", "explanation": "پس از هم‌خانواده شدن، ضریب‌ها از هم کم می‌شوند." }
+      ],
+      "commonPitfallNote": "پس از گویا کردن نباید √5 مخرج را فراموش کرد و به جای 2√5 عدد ۲ نوشت.",
+      "relatedMisconceptionId": "mis_rad_unlike_add",
+      "prerequisiteNodeId": "math9_ch4_t2"
+    },
+    {
+      "id": "prac_ch4_12",
+      "chapterId": "math9_ch4",
+      "topicId": "math9_ch4_t2",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "ADVANCED",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "عدد √(15 + √(5 + √16)) روی محور اعداد حقیقی بین کدام دو عدد صحیح متوالی قرار دارد؟",
+      "diagram": {
+        "id": "diag_prac_ch4_12",
+        "type": "NUMBER_LINE",
+        "title": "بازه عددی رادیکال تو در تو",
+        "numberLineSpec": {
+          "minValue": 2,
+          "maxValue": 6,
+          "showOrigin": false,
+          "points": [
+            { "value": 4.0, "label": "√16 = 4", "isIrrational": false },
+            { "value": 5.0, "label": "√25 = 5", "isIrrational": false }
+          ]
+        }
+      },
+      "options": [
+        { "id": "o1", "text": "بین ۴ و ۵", "isCorrect": true },
+        { "id": "o2", "text": "بین ۵ و ۶", "isCorrect": false, "misconceptionHintId": "mis_rad_sum_split" },
+        { "id": "o3", "text": "بین ۳ و ۴", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o4", "text": "دقیقاً برابر ۵ است", "isCorrect": false, "misconceptionHintId": "mis_rad_sum_split" }
+      ],
+      "finalAnswerSummary": "بین ۴ و ۵",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "محاسبه از درونی‌ترین رادیکال", "mathematicalWork": "√16 = 4  →  √(5 + 4) = √9 = 3", "explanation": "ریشه‌گیری تو در تو همیشه از داخلی‌ترین رادیکال به بیرون انجام می‌شود." },
+        { "stepNumber": 2, "title": "محاسبه رادیکال بیرونی", "mathematicalWork": "√(15 + 3) = √18", "explanation": "عبارت به √18 ساده می‌شود." },
+        { "stepNumber": 3, "title": "تخمین جایگاه روی محور", "mathematicalWork": "√16 < √18 < √25   →   4 < √18 < 5", "explanation": "چون ۱۸ بین مربع‌های کامل ۱۶ و ۲۵ است، ریشه آن بین ۴ و ۵ قرار می‌گیرد." }
+      ],
+      "commonPitfallNote": "توزیع رادیکال روی جمع (√15 + √5 + 4) خطای رایجی است که جایگاه عدد را کاملاً عوض می‌کند.",
+      "relatedMisconceptionId": "mis_rad_sum_split",
+      "prerequisiteNodeId": "math9_ch4_t2"
+    }
+  ],
+  "chapterExamQuestions": [
+    {
+      "id": "exam_ch4_01",
+      "chapterId": "math9_ch4",
+      "topicId": "math9_ch4_t1",
+      "kind": "CHAPTER_EXAM",
+      "difficulty": "BASIC",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "حاصل عبارت (-2)³ − (-2)² + (-2)⁰ کدام است؟",
+      "options": [
+        { "id": "o1", "text": "-11", "isCorrect": true },
+        { "id": "o2", "text": "-3", "isCorrect": false, "misconceptionHintId": "mis_pow_neg_base_paren" },
+        { "id": "o3", "text": "-12", "isCorrect": false, "misconceptionHintId": "mis_pow_neg_exp_sign" },
+        { "id": "o4", "text": "5", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" }
+      ],
+      "finalAnswerSummary": "-11",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "محاسبه هر توان با رعایت علامت", "mathematicalWork": "(-2)³ = -8  |  (-2)² = +4  |  (-2)⁰ = 1", "explanation": "توان فرد منفی را حفظ و توان زوج آن را مثبت می‌کند." },
+        { "stepNumber": 2, "title": "جایگذاری در عبارت", "mathematicalWork": "-8 − (+4) + 1 = -12 + 1 = -11", "explanation": "علامت تفریق پشت پرانتز بر +4 اثر می‌گذارد." }
+      ],
+      "commonPitfallNote": "در (-2)⁰ حاصل ۱ است نه ۰ و نه -۱؛ و (-2)² نیز +۴ می‌شود که با علامت منهای پشتش -۴ می‌گردد.",
+      "relatedMisconceptionId": "mis_pow_neg_base_paren"
+    },
+    {
+      "id": "exam_ch4_02",
+      "chapterId": "math9_ch4",
+      "topicId": "math9_ch4_t3",
+      "kind": "CHAPTER_EXAM",
+      "difficulty": "BASIC",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "شکل علمی استاندارد عدد 450 × 10⁻⁷ کدام است؟",
+      "options": [
+        { "id": "o1", "text": "4.5 × 10⁻⁵", "isCorrect": true },
+        { "id": "o2", "text": "4.5 × 10⁻⁹", "isCorrect": false, "misconceptionHintId": "mis_pow_sci_notation_range" },
+        { "id": "o3", "text": "45 × 10⁻⁶", "isCorrect": false, "misconceptionHintId": "mis_pow_sci_notation_range" },
+        { "id": "o4", "text": "4.5 × 10⁻⁶", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" }
+      ],
+      "finalAnswerSummary": "4.5 × 10⁻⁵",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "تبدیل ۴۵۰ به نماد علمی", "mathematicalWork": "450 = 4.5 × 10²", "explanation": "ممیز ۲ رقم به چپ منتقل می‌شود." },
+        { "stepNumber": 2, "title": "جمع توان‌های ۱۰", "mathematicalWork": "(4.5 × 10²) × 10⁻⁷ = 4.5 × 10^(2−7) = 4.5 × 10⁻⁵", "explanation": "چون ۴۵۰ کوچک شده است، توان -7 به اندازه ۲ واحد بزرگ‌تر (-5) می‌شود." }
+      ],
+      "commonPitfallNote": "کم کردن ۲ از -7 و نوشتن -9 یکی از رایج‌ترین اشتباهات تبدیل است.",
+      "relatedMisconceptionId": "mis_pow_sci_notation_range"
+    },
+    {
+      "id": "exam_ch4_03",
+      "chapterId": "math9_ch4",
+      "topicId": "math9_ch4_t1",
+      "kind": "CHAPTER_EXAM",
+      "difficulty": "INTERMEDIATE",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "اگر 4ˣ × 8² = 2¹⁰ باشد، مقدار x کدام است؟",
+      "options": [
+        { "id": "o1", "text": "2", "isCorrect": true },
+        { "id": "o2", "text": "4", "isCorrect": false, "misconceptionHintId": "mis_pow_mul_exp" },
+        { "id": "o3", "text": "1", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o4", "text": "3", "isCorrect": false, "misconceptionHintId": "mis_pow_mul_exp" }
+      ],
+      "finalAnswerSummary": "x = 2",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "یکسان کردن پایه‌ها بر حسب ۲", "mathematicalWork": "(2²)ˣ × (2³)² = 2¹⁰  →  2^(2x) × 2⁶ = 2¹⁰", "explanation": "۴ برابر 2² و ۸ برابر 2³ است." },
+        { "stepNumber": 2, "title": "جمع توان‌ها و تساوی", "mathematicalWork": "2x + 6 = 10  →  2x = 4  →  x = 2", "explanation": "در ضرب پایه‌های مساوی توان‌ها جمع می‌شوند." }
+      ],
+      "commonPitfallNote": "اگر به جای جمع توان‌ها آن‌ها را ضرب کنیم معادله غلط 12x = 10 یا x = 5/6 به دست می‌آید.",
+      "relatedMisconceptionId": "mis_pow_mul_exp"
+    },
+    {
+      "id": "exam_ch4_04",
+      "chapterId": "math9_ch4",
+      "topicId": "math9_ch4_t2",
+      "kind": "CHAPTER_EXAM",
+      "difficulty": "INTERMEDIATE",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "حاصل عبارت √(1/9 + 1/16) کدام است؟",
+      "options": [
+        { "id": "o1", "text": "5/12", "isCorrect": true },
+        { "id": "o2", "text": "7/12", "isCorrect": false, "misconceptionHintId": "mis_rad_sum_split" },
+        { "id": "o3", "text": "1/5", "isCorrect": false, "misconceptionHintId": "mis_rad_unlike_add" },
+        { "id": "o4", "text": "25/144", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" }
+      ],
+      "finalAnswerSummary": "5/12",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "مخرج مشترک زیر رادیکال", "mathematicalWork": "1/9 + 1/16 = (16 + 9) / 144 = 25 / 144", "explanation": "جمع دو کسر زیر رادیکال باید پیش از ریشه‌گیری انجام شود." },
+        { "stepNumber": 2, "title": "جذر صورت و مخرج", "mathematicalWork": "√(25 / 144) = √25 / √144 = 5 / 12", "explanation": "رادیکال روی تقسیم پخش می‌شود." }
+      ],
+      "commonPitfallNote": "نوشتن 1/3 + 1/4 = 7/12 ناشی از جدا کردن غلط رادیکال روی جمع است.",
+      "relatedMisconceptionId": "mis_rad_sum_split"
+    },
+    {
+      "id": "exam_ch4_05",
+      "chapterId": "math9_ch4",
+      "topicId": "math9_ch4_t3",
+      "kind": "CHAPTER_EXAM",
+      "difficulty": "INTERMEDIATE",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "مساحت یک زمین مستطیلی 6 × 10⁸ متر مربع و عرض آن 1.5 × 10³ متر است. طول این زمین بر حسب متر به نماد علمی کدام است؟",
+      "options": [
+        { "id": "o1", "text": "4 × 10⁵", "isCorrect": true },
+        { "id": "o2", "text": "4 × 10¹¹", "isCorrect": false, "misconceptionHintId": "mis_pow_sci_notation_range" },
+        { "id": "o3", "text": "4.5 × 10⁵", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o4", "text": "0.4 × 10⁶", "isCorrect": false, "misconceptionHintId": "mis_pow_sci_notation_range" }
+      ],
+      "finalAnswerSummary": "4 × 10⁵",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "تقسیم مساحت بر عرض", "mathematicalWork": "(6 × 10⁸) ÷ (1.5 × 10³)", "explanation": "طول برابر مساحت تقسیم بر عرض است." },
+        { "stepNumber": 2, "title": "محاسبه ضریب و توان", "mathematicalWork": "(6 ÷ 1.5) × 10^(8−3) = 4 × 10⁵", "explanation": "در تقسیم پایه‌های ۱۰، توان مخرج از توان صورت کم می‌شود." }
+      ],
+      "commonPitfallNote": "گزینه 0.4 × 10⁶ شرط 1 ≤ a < 10 را نقض می‌کند و نماد علمی استاندارد نیست.",
+      "relatedMisconceptionId": "mis_pow_sci_notation_range"
+    },
+    {
+      "id": "exam_ch4_06",
+      "chapterId": "math9_ch4",
+      "topicId": "math9_ch4_t2",
+      "kind": "CHAPTER_EXAM",
+      "difficulty": "INTERMEDIATE",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "حاصل ساده شده عبارت √50 − √32 + √18 کدام است؟",
+      "options": [
+        { "id": "o1", "text": "4√2", "isCorrect": true },
+        { "id": "o2", "text": "6", "isCorrect": false, "misconceptionHintId": "mis_rad_unlike_add" },
+        { "id": "o3", "text": "2√2", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o4", "text": "12√2", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" }
+      ],
+      "finalAnswerSummary": "4√2",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "تجزیه با عامل مربع کامل", "mathematicalWork": "√50 = 5√2  |  √32 = 4√2  |  √18 = 3√2", "explanation": "اعداد ۲۵، ۱۶ و ۹ از زیر رادیکال خارج می‌شوند." },
+        { "stepNumber": 2, "title": "جمع و تفریق ضریب‌ها", "mathematicalWork": "(5 − 4 + 3)√2 = 4√2", "explanation": "۵ منهای ۴ می‌شود ۱ و با ۳ می‌شود ۴." }
+      ],
+      "commonPitfallNote": "جمع و تفریق ۵۰ − ۳۲ + ۱۸ زیر رادیکال (√36 = 6) خطای کلاسیک رادیکال‌های غیرمتشابه است.",
+      "relatedMisconceptionId": "mis_rad_unlike_add"
+    },
+    {
+      "id": "exam_ch4_07",
+      "chapterId": "math9_ch4",
+      "topicId": "math9_ch4_t1",
+      "kind": "CHAPTER_EXAM",
+      "difficulty": "ADVANCED",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "بین سه عدد A = 2³⁰ ، B = 3²⁰ و C = 5¹⁰ کدام مقایسه صحیح است؟",
+      "options": [
+        { "id": "o1", "text": "C < A < B", "isCorrect": true },
+        { "id": "o2", "text": "A < B < C", "isCorrect": false, "misconceptionHintId": "mis_pow_mul_exp" },
+        { "id": "o3", "text": "B < A < C", "isCorrect": false, "misconceptionHintId": "mis_pow_mul_exp" },
+        { "id": "o4", "text": "C < B < A", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" }
+      ],
+      "finalAnswerSummary": "C < A < B",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "یکسان کردن توان‌ها با ب.م.م (۱۰)", "mathematicalWork": "A = (2³)¹⁰ = 8¹⁰  |  B = (3²)¹⁰ = 9¹⁰  |  C = 5¹⁰", "explanation": "برای مقایسه توان‌هایی با پایه‌های مختلف، توان آن‌ها را برابر ۱۰ قرار می‌دهیم." },
+        { "stepNumber": 2, "title": "مقایسه پایه‌ها", "mathematicalWork": "5 < 8 < 9   →   5¹⁰ < 8¹⁰ < 9¹⁰   →   C < A < B", "explanation": "با توان مثبت مشترک ۱۰، هر پایه‌ای بزرگ‌تر باشد عدد بزرگ‌تر است." }
+      ],
+      "commonPitfallNote": "قضاوت فقط از روی عدد توان (۳۰ > ۲۰ > ۱۰) یا فقط پایه (۲ < ۳ < ۵) بدون هم‌توان کردن گمراه‌کننده است.",
+      "relatedMisconceptionId": "mis_pow_mul_exp"
+    },
+    {
+      "id": "exam_ch4_08",
+      "chapterId": "math9_ch4",
+      "topicId": "math9_ch4_t2",
+      "kind": "CHAPTER_EXAM",
+      "difficulty": "ADVANCED",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "اگر a < 0 و b > 0 باشد، حاصل عبارت √(a²b²) − |a|b + ³√(-8a³) کدام است؟",
+      "options": [
+        { "id": "o1", "text": "-2a", "isCorrect": true },
+        { "id": "o2", "text": "2ab − 2a", "isCorrect": false, "misconceptionHintId": "mis_pow_neg_base_paren" },
+        { "id": "o3", "text": "2a", "isCorrect": false, "misconceptionHintId": "mis_pow_neg_base_paren" },
+        { "id": "o4", "text": "-2ab + 2a", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" }
+      ],
+      "finalAnswerSummary": "-2a",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "بررسی علامت حاصل‌ضرب ab", "mathematicalWork": "a < 0 , b > 0  →  ab < 0  →  |ab| = -ab", "explanation": "چون a منفی و b مثبت است، حاصل‌ضرب ab منفی است." },
+        { "stepNumber": 2, "title": "ساده‌سازی دو جمله اول", "mathematicalWork": "√(a²b²) = |ab| = -ab  |  |a|b = (-a)b = -ab", "explanation": "تفاضل دو جمله اول برابر (-ab) − (-ab) = 0 می‌شود." },
+        { "stepNumber": 3, "title": "محاسبه ریشه سوم", "mathematicalWork": "³√(-8a³) = ³√((-2a)³) = -2a", "explanation": "چون a منفی است، خود -2a مثبت است و ریشه فرد بدون قدرمطلق خارج می‌شود." }
+      ],
+      "commonPitfallNote": "اگر از √(a²b²) به اشتباه ab مثبت فرض شود، دو جمله اول حذف نمی‌شوند و پاسخ غلط به دست می‌آید.",
+      "relatedMisconceptionId": "mis_pow_neg_base_paren"
     }
   ]
 }

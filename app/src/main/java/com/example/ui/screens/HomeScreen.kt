@@ -4,12 +4,15 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -21,6 +24,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.FolderSpecial
+import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.School
@@ -29,7 +33,9 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -49,9 +55,10 @@ import com.example.ui.components.CircularProgressRing
 import com.example.ui.components.DetectiveAvatarSlot
 import com.example.ui.components.DetectivePromptCard
 import com.example.ui.components.StatPill
-import com.example.ui.theme.StatusWarning
+import com.example.ui.theme.AppTheme
 import com.example.ui.viewmodel.MainUiState
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun HomeScreen(
   uiState: MainUiState,
@@ -59,6 +66,7 @@ fun HomeScreen(
   onOpenCrimeCase: (String) -> Unit,
   onOpenTeachTab: () -> Unit,
   onOpenCaseRoomTab: () -> Unit,
+  onOpenAppearanceSettings: () -> Unit,
 ) {
   if (uiState.isLoading || uiState.curriculum == null) {
     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -84,7 +92,7 @@ fun HomeScreen(
       contentPadding = PaddingValues(16.dp),
       verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-      // کارت معرفی کارآگاه و مشخصات دانش‌آموز
+      // کارت معرفی کارآگاه و دسترسی سریع به شخصی‌سازی برنامه
       item {
         Card(
           shape = RoundedCornerShape(24.dp),
@@ -97,19 +105,44 @@ fun HomeScreen(
           ) {
             DetectiveAvatarSlot(mood = DetectiveMood.CLUE, size = 72.dp)
             Column(modifier = Modifier.weight(1f)) {
-              Text(
-                text = "سلام ${profile?.displayName ?: "دانش‌آموز پایه نهم"}",
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onPrimaryContainer,
-              )
-              Text(
-                text = "${profile?.rankTitle ?: "کارآموز کارآگاه"} • ${curriculum.subject.title}",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f),
-              )
+              Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.Top,
+              ) {
+                Column(modifier = Modifier.weight(1f)) {
+                  Text(
+                    text = "سلام ${profile?.displayName ?: "دانش‌آموز پایه نهم"}",
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                  )
+                  Text(
+                    text = "${profile?.rankTitle ?: "کارآموز کارآگاه"} • ${curriculum.subject.title}",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f),
+                  )
+                }
+                FilledTonalIconButton(
+                  onClick = onOpenAppearanceSettings,
+                  colors =
+                    IconButtonDefaults.filledTonalIconButtonColors(
+                      containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.85f),
+                      contentColor = MaterialTheme.colorScheme.primary,
+                    ),
+                  modifier = Modifier.size(48.dp).testTag("home_appearance_button"),
+                ) {
+                  Icon(
+                    imageVector = Icons.Rounded.Palette,
+                    contentDescription = "شخصی‌سازی برنامه",
+                  )
+                }
+              }
               Spacer(Modifier.height(8.dp))
-              Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+              FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+              ) {
                 StatPill(
                   icon = Icons.Rounded.Bolt,
                   text = "${profile?.totalXp ?: 0} امتیاز",
@@ -155,10 +188,13 @@ fun HomeScreen(
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
               )
-              Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+              FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+              ) {
                 Button(
                   onClick = onOpenTeachTab,
-                  modifier = Modifier.testTag("home_teach_button"),
+                  modifier = Modifier.heightIn(min = 48.dp).testTag("home_teach_button"),
                   contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
                 ) {
                   Icon(Icons.Rounded.School, contentDescription = null, modifier = Modifier.size(18.dp))
@@ -167,7 +203,7 @@ fun HomeScreen(
                 }
                 OutlinedButton(
                   onClick = onOpenCaseRoomTab,
-                  modifier = Modifier.testTag("home_caseroom_button"),
+                  modifier = Modifier.heightIn(min = 48.dp).testTag("home_caseroom_button"),
                   contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
                 ) {
                   Icon(Icons.Rounded.FolderSpecial, contentDescription = null, modifier = Modifier.size(18.dp))
@@ -200,7 +236,7 @@ fun HomeScreen(
           Surface(
             shape = RoundedCornerShape(18.dp),
             color = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.7f),
-            border = BorderStroke(1.dp, StatusWarning.copy(alpha = 0.45f)),
+            border = BorderStroke(1.dp, AppTheme.semanticColors.warning.copy(alpha = 0.5f)),
           ) {
             Row(
               modifier = Modifier.fillMaxWidth().padding(14.dp),
@@ -227,7 +263,7 @@ fun HomeScreen(
               }
               Button(
                 onClick = { onOpenCrimeCase(firstDueCase.id) },
-                modifier = Modifier.testTag("home_due_sm2_button"),
+                modifier = Modifier.heightIn(min = 48.dp).testTag("home_due_sm2_button"),
               ) {
                 Text("مرور")
               }
@@ -236,11 +272,11 @@ fun HomeScreen(
         }
       }
 
-      // تیتر سه فصل رسمی ریاضی پایه نهم
+      // تیتر ۸ فصل رسمی ریاضی پایه نهم
       item {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
           Text(
-            text = "فصل‌های منتخب ریاضی پایه نهم",
+            text = "فصل‌های کتاب ریاضی پایه نهم",
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold,
           )
@@ -289,11 +325,14 @@ fun HomeScreen(
                   modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
                 )
               }
+              Spacer(Modifier.width(8.dp))
               Text(
                 text = "$solved از ${chapterCases.size} پرونده حل‌شده",
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
               )
             }
 
@@ -314,20 +353,26 @@ fun HomeScreen(
 
             LinearProgressIndicator(
               progress = { fraction },
+              color = MaterialTheme.colorScheme.primary,
+              trackColor = MaterialTheme.colorScheme.surfaceVariant,
               modifier = Modifier.fillMaxWidth().height(7.dp).clip(RoundedCornerShape(4.dp)),
             )
 
-            Row(
+            FlowRow(
               modifier = Modifier.fillMaxWidth(),
               horizontalArrangement = Arrangement.SpaceBetween,
-              verticalAlignment = Alignment.CenterVertically,
+              verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
               Text(
                 text = "چالش «به کارآگاه یاد بده»: $convincedInChapter از ${teachCases.size}",
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.align(Alignment.CenterVertically),
               )
-              Row(verticalAlignment = Alignment.CenterVertically) {
+              Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.align(Alignment.CenterVertically),
+              ) {
                 Icon(
                   imageVector = Icons.Rounded.Search,
                   contentDescription = null,

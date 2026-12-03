@@ -1,38 +1,60 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "chapter": {
     "id": "math9_ch5",
     "subjectId": "math_9",
     "officialNumber": 5,
     "title": "فصل ۵: عبارت‌های جبری",
-    "description": "عبارت‌های جبری و مفهوم اتحاد، چند اتحاد دیگر، تجزیه و کاربردها، نابرابری‌ها و نامعادله‌ها",
+    "description": "عبارت‌های جبری و اتحاد مربع دوجمله‌ای، اتحاد مزدوج و جمله مشترک، تجزیه و کاربرد در معادله، نابرابری‌ها و نامعادله‌ها",
     "targetCaseCount": 15,
+    "officialLessonsCount": 4,
+    "hasVisualDiagrams": true,
     "topics": [
       {
         "id": "math9_ch5_t1",
         "chapterId": "math9_ch5",
-        "title": "عبارت‌های جبری و اتحادها",
-        "summary": "اتحاد مربع دوجمله‌ای، اتحاد مزدوج، اتحاد جمله مشترک و کار با منفی پشت پرانتز",
+        "officialLessonNumber": 1,
+        "title": "درس ۱: عبارت‌های جبری، مفهوم اتحاد و مربع دوجمله‌ای",
+        "summary": "ساده‌سازی جملات متشابه، اثر علامت منفی پشت پرانتز، تفاوت اتحاد با معادله و اتحادهای (a ± b)² همراه با مدل مساحتی",
         "objectives": [
-          "بسط صحیح اتحادهای (a + b)² و (a − b)² با حفظ جمله میانی 2ab",
-          "تشخیص تفاوت اتحاد مزدوج (a − b)(a + b) = a² − b² با اتحاد مربع",
+          "تفکیک دقیق مفهوم «اتحاد» (برقرار برای همه مقادیر) از «معادله» (برقرار برای مقادیر خاص)",
+          "بسط صحیح اتحادهای (a + b)² و (a − b)² با حفظ جمله میانی ±2ab",
           "اثر دادن کامل علامت منفی پشت پرانتز به همه جملات داخل پرانتز"
         ],
         "lessonSections": [
           {
-            "heading": "۱. اتحاد مربع دوجمله‌ای",
-            "body": "مربع مجموع یا تفاضل دو جمله برابر است با مربع جمله اول، به اضافه یا منهای دو برابر حاصل‌ضرب دو جمله، به اضافه مربع جمله دوم. جمله میانی 2ab از ضرب (a+b)(a+b) به دست می‌آید و هرگز حذف نمی‌شود.",
-            "keyFormula": "(a + b)² = a² + 2ab + b²   |   (a − b)² = a² − 2ab + b²"
+            "heading": "۱. مفهوم اتحاد در برابر معادله",
+            "body": "معادله فقط به ازای یک یا چند عدد خاص درست است (مثل 2x = 6 که فقط برای x = 3 درست است)، اما اتحاد تساوی جبری است که به ازای هر عدد حقیقی جای متغیرها همیشه برقرار می‌ماند.",
+            "keyFormula": "اتحاد: برقرار برای ∀x ∈ ℝ   |   معادله: برقرار برای ریشه‌های خاص"
           },
           {
-            "heading": "۲. اتحاد مزدوج",
-            "body": "حاصل‌ضرب مجموع دو جمله در تفاضل همان دو جمله برابر تفاضل مربع‌های آن‌هاست. این اتحاد در تجزیه عبارت‌های دو‌جمله‌ای تفاضلی بسیار پرکاربرد است.",
-            "keyFormula": "(a − b)(a + b) = a² − b²"
+            "heading": "۲. اتحاد مربع دوجمله‌ای و تفسیر مساحتی",
+            "body": "مساحت مربعی به ضلع (a + b) از چهار بخش تشکیل می‌شود: یک مربع به مساحت a²، یک مربع به مساحت b² و دو مستطیل به مساحت ab. بنابراین جمله میانی 2ab از مساحت دو مستطیل می‌آید و هرگز حذف نمی‌شود!",
+            "keyFormula": "(a + b)² = a² + 2ab + b²   |   (a − b)² = a² − 2ab + b²",
+            "diagram": {
+              "id": "diag_ch5_square_sum",
+              "type": "ALGEBRA_AREA_MODEL",
+              "title": "مدل مساحتی مربع مجموع (a + b)²",
+              "caption": "چهار ناحیه مربع به ضلع a + b نشان می‌دهد که دو مستطیل ab هم در مساحت کل وجود دارند.",
+              "algebraAreaSpec": {
+                "expressionTitle": "(a + b)²",
+                "rowParts": ["a", "b"],
+                "colParts": ["a", "b"],
+                "cellProducts": ["a²", "ab", "ab", "b²"],
+                "summaryFormula": "a² + 2ab + b²"
+              }
+            }
+          },
+          {
+            "heading": "۳. منفی پشت پرانتز",
+            "body": "علامت منفی پشت پرانتز مانند ضرب عدد (-1) در تک‌تک جملات داخل پرانتز عمل می‌کند و علامت تمام آن‌ها را قرینه می‌سازد.",
+            "keyFormula": "−(x − y + z) = −x + y − z"
           }
         ],
         "keyPoints": [
-          "همیشه منفی پشت پرانتز مانند ضرب (-1) در تمام جملات داخل پرانتز عمل می‌کند.",
-          "در تجزیه a² − b² حتماً جذر کامل هر دو جمله (هم ضریب و هم متغیر) را بگیرید."
+          "در بسط (a − b)² همیشه جمله سوم (+b²) مثبت است، فقط جمله میانی (-2ab) منفی است.",
+          "اختلاف (a + b)² و (a − b)² دقیقاً برابر 4ab است.",
+          "همیشه پیش از جمع کردن جملات متشابه، پرانتزها را با دقت علامت باز کنید."
         ],
         "workedExamples": [
           {
@@ -48,6 +70,120 @@
             "commonTrap": "حذف 8x از اتحاد مربع و تغییر ندادن علامت -3 پشت پرانتز."
           },
           {
+            "id": "ex_ch5_4",
+            "title": "محاسبه x² + y² با اتحاد مربع مجموع",
+            "problem": "اگر x + y = 7 و xy = 10 باشد، مقدار x² + y² را بیابید.",
+            "steps": [
+              "از اتحاد (x + y)² = x² + 2xy + y² استفاده می‌کنیم.",
+              "مقادیر معلوم را می‌گذاریم: 7² = x² + 2(10) + y² → 49 = x² + y² + 20.",
+              "پس x² + y² = 49 − 20 = 29."
+            ],
+            "finalAnswer": "29",
+            "commonTrap": "نوشتن x² + y² = (x + y)² = 49 بدون کم کردن 2xy."
+          }
+        ]
+      },
+      {
+        "id": "math9_ch5_t3",
+        "chapterId": "math9_ch5",
+        "officialLessonNumber": 2,
+        "title": "درس ۲: اتحاد مزدوج، جمله مشترک و کاربردهای عددی",
+        "summary": "اتحاد مزدوج (a − b)(a + b) = a² − b²، اتحاد جمله مشترک (x + a)(x + b) و محاسبات سریع عددی با اتحادها",
+        "objectives": [
+          "تشخیص و بسط سریع اتحاد مزدوج و تفاوت آن با مربع تفاضل",
+          "استفاده از اتحاد جمله مشترک (x + a)(x + b) = x² + (a + b)x + ab با مدل مساحتی",
+          "به کار بردن اتحادهای مزدوج و جمله مشترک در محاسبه ذهنی ضرب‌های عددی"
+        ],
+        "lessonSections": [
+          {
+            "heading": "۱. اتحاد مزدوج",
+            "body": "حاصل‌ضرب مجموع دو جمله در تفاضل همان دو جمله برابر است با مربع جمله مشترک منهای مربع جمله قرینه: (a − b)(a + b) = a² − b². در اینجا دو جمله میانی +ab و -ab همدیگر را خنثی می‌کنند.",
+            "keyFormula": "(a − b)(a + b) = a² − b²"
+          },
+          {
+            "heading": "۲. اتحاد جمله مشترک و مدل مساحتی",
+            "body": "در ضرب دو دوجمله‌ای که یک جمله یکسان (x) و دو جمله غیرمشترک (a و b) دارند، حاصل برابر مربع جمله مشترک، به اضافه جمع دو جمله غیرمشترک ضربدر جمله مشترک، به اضافه ضرب دو جمله غیرمشترک است.",
+            "keyFormula": "(x + a)(x + b) = x² + (a + b)x + ab",
+            "diagram": {
+              "id": "diag_ch5_common_term",
+              "type": "ALGEBRA_AREA_MODEL",
+              "title": "مدل مساحتی اتحاد جمله مشترک (x + a)(x + b)",
+              "caption": "دو مستطیل ax و bx با هم جمع می‌شوند و جمله میانی (a + b)x را می‌سازند.",
+              "algebraAreaSpec": {
+                "expressionTitle": "(x + a)(x + b)",
+                "rowParts": ["x", "a"],
+                "colParts": ["x", "b"],
+                "cellProducts": ["x²", "bx", "ax", "ab"],
+                "summaryFormula": "x² + (a + b)x + ab"
+              }
+            }
+          },
+          {
+            "heading": "۳. محاسبات عددی سریع با اتحادها",
+            "body": "برای ضرب دو عدد نزدیک به یک عدد رند (مثل ۱۰۳ × ۹۷ یا ۱۰۴ × ۱۰۶)، آن‌ها را به شکل (100 + 3)(100 − 3) یا (100 + 4)(100 + 6) بازنویسی می‌کنیم تا بدون ضرب طولانی جواب دقیق را بیابیم.",
+            "keyFormula": "97 × 103 = (100 − 3)(100 + 3) = 100² − 3² = 9991"
+          }
+        ],
+        "keyPoints": [
+          "در اتحاد مزدوج جمله با علامت ثابت (چه مثبت و چه منفی) جمله اول، و جمله قرینه جمله دوم است: (-x + 2)(-x − 2) = x² − 4.",
+          "در اتحاد جمله مشترک، اگر a و b منفی باشند با علامت خودشان جمع و ضرب می‌شوند."
+        ],
+        "workedExamples": [
+          {
+            "id": "ex_ch5_5",
+            "title": "ترکیب اتحاد جمله مشترک و اتحاد مزدوج",
+            "problem": "عبارت (x + 5)(x − 2) − (x − 3)(x + 3) را ساده کنید.",
+            "steps": [
+              "با اتحاد جمله مشترک: (x + 5)(x − 2) = x² + (5 − 2)x + (5)(-2) = x² + 3x − 10.",
+              "با اتحاد مزدوج: (x − 3)(x + 3) = x² − 9.",
+              "تفریق با رعایت پرانتز: (x² + 3x − 10) − (x² − 9) = x² + 3x − 10 − x² + 9 = 3x − 1."
+            ],
+            "finalAnswer": "3x − 1",
+            "commonTrap": "تغییر ندادن علامت -9 پشت پرانتز منفی که جواب را به اشتباه 3x − 19 می‌کند."
+          },
+          {
+            "id": "ex_ch5_6",
+            "title": "محاسبه عددی با مزدوج و جمله مشترک",
+            "problem": "حاصل ۱۰۴ × ۱۰۶ و ۹۷ × ۱۰۳ را بدون ماشین‌حساب بیابید.",
+            "steps": [
+              "104 × 106 = (100 + 4)(100 + 6) = 100² + (4 + 6)×100 + 24 = 10000 + 1000 + 24 = 11024.",
+              "97 × 103 = (100 − 3)(100 + 3) = 100² − 3² = 10000 − 9 = 9991."
+            ],
+            "finalAnswer": "۱۱٬۰۲۴ و ۹٬۹۹۱",
+            "commonTrap": "حذف جمله (4+6)×100 در اتحاد جمله مشترک و نوشتن ۱۰۰۲۴."
+          }
+        ]
+      },
+      {
+        "id": "math9_ch5_t4",
+        "chapterId": "math9_ch5",
+        "officialLessonNumber": 3,
+        "title": "درس ۳: تجزیه عبارت‌های جبری و حل معادله با تجزیه",
+        "summary": "فاکتورگیری کامل، تجزیه با اتحاد مزدوج و مربع کامل، تجزیه سه‌جمله‌ای جمله مشترک و حل معادله با خاصیت حاصل‌ضرب صفر",
+        "objectives": [
+          "خارج کردن عامل مشترک بدون حذف عدد ۱ وقتی کل یک جمله فاکتور گرفته می‌شود",
+          "تجزیه چندمرحله‌ای عبارت‌ها (ابتدا فاکتورگیری، سپس اتحاد مزدوج، مربع یا جمله مشترک)",
+          "حل معادله‌های درجه دوم به کمک تجزیه و قانون حاصل‌ضرب صفر (A·B = 0)"
+        ],
+        "lessonSections": [
+          {
+            "heading": "۱. ترتیب طلایی مراحل تجزیه",
+            "body": "برای تجزیه کامل هر عبارت جبری ابتدا بزرگ‌ترین عامل مشترک همه جملات را بیرون بیاورید (فاکتورگیری)؛ سپس بر اساس تعداد جملات باقی‌مانده تصمیم بگیرید: دوجمله‌ای تفاضلی ← مزدوج؛ سه‌جمله‌ای مربع کامل ← مربع دوجمله‌ای؛ سایر سه‌جمله‌ای‌های x² + Sx + P ← جمله مشترک.",
+            "keyFormula": "ax + a = a(x + 1)   |   x² + (a+b)x + ab = (x + a)(x + b)"
+          },
+          {
+            "heading": "۲. حل معادله با خاصیت حاصل‌ضرب صفر",
+            "body": "اگر حاصل‌ضرب دو عبارت جبری برابر صفر شود (A × B = 0)، حتماً یا A = 0 است یا B = 0. بنابراین با تجزیه یک معادله درجه ۲ به ضرب دو پرانتز، می‌توانیم ریشه‌های آن را بیابیم.",
+            "keyFormula": "A · B = 0  ⇔  A = 0  یا  B = 0"
+          }
+        ],
+        "keyPoints": [
+          "در فاکتورگیری ax + a = a(x + 1)، چون a ÷ a = 1 است، عدد ۱ هرگز صفر نمی‌شود!",
+          "اگر یک عبارت به شکل x⁴ − 16 باشد، پس از تجزیه به (x² − 4)(x² + 4)، پرانتز اول دوباره با مزدوج تجزیه می‌شود.",
+          "برای استفاده از قانون حاصل‌ضرب صفر، حتماً سمت راست معادله باید صفر باشد."
+        ],
+        "workedExamples": [
+          {
             "id": "ex_ch5_2",
             "title": "تجزیه با اتحاد مزدوج و فاکتورگیری",
             "problem": "عبارت 3x² − 27 را به طور کامل تجزیه کنید.",
@@ -58,27 +194,76 @@
             ],
             "finalAnswer": "3(x − 3)(x + 3)",
             "commonTrap": "تجزیه نکردن ضریب مشترک یا اشتباه گرفتن با (x − 3)²."
+          },
+          {
+            "id": "ex_ch5_7",
+            "title": "تجزیه کامل با فاکتورگیری و جمله مشترک",
+            "problem": "عبارت 2x² − 10x + 12 را به عوامل اول جبری تجزیه کنید.",
+            "steps": [
+              "ابتدا از عامل مشترک ۲ فاکتور می‌گیریم: 2(x² − 5x + 6).",
+              "دو عدد می‌خواهیم که جمعشان -5 و ضربشان +6 باشد ← -2 و -3.",
+              "تجزیه نهایی: 2(x − 2)(x − 3)."
+            ],
+            "finalAnswer": "2(x − 2)(x − 3)",
+            "commonTrap": "انتخاب دو عدد +6 و -1 (ضربشان -6 می‌شود نه +6)."
+          },
+          {
+            "id": "ex_ch5_8",
+            "title": "حل معادله درجه ۲ با تجزیه",
+            "problem": "معادله x² − 7x + 10 = 0 را حل کنید.",
+            "steps": [
+              "دو عدد با جمع -7 و ضرب +10 عبارت‌اند از -2 و -5.",
+              "معادله را تجزیه می‌کنیم: (x − 2)(x − 5) = 0.",
+              "از خاصیت حاصل‌ضرب صفر: x − 2 = 0 → x = 2 یا x − 5 = 0 → x = 5."
+            ],
+            "finalAnswer": "x = 2 یا x = 5",
+            "commonTrap": "علامت ریشه‌ها را معکوس نکردن و اعلام کردن -2 و -5 به عنوان جواب معادله."
           }
         ]
       },
       {
         "id": "math9_ch5_t2",
         "chapterId": "math9_ch5",
-        "title": "تجزیه، نابرابری‌ها و نامعادله‌ها",
-        "summary": "فاکتورگیری کامل بدون حذف جمله ۱ و قوانین تغییر جهت در حل نامعادله‌های خطی",
+        "officialLessonNumber": 4,
+        "title": "درس ۴: نابرابری‌ها و نامعادله‌های خطی",
+        "summary": "خواص نابرابری، قانون برعکس شدن جهت هنگام ضرب یا تقسیم بر عدد منفی، نمایش مجموعه جواب روی محور اعداد و مسائل کاربردی",
         "objectives": [
-          "نگه‌داشتن ۱ هنگام خارج کردن کل یک جمله در فاکتورگیری",
-          "برعکس کردن جهت نامعادله هنگام ضرب یا تقسیم دو طرف بر عدد منفی"
+          "اعمال صحیح خواص جمع، ضرب مثبت و ضرب/تقسیم منفی در نابرابری‌ها",
+          "برعکس کردن جهت نامعادله هنگام ضرب یا تقسیم دو طرف بر عدد منفی",
+          "نمایش دقیق مجموعه جواب روی محور اعداد با نقطه توپر (≤ , ≥) و نقطه توخالی (< , >)"
         ],
         "lessonSections": [
           {
             "heading": "۱. قانون طلایی نامعادله‌ها",
-            "body": "جمع و تفریق و ضرب یا تقسیم بر عدد مثبت جهت نامعادله را تغییر نمی‌دهد؛ اما به محض ضرب یا تقسیم طرفین بر یک عدد منفی، جهت نامعادله حتماً برعکس می‌شود (< به > و بالعکس).",
+            "body": "جمع و تفریق هر عدد و ضرب یا تقسیم بر عدد مثبت جهت نامعادله را تغییر نمی‌دهد؛ اما به محض ضرب یا تقسیم طرفین بر یک عدد منفی، جهت نامعادله حتماً برعکس می‌شود (< به > و ≤ به ≥ و بالعکس).",
             "keyFormula": "اگر c < 0 و ac < bc آنگاه a > b"
+          },
+          {
+            "heading": "۲. نمایش جواب روی محور اعداد",
+            "body": "برای نمایش مجموعه جواب مثل x ≤ -4 روی محور، نقطه مرزی (-4) را در حالت‌های دارای مساوی (≤ یا ≥) با دایره توپر و در حالت‌های اکید (< یا >) با دایره توخالی مشخص می‌کنیم و نیم‌خط جهت‌دار را رنگ می‌زنیم.",
+            "keyFormula": "≤ و ≥ : دایره توپر (شامل مرز)   |   < و > : دایره توخالی (بدون مرز)",
+            "diagram": {
+              "id": "diag_ch5_ineq_line",
+              "type": "NUMBER_LINE",
+              "title": "نمایش مجموعه جواب x ≤ -4 روی محور اعداد",
+              "caption": "چون علامت ≤ دارای مساوی است، نقطه -4 توپر و اعداد سمت چپ آن جزء جواب‌اند.",
+              "numberLineSpec": {
+                "minValue": -7,
+                "maxValue": 2,
+                "showOrigin": true,
+                "points": [
+                  { "value": -4.0, "label": "-4 (توپر)", "isHollow": false }
+                ],
+                "intervals": [
+                  { "startValue": -7.0, "endValue": -4.0, "startInclusive": false, "endInclusive": true, "label": "x ≤ -4" }
+                ]
+              }
+            }
           }
         ],
         "keyPoints": [
-          "در فاکتورگیری ax + a = a(x + 1)، چون a ÷ a = 1 است، عدد ۱ هرگز صفر نمی‌شود!"
+          "وقتی علامت ضریب x منفی است، چه در حل معادله‌گونه و چه در تعیین بازه دوطرفه (-2 < a < 3 ← -4 > -2a > -6) جهت نامساوی‌ها تغییر می‌کند.",
+          "عدد مرزی را همیشه در نامعادله اصلی جایگذاری کنید تا جهت انتخابی را امتحان نمایید."
         ],
         "workedExamples": [
           {
@@ -91,6 +276,18 @@
             ],
             "finalAnswer": "x ≤ -4",
             "commonTrap": "نوشتن x ≥ -4 به علت فراموشی برعکس کردن جهت در تقسیم بر -2."
+          },
+          {
+            "id": "ex_ch5_9",
+            "title": "نامعادله کسری با ضریب منفی",
+            "problem": "نامعادله (3 − 2x) / 5 > 1 را حل کنید.",
+            "steps": [
+              "دو طرف را در عدد مثبت ۵ ضرب می‌کنیم (جهت عوض نمی‌شود): 3 − 2x > 5.",
+              "عدد ۳ را به سمت راست می‌بریم: -2x > 2.",
+              "طرفین را بر -2 تقسیم کرده و جهت را برمی‌گردانیم: x < -1."
+            ],
+            "finalAnswer": "x < -1",
+            "commonTrap": "ضرب نکردن ۵ در سمت راست یا نگه داشتن علامت > هنگام تقسیم بر -2."
           }
         ]
       }
@@ -674,6 +871,528 @@
         }
       ],
       "convincedMessage": "آفرین! وقتی با x=0 یا x=-2 امتحان کردیم دیدیم ادعای قبلی من غلط بوده و جهت نامعادله حتماً برعکس می‌شود."
+    },
+    {
+      "id": "teach_ch5_05",
+      "chapterId": "math9_ch5",
+      "topicId": "math9_ch5_t3",
+      "title": "آیا در اتحاد جمله مشترک جمله وسط حذف می‌شود؟",
+      "relatedMisconceptionId": "mis_alg_common_term_mid",
+      "detectiveWrongBelief": "در ضرب (x + a)(x + b) کافی است x را در x و a را در b ضرب کنیم و بنویسیم x² + ab!",
+      "evaluationRule": "COMMON_TERM_BINOMIAL_PRODUCT",
+      "firstVarLabel": "مقدار a",
+      "secondVarLabel": "مقدار b",
+      "candidateFirstValues": [-3, 2, 3],
+      "candidateSecondValues": [3, 4],
+      "reasoningBlanks": [
+        {
+          "prompt": "در ضرب (x + a)(x + b)، دو مستطیل کناری با هم جمع شده و جمله میانی ... را می‌سازند:",
+          "options": ["(a + b)x", "2ab", "a + b"],
+          "correctOption": "(a + b)x"
+        }
+      ],
+      "convincedMessage": "قانع شدم! تا وقتی a + b ≠ 0 باشد، جمله میانی (a + b)x وجود دارد و هرگز نباید حذف شود.",
+      "counterExampleHint": "دو عدد برای a و b انتخاب کن که قرینه هم نباشند (جمعشان صفر نشود).",
+      "diagram": {
+        "id": "diag_teach_ch5_05",
+        "type": "ALGEBRA_AREA_MODEL",
+        "title": "مدل مستطیلی (x + a)(x + b)",
+        "algebraAreaSpec": {
+          "expressionTitle": "(x + a)(x + b)",
+          "rowParts": ["x", "a"],
+          "colParts": ["x", "b"],
+          "cellProducts": ["x²", "bx", "ax", "ab"],
+          "summaryFormula": "x² + (a + b)x + ab"
+        }
+      }
+    }
+  ],
+  "practiceExercises": [
+    {
+      "id": "prac_ch5_01",
+      "chapterId": "math9_ch5",
+      "topicId": "math9_ch5_t1",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "BASIC",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "کدام یک از رابطه‌های زیر یک «اتحاد» است (برای همه مقادیر x برقرار می‌ماند)؟",
+      "options": [
+        { "id": "o1", "text": "(x − 2)² = x² − 4x + 4", "isCorrect": true },
+        { "id": "o2", "text": "(x + 1)² = x² + 1", "isCorrect": false, "misconceptionHintId": "mis_alg_binomial_middle_term" },
+        { "id": "o3", "text": "2x − 5 = 7", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o4", "text": "x² − 9 = 0", "isCorrect": false, "misconceptionHintId": "mis_alg_diff_squares_factor" }
+      ],
+      "finalAnswerSummary": "(x − 2)² = x² − 4x + 4",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "تمایز اتحاد و معادله", "mathematicalWork": "2x − 5 = 7  (فقط x = 6)   |   x² − 9 = 0  (فقط x = ±3)", "explanation": "رابطه‌هایی که فقط برای چند عدد خاص درست‌اند معادله‌اند نه اتحاد." },
+        { "stepNumber": 2, "title": "آزمون بسط دوجمله‌ای", "mathematicalWork": "(x − 2)² = x² − 2(2)x + 4 = x² − 4x + 4", "explanation": "این تساوی برای هر x دلخواه دو طرف یکسانی دارد، اما (x + 1)² = x² + 1 جمله 2x را کم دارد (مثلاً در x = 1، ۴ ≠ ۲)." }
+      ],
+      "commonPitfallNote": "در (x + 1)² = x² + 1 این تساوی فقط در x = 0 درست است پس اتحاد نیست بلکه یک معادله با ریشه x = 0 است.",
+      "relatedMisconceptionId": "mis_alg_binomial_middle_term",
+      "prerequisiteNodeId": "math9_ch5_t1"
+    },
+    {
+      "id": "prac_ch5_02",
+      "chapterId": "math9_ch5",
+      "topicId": "math9_ch5_t1",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "INTERMEDIATE",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "پس از بسط و ساده‌سازی عبارت (3x − 2)² − 3(2x − 1)، ضریب x و عدد ثابت به ترتیب کدام‌اند؟",
+      "diagram": {
+        "id": "diag_prac_ch5_02",
+        "type": "ALGEBRA_AREA_MODEL",
+        "title": "الگوی بسط مربع دوجمله‌ای (3x − 2)²",
+        "algebraAreaSpec": {
+          "expressionTitle": "(3x − 2)²",
+          "rowParts": ["3x", "-2"],
+          "colParts": ["3x", "-2"],
+          "cellProducts": ["9x²", "-6x", "-6x", "+4"],
+          "summaryFormula": "9x² − 12x + 4"
+        }
+      },
+      "options": [
+        { "id": "o1", "text": "-18 و +7", "isCorrect": true },
+        { "id": "o2", "text": "-18 و +1", "isCorrect": false, "misconceptionHintId": "mis_alg_minus_paren" },
+        { "id": "o3", "text": "-6 و +7", "isCorrect": false, "misconceptionHintId": "mis_alg_binomial_middle_term" },
+        { "id": "o4", "text": "-12 و +7", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" }
+      ],
+      "finalAnswerSummary": "ضریب x برابر -18 و عدد ثابت +7",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "بسط (3x − 2)²", "mathematicalWork": "(3x)² − 2(3x)(2) + 2² = 9x² − 12x + 4", "explanation": "جمله میانی دو برابر حاصل‌ضرب 3x در 2 یعنی -12x است." },
+        { "stepNumber": 2, "title": "توزیع -3 در پرانتز دوم", "mathematicalWork": "-3(2x − 1) = -6x + 3", "explanation": "ضرب منفی ۳ در منفی ۱ حاصل مثبت ۳ می‌دهد." },
+        { "stepNumber": 3, "title": "جمع جملات متشابه", "mathematicalWork": "9x² + (-12x − 6x) + (4 + 3) = 9x² − 18x + 7", "explanation": "ضریب x برابر -18 و عدد ثابت برابر +7 می‌شود." }
+      ],
+      "commonPitfallNote": "اگر علامت منفی قبل از ۳ در (-1) اثر داده نشود، عدد ثابت به اشتباه 4 − 3 = 1 می‌شود.",
+      "relatedMisconceptionId": "mis_alg_minus_paren",
+      "prerequisiteNodeId": "math9_ch5_t1"
+    },
+    {
+      "id": "prac_ch5_03",
+      "chapterId": "math9_ch5",
+      "topicId": "math9_ch5_t1",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "ADVANCED",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "اگر x − (1/x) = 4 باشد، مقدار عددی x² + (1/x²) کدام است؟",
+      "options": [
+        { "id": "o1", "text": "18", "isCorrect": true },
+        { "id": "o2", "text": "16", "isCorrect": false, "misconceptionHintId": "mis_alg_binomial_middle_term" },
+        { "id": "o3", "text": "14", "isCorrect": false, "misconceptionHintId": "mis_alg_minus_paren" },
+        { "id": "o4", "text": "12", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" }
+      ],
+      "finalAnswerSummary": "18",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "مربع کردن دو طرف تساوی", "mathematicalWork": "(x − 1/x)² = 4²", "explanation": "برای رسیدن به x² + 1/x²، طرفین رابطه معلوم را به توان ۲ می‌رسانیم." },
+        { "stepNumber": 2, "title": "بسط مربع تفاضل", "mathematicalWork": "x² − 2(x)(1/x) + 1/x² = 16  →  x² − 2 + 1/x² = 16", "explanation": "چون x × (1/x) = 1 است، جمله میانی عدد ثابت -2 می‌شود." },
+        { "stepNumber": 3, "title": "تنها کردن x² + 1/x²", "mathematicalWork": "x² + 1/x² = 16 + 2 = 18", "explanation": "عدد -2 به سمت راست منتقل و با ۱۶ جمع می‌شود." }
+      ],
+      "commonPitfallNote": "در بسط مربع، جمله میانی -2 به سمت راست رفته و +2 می‌شود؛ کم کردن ۲ به جای اضافه کردن ۲ جواب اشتباه ۱۴ می‌دهد.",
+      "relatedMisconceptionId": "mis_alg_binomial_middle_term",
+      "prerequisiteNodeId": "math9_ch5_t1"
+    },
+    {
+      "id": "prac_ch5_04",
+      "chapterId": "math9_ch5",
+      "topicId": "math9_ch5_t3",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "BASIC",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "حاصل ضرب (x − 6)(x + 4) کدام است؟",
+      "options": [
+        { "id": "o1", "text": "x² − 2x − 24", "isCorrect": true },
+        { "id": "o2", "text": "x² − 24", "isCorrect": false, "misconceptionHintId": "mis_alg_common_term_mid" },
+        { "id": "o3", "text": "x² + 2x − 24", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o4", "text": "x² − 10x − 24", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" }
+      ],
+      "finalAnswerSummary": "x² − 2x − 24",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "تشخیص جمله مشترک", "mathematicalWork": "جمله مشترک = x   |   a = -6 , b = +4", "explanation": "از اتحاد (x + a)(x + b) = x² + (a + b)x + ab استفاده می‌کنیم." },
+        { "stepNumber": 2, "title": "محاسبه جمع و ضرب", "mathematicalWork": "a + b = -6 + 4 = -2   |   a×b = (-6)×4 = -24", "explanation": "پس حاصل x² − 2x − 24 است." }
+      ],
+      "commonPitfallNote": "فراموش کردن جمله میانی (-2x) و نوشتن x² − 24 خطای رایج اتحاد جمله مشترک است.",
+      "relatedMisconceptionId": "mis_alg_common_term_mid",
+      "prerequisiteNodeId": "math9_ch5_t3"
+    },
+    {
+      "id": "prac_ch5_05",
+      "chapterId": "math9_ch5",
+      "topicId": "math9_ch5_t3",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "INTERMEDIATE",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "حاصل عبارت عددی 105² − 95² با کمک اتحاد مزدوج کدام است؟",
+      "options": [
+        { "id": "o1", "text": "2000", "isCorrect": true },
+        { "id": "o2", "text": "100", "isCorrect": false, "misconceptionHintId": "mis_alg_diff_squares_factor" },
+        { "id": "o3", "text": "200", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o4", "text": "1000", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" }
+      ],
+      "finalAnswerSummary": "2000",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "تبدیل تفاضل مربع‌ها با اتحاد مزدوج", "mathematicalWork": "105² − 95² = (105 − 95)(105 + 95)", "explanation": "از قانون a² − b² = (a − b)(a + b) استفاده می‌کنیم." },
+        { "stepNumber": 2, "title": "محاسبه سریع", "mathematicalWork": "10 × 200 = 2000", "explanation": "بدون محاسبه مربع‌های بزرگ حاصل فوری به دست می‌آید." }
+      ],
+      "commonPitfallNote": "فرض کردن 105² − 95² = (105 − 95)² = 100 ناشی از اشتباه گرفتن مزدوج با مربع تفاضل است.",
+      "relatedMisconceptionId": "mis_alg_diff_squares_factor",
+      "prerequisiteNodeId": "math9_ch5_t3"
+    },
+    {
+      "id": "prac_ch5_06",
+      "chapterId": "math9_ch5",
+      "topicId": "math9_ch5_t3",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "ADVANCED",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "حاصل ساده شده عبارت (2a − 3)(2a + 3)(4a² + 9) کدام است؟",
+      "options": [
+        { "id": "o1", "text": "16a⁴ − 81", "isCorrect": true },
+        { "id": "o2", "text": "16a⁴ + 81", "isCorrect": false, "misconceptionHintId": "mis_alg_diff_squares_factor" },
+        { "id": "o3", "text": "16a⁴ − 72a² + 81", "isCorrect": false, "misconceptionHintId": "mis_alg_binomial_middle_term" },
+        { "id": "o4", "text": "4a⁴ − 81", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" }
+      ],
+      "finalAnswerSummary": "16a⁴ − 81",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "ضرب دو پرانتز اول با اتحاد مزدوج", "mathematicalWork": "(2a − 3)(2a + 3) = (2a)² − 3² = 4a² − 9", "explanation": "ابتدا دو پرانتز اول یک اتحاد مزدوج می‌سازند." },
+        { "stepNumber": 2, "title": "استفاده مجدد از مزدوج", "mathematicalWork": "(4a² − 9)(4a² + 9) = (4a²)² − 9² = 16a⁴ − 81", "explanation": "در اینجا هم دو پرانتز مزدوج یکدیگرند؛ ضریب ۴ هم به توان ۲ می‌رسد (۱۶)." }
+      ],
+      "commonPitfallNote": "توان ۲ را فقط به a² رساندن و فراموش کردن مربع ضریب ۴، پاسخ غلط 4a⁴ − 81 را تولید می‌کند.",
+      "relatedMisconceptionId": "mis_alg_diff_squares_factor",
+      "prerequisiteNodeId": "math9_ch5_t3"
+    },
+    {
+      "id": "prac_ch5_07",
+      "chapterId": "math9_ch5",
+      "topicId": "math9_ch5_t4",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "BASIC",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "شکل تجزیه‌شده کامل عبارت 4x² − 4x کدام است؟",
+      "options": [
+        { "id": "o1", "text": "4x(x − 1)", "isCorrect": true },
+        { "id": "o2", "text": "4x(x)", "isCorrect": false, "misconceptionHintId": "mis_alg_common_factor_miss" },
+        { "id": "o3", "text": "(2x − 2)(2x + 2)", "isCorrect": false, "misconceptionHintId": "mis_alg_diff_squares_factor" },
+        { "id": "o4", "text": "4(x² − 1)", "isCorrect": false, "misconceptionHintId": "mis_alg_common_factor_miss" }
+      ],
+      "finalAnswerSummary": "4x(x − 1)",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "یافتن بزرگ‌ترین عامل مشترک", "mathematicalWork": "ب.م.م(4x² , 4x) = 4x", "explanation": "هر دو جمله بر 4 و x بخش‌پذیرند." },
+        { "stepNumber": 2, "title": "تقسیم هر جمله بر عامل مشترک", "mathematicalWork": "4x² / 4x = x   |   -4x / 4x = -1   →   4x(x − 1)", "explanation": "وقتی کل جمله دوم (4x) خارج می‌شود، حاصل تقسیم برابر ۱ است نه ۰!" }
+      ],
+      "commonPitfallNote": "حذف کردن ۱ و نوشتن 4x(x) مساوی 4x² است و جمله -4x را از بین می‌برد.",
+      "relatedMisconceptionId": "mis_alg_common_factor_miss",
+      "prerequisiteNodeId": "math9_ch5_t4"
+    },
+    {
+      "id": "prac_ch5_08",
+      "chapterId": "math9_ch5",
+      "topicId": "math9_ch5_t4",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "INTERMEDIATE",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "به ازای چه مقادیری از k عبارت x² + kx + 25 یک سه‌جمله‌ای مربع کامل است؟",
+      "options": [
+        { "id": "o1", "text": "k = +10 یا k = -10", "isCorrect": true },
+        { "id": "o2", "text": "فقط k = 10", "isCorrect": false, "misconceptionHintId": "mis_alg_binomial_middle_term" },
+        { "id": "o3", "text": "k = +5 یا k = -5", "isCorrect": false, "misconceptionHintId": "mis_alg_binomial_middle_term" },
+        { "id": "o4", "text": "k = 25", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" }
+      ],
+      "finalAnswerSummary": "k = ±10",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "تشخیص جمله اول و دوم مربع کامل", "mathematicalWork": "x² = (x)²   |   25 = 5²", "explanation": "در اتحادهای مربع کامل (x ± b)² جمله میانی برابر ±2bx است." },
+        { "stepNumber": 2, "title": "محاسبه جمله میانی با هر دو علامت", "mathematicalWork": "kx = ±2(x)(5) = ±10x   →   k = +10 یا k = -10", "explanation": "هر دو حالت (x + 5)² و (x − 5)² جمله ثابت +25 را می‌سازند." }
+      ],
+      "commonPitfallNote": "فراموش کردن ضریب ۲ (نوشتن ±5) یا نادیده گرفتن حالت منفی (x − 5)² از خطاهای رایج در مربع کامل است.",
+      "relatedMisconceptionId": "mis_alg_binomial_middle_term",
+      "prerequisiteNodeId": "math9_ch5_t4"
+    },
+    {
+      "id": "prac_ch5_09",
+      "chapterId": "math9_ch5",
+      "topicId": "math9_ch5_t4",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "ADVANCED",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "مجموع ریشه‌های معادله 3x² − 12 = 0 و مجموع ریشه‌های معادله (x − 3)(x + 5) = 0 به ترتیب کدام‌اند؟",
+      "options": [
+        { "id": "o1", "text": "0 و -2", "isCorrect": true },
+        { "id": "o2", "text": "2 و +2", "isCorrect": false, "misconceptionHintId": "mis_alg_diff_squares_factor" },
+        { "id": "o3", "text": "4 و -2", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o4", "text": "0 و +2", "isCorrect": false, "misconceptionHintId": "mis_alg_minus_paren" }
+      ],
+      "finalAnswerSummary": "0 و -2",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "تجزیه و حل معادله اول", "mathematicalWork": "3(x² − 4) = 3(x − 2)(x + 2) = 0  →  x = 2 , x = -2", "explanation": "مجموع دو ریشه اول برابر 2 + (-2) = 0 است." },
+        { "stepNumber": 2, "title": "یافتن ریشه‌های معادله دوم", "mathematicalWork": "x − 3 = 0 → x = 3   |   x + 5 = 0 → x = -5", "explanation": "مجموع دو ریشه دوم برابر 3 + (-5) = -2 است." }
+      ],
+      "commonPitfallNote": "در معادله 3x² − 12 = 0 نادیده گرفتن ریشه منفی (-2) و در معادله دوم عوض نکردن علامت پرانتز (-3 و +5) بسیار متداول است.",
+      "relatedMisconceptionId": "mis_alg_diff_squares_factor",
+      "prerequisiteNodeId": "math9_ch5_t4"
+    },
+    {
+      "id": "prac_ch5_10",
+      "chapterId": "math9_ch5",
+      "topicId": "math9_ch5_t2",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "BASIC",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "مجموعه جواب نامعادله 5 − x ≤ 8 کدام است؟",
+      "diagram": {
+        "id": "diag_prac_ch5_10",
+        "type": "NUMBER_LINE",
+        "title": "مقایسه جهت نامعادله روی محور",
+        "numberLineSpec": {
+          "minValue": -5,
+          "maxValue": 3,
+          "showOrigin": true,
+          "points": [
+            { "value": -3.0, "label": "-3", "isHollow": false }
+          ],
+          "intervals": [
+            { "startValue": -3.0, "endValue": 3.0, "startInclusive": true, "endInclusive": false, "label": "x ≥ -3" }
+          ]
+        }
+      },
+      "options": [
+        { "id": "o1", "text": "x ≥ -3", "isCorrect": true },
+        { "id": "o2", "text": "x ≤ -3", "isCorrect": false, "misconceptionHintId": "mis_alg_ineq_flip" },
+        { "id": "o3", "text": "x ≥ 3", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o4", "text": "x ≤ 13", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" }
+      ],
+      "finalAnswerSummary": "x ≥ -3",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "انتقال عدد ۵ به سمت راست", "mathematicalWork": "-x ≤ 8 − 5  →  -x ≤ 3", "explanation": "جمع و تفریق جهت نامعادله را تغییر نمی‌دهد." },
+        { "stepNumber": 2, "title": "ضرب یا تقسیم بر -1", "mathematicalWork": "x ≥ -3", "explanation": "چون بر عدد منفی (-1) تقسیم کردیم، علامت ≤ به ≥ برعکس می‌شود." }
+      ],
+      "commonPitfallNote": "امتحان با x = 0: در نامعادله اصلی 5 − 0 = 5 ≤ 8 درست است؛ پس ۰ باید داخل جواب باشد (x ≥ -3 درست و x ≤ -3 غلط است).",
+      "relatedMisconceptionId": "mis_alg_ineq_flip",
+      "prerequisiteNodeId": "math9_ch5_t2"
+    },
+    {
+      "id": "prac_ch5_11",
+      "chapterId": "math9_ch5",
+      "topicId": "math9_ch5_t2",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "INTERMEDIATE",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "بزرگ‌ترین عدد صحیحی که در نامعادله 2(x − 1) < 5x + 7 صدق «نمی‌کند» کدام است؟",
+      "options": [
+        { "id": "o1", "text": "-3", "isCorrect": true },
+        { "id": "o2", "text": "-2", "isCorrect": false, "misconceptionHintId": "mis_alg_ineq_flip" },
+        { "id": "o3", "text": "-4", "isCorrect": false, "misconceptionHintId": "mis_alg_ineq_flip" },
+        { "id": "o4", "text": "3", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" }
+      ],
+      "finalAnswerSummary": "-3",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "پخش پرانتز و جداسازی متغیر", "mathematicalWork": "2x − 2 < 5x + 7  →  2x − 5x < 7 + 2  →  -3x < 9", "explanation": "جملات xدار به چپ و عددها به راست منتقل می‌شوند." },
+        { "stepNumber": 2, "title": "تقسیم بر -3 و یافتن جواب نامعادله", "mathematicalWork": "x > -3", "explanation": "مجموعه جواب نامعادله x > -3 است." },
+        { "stepNumber": 3, "title": "یافتن عددهایی که صدق نمی‌کنند", "mathematicalWork": "متمم مجموعه جواب: x ≤ -3  ←  بزرگ‌ترین عضو صحیح = -3", "explanation": "خود x = -3 در 2(-4) < -8 صدق نمی‌کند (-8 < -8 غلط است)، بنابراین بزرگ‌ترین عدد صحیحی که صدق نمی‌کند -3 است." }
+      ],
+      "commonPitfallNote": "دقت به قید «صدق نمی‌کند» و علامت اکید < در نامعادله؛ مرز -3 خودش جزء مجموعه جواب نیست پس داخل مجموعه ناقض‌ها قرار می‌گیرد.",
+      "relatedMisconceptionId": "mis_alg_ineq_flip",
+      "prerequisiteNodeId": "math9_ch5_t2"
+    },
+    {
+      "id": "prac_ch5_12",
+      "chapterId": "math9_ch5",
+      "topicId": "math9_ch5_t2",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "ADVANCED",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "اگر -2 < a < 3 باشد، عبارت 5 − 2a در کدام بازه قرار دارد؟",
+      "options": [
+        { "id": "o1", "text": "-1 < 5 − 2a < 9", "isCorrect": true },
+        { "id": "o2", "text": "1 < 5 − 2a < 11", "isCorrect": false, "misconceptionHintId": "mis_alg_ineq_flip" },
+        { "id": "o3", "text": "9 < 5 − 2a < -1", "isCorrect": false, "misconceptionHintId": "mis_alg_ineq_flip" },
+        { "id": "o4", "text": "-11 < 5 − 2a < 1", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" }
+      ],
+      "finalAnswerSummary": "-1 < 5 − 2a < 9",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "ضرب نامساوی دوطرفه در -2", "mathematicalWork": "(-2)(-2) > -2a > (-2)(3)  →  -6 < -2a < 4", "explanation": "ضرب در عدد منفی -2 جای کران پایین و بالا را عوض و علامت‌ها را برعکس می‌کند." },
+        { "stepNumber": 2, "title": "اضافه کردن ۵ به همه قسمت‌ها", "mathematicalWork": "-6 + 5 < 5 − 2a < 4 + 5  →  -1 < 5 − 2a < 9", "explanation": "جمع عدد ثابت جهت نامساوی را تغییر نمی‌دهد." }
+      ],
+      "commonPitfallNote": "در نامساوی دوطرفه، ضرب در عدد منفی بدون جابه‌جایی کران‌ها نوشته بی‌معنای 9 < 5−2a < -1 را می‌سازد.",
+      "relatedMisconceptionId": "mis_alg_ineq_flip",
+      "prerequisiteNodeId": "math9_ch5_t2"
+    }
+  ],
+  "chapterExamQuestions": [
+    {
+      "id": "exam_ch5_01",
+      "chapterId": "math9_ch5",
+      "topicId": "math9_ch5_t1",
+      "kind": "CHAPTER_EXAM",
+      "difficulty": "BASIC",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "حاصل عبارت (a + 3)² − (a − 3)² برای هر عدد حقیقی a کدام است؟",
+      "options": [
+        { "id": "o1", "text": "12a", "isCorrect": true },
+        { "id": "o2", "text": "18", "isCorrect": false, "misconceptionHintId": "mis_alg_binomial_middle_term" },
+        { "id": "o3", "text": "2a² + 18", "isCorrect": false, "misconceptionHintId": "mis_alg_minus_paren" },
+        { "id": "o4", "text": "6a", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" }
+      ],
+      "finalAnswerSummary": "12a",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "بسط دو مربع دوجمله‌ای", "mathematicalWork": "(a + 3)² = a² + 6a + 9   |   (a − 3)² = a² − 6a + 9", "explanation": "جمله میانی یکی +6a و دیگری -6a است." },
+        { "stepNumber": 2, "title": "تفریق با پرانتز", "mathematicalWork": "(a² + 6a + 9) − (a² − 6a + 9) = 6a + 6a = 12a", "explanation": "جملات a² و +9 حذف می‌شوند و +6a − (-6a) = 12a می‌ماند." }
+      ],
+      "commonPitfallNote": "این رابطه حالت خاصی از اتحاد پرکاربرد (a+b)² − (a−b)² = 4ab است.",
+      "relatedMisconceptionId": "mis_alg_minus_paren"
+    },
+    {
+      "id": "exam_ch5_02",
+      "chapterId": "math9_ch5",
+      "topicId": "math9_ch5_t3",
+      "kind": "CHAPTER_EXAM",
+      "difficulty": "BASIC",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "حاصل ضرب (x − 7)(x + 2) کدام است؟",
+      "options": [
+        { "id": "o1", "text": "x² − 5x − 14", "isCorrect": true },
+        { "id": "o2", "text": "x² − 14", "isCorrect": false, "misconceptionHintId": "mis_alg_common_term_mid" },
+        { "id": "o3", "text": "x² + 5x − 14", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o4", "text": "x² − 9x − 14", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" }
+      ],
+      "finalAnswerSummary": "x² − 5x − 14",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "جمع و ضرب دو جمله غیرمشترک", "mathematicalWork": "جمع = -7 + 2 = -5   |   ضرب = (-7)(2) = -14", "explanation": "از اتحاد جمله مشترک استفاده می‌کنیم." },
+        { "stepNumber": 2, "title": "نوشتن حاصل", "mathematicalWork": "x² − 5x − 14", "explanation": "ضریب x برابر -5 و جمله ثابت -14 است." }
+      ],
+      "commonPitfallNote": "همیشه علامت عدد بزرگ‌تر (-7) در جمع به علامت جمله وسط منتقل می‌شود.",
+      "relatedMisconceptionId": "mis_alg_common_term_mid"
+    },
+    {
+      "id": "exam_ch5_03",
+      "chapterId": "math9_ch5",
+      "topicId": "math9_ch5_t4",
+      "kind": "CHAPTER_EXAM",
+      "difficulty": "INTERMEDIATE",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "تجزیه کامل عبارت x⁴ − 16 کدام است؟",
+      "options": [
+        { "id": "o1", "text": "(x − 2)(x + 2)(x² + 4)", "isCorrect": true },
+        { "id": "o2", "text": "(x² − 4)(x² + 4)", "isCorrect": false, "misconceptionHintId": "mis_alg_diff_squares_factor" },
+        { "id": "o3", "text": "(x − 2)²(x + 2)²", "isCorrect": false, "misconceptionHintId": "mis_alg_binomial_middle_term" },
+        { "id": "o4", "text": "(x² − 4)²", "isCorrect": false, "misconceptionHintId": "mis_alg_diff_squares_factor" }
+      ],
+      "finalAnswerSummary": "(x − 2)(x + 2)(x² + 4)",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "اولین کاربرد اتحاد مزدوج", "mathematicalWork": "x⁴ − 16 = (x²)² − 4² = (x² − 4)(x² + 4)", "explanation": "تفاضل دو مربع کامل با مزدوج باز می‌شود." },
+        { "stepNumber": 2, "title": "ادامه تجزیه تا حد ممکن", "mathematicalWork": "x² − 4 = (x − 2)(x + 2)  ←  (x − 2)(x + 2)(x² + 4)", "explanation": "عامل (x² − 4) هنوز تفاضل دو مربع است، اما (x² + 4) مجموع دو مربع بوده و تجزیه‌پذیر نیست." }
+      ],
+      "commonPitfallNote": "توقف در مرحله (x² − 4)(x² + 4) به معنای ناقص بودن تجزیه است.",
+      "relatedMisconceptionId": "mis_alg_diff_squares_factor"
+    },
+    {
+      "id": "exam_ch5_04",
+      "chapterId": "math9_ch5",
+      "topicId": "math9_ch5_t2",
+      "kind": "CHAPTER_EXAM",
+      "difficulty": "INTERMEDIATE",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "مجموعه جواب نامعادله 3 − (2x − 1) ≤ 8 کدام است؟",
+      "options": [
+        { "id": "o1", "text": "x ≥ -2", "isCorrect": true },
+        { "id": "o2", "text": "x ≤ -2", "isCorrect": false, "misconceptionHintId": "mis_alg_ineq_flip" },
+        { "id": "o3", "text": "x ≥ -3", "isCorrect": false, "misconceptionHintId": "mis_alg_minus_paren" },
+        { "id": "o4", "text": "x ≤ -3", "isCorrect": false, "misconceptionHintId": "mis_alg_ineq_flip" }
+      ],
+      "finalAnswerSummary": "x ≥ -2",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "باز کردن پرانتز با علامت منفی", "mathematicalWork": "3 − 2x + 1 ≤ 8  →  4 − 2x ≤ 8", "explanation": "منفی پشت پرانتز -1 را به +1 تبدیل می‌کند." },
+        { "stepNumber": 2, "title": "انتقال ۴ و تقسیم بر -2", "mathematicalWork": "-2x ≤ 4  →  x ≥ -2", "explanation": "در تقسیم بر -2 جهت نامعادله از ≤ به ≥ تغییر می‌کند." }
+      ],
+      "commonPitfallNote": "این سؤال دو خطای رایج (منفی پشت پرانتز و تغییر جهت در تقسیم منفی) را هم‌زمان می‌سنجد.",
+      "relatedMisconceptionId": "mis_alg_ineq_flip"
+    },
+    {
+      "id": "exam_ch5_05",
+      "chapterId": "math9_ch5",
+      "topicId": "math9_ch5_t3",
+      "kind": "CHAPTER_EXAM",
+      "difficulty": "INTERMEDIATE",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "اگر x² − y² = 24 و x − y = 4 باشد، مقدار x + y کدام است؟",
+      "options": [
+        { "id": "o1", "text": "6", "isCorrect": true },
+        { "id": "o2", "text": "20", "isCorrect": false, "misconceptionHintId": "mis_alg_diff_squares_factor" },
+        { "id": "o3", "text": "8", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o4", "text": "4", "isCorrect": false, "misconceptionHintId": "mis_alg_diff_squares_factor" }
+      ],
+      "finalAnswerSummary": "6",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "باز کردن اتحاد مزدوج", "mathematicalWork": "x² − y² = (x − y)(x + y) = 24", "explanation": "x² − y² به حاصل‌ضرب مجموع و تفاضل تجزیه می‌شود." },
+        { "stepNumber": 2, "title": "جایگذاری مقدار معلوم", "mathematicalWork": "4 × (x + y) = 24  →  x + y = 24 ÷ 4 = 6", "explanation": "با تقسیم ۲۴ بر ۴ مقدار x + y بدون نیاز به یافتن تک‌تک x و y به دست می‌آید." }
+      ],
+      "commonPitfallNote": "اگر عبارت با (x − y)² اشتباه گرفته شود، جواب به دست نمی‌آید یا خطا رخ می‌دهد.",
+      "relatedMisconceptionId": "mis_alg_diff_squares_factor"
+    },
+    {
+      "id": "exam_ch5_06",
+      "chapterId": "math9_ch5",
+      "topicId": "math9_ch5_t4",
+      "kind": "CHAPTER_EXAM",
+      "difficulty": "INTERMEDIATE",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "حاصل‌ضرب دو عدد طبیعی متوالی برابر ۵۶ است. عدد کوچک‌تر کدام است؟",
+      "options": [
+        { "id": "o1", "text": "7", "isCorrect": true },
+        { "id": "o2", "text": "8", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o3", "text": "6", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o4", "text": "-8", "isCorrect": false, "misconceptionHintId": "mis_pow_neg_base_paren" }
+      ],
+      "finalAnswerSummary": "7",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "تشکیل معادله درجه ۲", "mathematicalWork": "x(x + 1) = 56  →  x² + x − 56 = 0", "explanation": "عدد کوچک‌تر را x و عدد بعدی را x + 1 در نظر می‌گیریم." },
+        { "stepNumber": 2, "title": "تجزیه با جمله مشترک", "mathematicalWork": "(x + 8)(x − 7) = 0  →  x = 7  یا  x = -8", "explanation": "چون عدد باید «طبیعی» باشد، x = -8 غیرقابل قبول و x = 7 عدد کوچک‌تر است (۷ × ۸ = ۵۶)." }
+      ],
+      "commonPitfallNote": "در مسائل کلامی شرط «طبیعی بودن» ریشه منفی -8 را حذف می‌کند؛ و در پرسش عدد «کوچک‌تر» خواسته شده است.",
+      "relatedMisconceptionId": "mis_alg_common_term_mid"
+    },
+    {
+      "id": "exam_ch5_07",
+      "chapterId": "math9_ch5",
+      "topicId": "math9_ch5_t1",
+      "kind": "CHAPTER_EXAM",
+      "difficulty": "ADVANCED",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "اگر a + b = 6 و a² + b² = 20 باشد، مقدار (a − b)² کدام است؟",
+      "options": [
+        { "id": "o1", "text": "4", "isCorrect": true },
+        { "id": "o2", "text": "16", "isCorrect": false, "misconceptionHintId": "mis_alg_binomial_middle_term" },
+        { "id": "o3", "text": "20", "isCorrect": false, "misconceptionHintId": "mis_alg_binomial_middle_term" },
+        { "id": "o4", "text": "8", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" }
+      ],
+      "finalAnswerSummary": "4",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "یافتن 2ab از اتحاد مربع مجموع", "mathematicalWork": "(a + b)² = a² + 2ab + b²  →  36 = 20 + 2ab  →  2ab = 16", "explanation": "ابتدا مقدار 2ab را به دست می‌آوریم." },
+        { "stepNumber": 2, "title": "جایگذاری در مربع تفاضل", "mathematicalWork": "(a − b)² = a² + b² − 2ab = 20 − 16 = 4", "explanation": "با کم کردن 2ab از a² + b² حاصل برابر ۴ می‌شود (مثلاً برای a=4, b=2)." }
+      ],
+      "commonPitfallNote": "۱۶ مقدار 2ab است نه (a − b)²؛ باید آن را از ۲۰ کم کنید.",
+      "relatedMisconceptionId": "mis_alg_binomial_middle_term"
+    },
+    {
+      "id": "exam_ch5_08",
+      "chapterId": "math9_ch5",
+      "topicId": "math9_ch5_t2",
+      "kind": "CHAPTER_EXAM",
+      "difficulty": "ADVANCED",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "طول یک مستطیل (2x + 3) و عرض آن (x − 1) است. اگر محیط مستطیل از ۳۴ کوچک‌تر باشد، تمام مقادیر ممکن برای x کدام‌اند؟",
+      "options": [
+        { "id": "o1", "text": "1 < x < 5", "isCorrect": true },
+        { "id": "o2", "text": "x < 5", "isCorrect": false, "misconceptionHintId": "mis_alg_ineq_flip" },
+        { "id": "o3", "text": "1 < x < 10", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o4", "text": "-1.5 < x < 5", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" }
+      ],
+      "finalAnswerSummary": "1 < x < 5",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "شرط مثبت بودن اضلاع", "mathematicalWork": "x − 1 > 0  →  x > 1", "explanation": "طول و عرض مستطیل نمی‌توانند صفر یا منفی باشند؛ عرض (x − 1) شرط سخت‌گیرانه‌تر را می‌دهد." },
+        { "stepNumber": 2, "title": "تشکیل و حل نامعادله محیط", "mathematicalWork": "2((2x + 3) + (x − 1)) < 34  →  2(3x + 2) < 34  →  3x + 2 < 17  →  3x < 15  →  x < 5", "explanation": "محیط برابر دو برابر مجموع طول و عرض است." },
+        { "stepNumber": 3, "title": "اشتراک دو شرط", "mathematicalWork": "x > 1  و  x < 5   →   1 < x < 5", "explanation": "x باید هم از ۱ بزرگ‌تر و هم از ۵ کوچک‌تر باشد." }
+      ],
+      "commonPitfallNote": "در مسائل هندسی نامعادله، فراموش کردن شرط مثبت بودن طول و عرض (x > 1) یکی از دام‌های کلیدی است.",
+      "relatedMisconceptionId": "mis_alg_ineq_flip"
     }
   ]
 }

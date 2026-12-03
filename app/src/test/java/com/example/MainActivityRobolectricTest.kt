@@ -28,12 +28,22 @@ class MainActivityRobolectricTest {
 
     composeRule
       .onNodeWithTag("home_list")
+      .performScrollToNode(hasTestTag("home_chapter_math9_ch1"))
+    composeRule.onNodeWithTag("home_chapter_math9_ch1").assertIsDisplayed()
+
+    composeRule
+      .onNodeWithTag("home_list")
       .performScrollToNode(hasTestTag("home_chapter_math9_ch4"))
     composeRule.onNodeWithTag("home_chapter_math9_ch4").assertIsDisplayed()
 
+    composeRule
+      .onNodeWithTag("home_list")
+      .performScrollToNode(hasTestTag("home_chapter_math9_ch8"))
+    composeRule.onNodeWithTag("home_chapter_math9_ch8").assertIsDisplayed()
+
     composeRule.onNodeWithTag("nav_teach").performClick()
     composeRule.waitForIdle()
-    composeRule.onNodeWithTag("teach_item_teach_ch4_01").assertIsDisplayed()
+    composeRule.onNodeWithTag("teach_item_teach_ch1_01").assertIsDisplayed()
 
     composeRule.onNodeWithTag("nav_case_room").performClick()
     composeRule.waitForIdle()

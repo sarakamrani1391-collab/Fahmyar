@@ -3,6 +3,8 @@ package com.example.data.content
 import android.content.Context
 import com.example.domain.model.Chapter
 import com.example.domain.model.CrimeSceneCase
+import com.example.domain.model.PracticeKind
+import com.example.domain.model.PracticeQuestion
 import com.example.domain.model.TeachDetectiveCase
 import java.security.MessageDigest
 import kotlinx.coroutines.Dispatchers
@@ -31,6 +33,7 @@ class ContentPackLoader(private val context: Context) {
       val chapters = mutableListOf<Chapter>()
       val crimeCases = mutableListOf<CrimeSceneCase>()
       val teachCases = mutableListOf<TeachDetectiveCase>()
+      val practiceQuestions = mutableListOf<PracticeQuestion>()
 
       manifest.files
         .filter { it.id != "core" }
@@ -41,6 +44,12 @@ class ContentPackLoader(private val context: Context) {
           chapters.add(chPack.chapter)
           crimeCases.addAll(chPack.crimeSceneCases)
           teachCases.addAll(chPack.teachDetectiveCases)
+          practiceQuestions.addAll(
+            chPack.practiceExercises.map { it.copy(kind = PracticeKind.LESSON_EXERCISE) }
+          )
+          practiceQuestions.addAll(
+            chPack.chapterExamQuestions.map { it.copy(kind = PracticeKind.CHAPTER_EXAM) }
+          )
         }
 
       LoadedCurriculum(
@@ -53,6 +62,7 @@ class ContentPackLoader(private val context: Context) {
         prerequisiteGraph = corePack.prerequisiteGraph,
         crimeSceneCases = crimeCases,
         teachDetectiveCases = teachCases,
+        practiceQuestions = practiceQuestions,
       )
     }
 

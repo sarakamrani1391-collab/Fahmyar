@@ -3,6 +3,8 @@ package com.example.data.content
 import com.example.domain.model.Chapter
 import com.example.domain.model.CrimeSceneCase
 import com.example.domain.model.MisconceptionItem
+import com.example.domain.model.PracticeKind
+import com.example.domain.model.PracticeQuestion
 import com.example.domain.model.PrerequisiteGraph
 import com.example.domain.model.SubjectMeta
 import com.example.domain.model.TeachDetectiveCase
@@ -39,6 +41,8 @@ data class ChapterCasesPack(
   val chapter: Chapter,
   val crimeSceneCases: List<CrimeSceneCase>,
   val teachDetectiveCases: List<TeachDetectiveCase>,
+  val practiceExercises: List<PracticeQuestion> = emptyList(),
+  val chapterExamQuestions: List<PracticeQuestion> = emptyList(),
 )
 
 data class LoadedCurriculum(
@@ -51,6 +55,7 @@ data class LoadedCurriculum(
   val prerequisiteGraph: PrerequisiteGraph,
   val crimeSceneCases: List<CrimeSceneCase>,
   val teachDetectiveCases: List<TeachDetectiveCase>,
+  val practiceQuestions: List<PracticeQuestion> = emptyList(),
 ) {
   fun findChapter(chapterId: String): Chapter? = chapters.firstOrNull { it.id == chapterId }
 
@@ -68,4 +73,19 @@ data class LoadedCurriculum(
 
   fun teachCasesForChapter(chapterId: String): List<TeachDetectiveCase> =
     teachDetectiveCases.filter { it.chapterId == chapterId }
+
+  fun exercisesForChapter(chapterId: String): List<PracticeQuestion> =
+    practiceQuestions.filter {
+      it.chapterId == chapterId && it.kind == PracticeKind.LESSON_EXERCISE
+    }
+
+  fun exercisesForTopic(topicId: String): List<PracticeQuestion> =
+    practiceQuestions.filter {
+      it.topicId == topicId && it.kind == PracticeKind.LESSON_EXERCISE
+    }
+
+  fun examQuestionsForChapter(chapterId: String): List<PracticeQuestion> =
+    practiceQuestions.filter {
+      it.chapterId == chapterId && it.kind == PracticeKind.CHAPTER_EXAM
+    }
 }

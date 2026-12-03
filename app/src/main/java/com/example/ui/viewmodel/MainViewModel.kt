@@ -3,16 +3,24 @@ package com.example.ui.viewmodel
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.data.content.EscapeRoomCatalog
 import com.example.data.content.LoadedCurriculum
 import com.example.data.export.MentalProfilePdfExporter
 import com.example.data.repository.CrimeSubmissionOutcome
 import com.example.data.repository.LearningRepository
 import com.example.data.repository.TeachSubmissionOutcome
+import com.example.domain.model.AppColorTheme
+import com.example.domain.model.AppearanceSettings
 import com.example.domain.model.AttemptRecord
 import com.example.domain.model.CaseRoomItem
 import com.example.domain.model.CaseRoomStatus
 import com.example.domain.model.ConfidenceLevel
 import com.example.domain.model.CrimeSceneCase
+import com.example.domain.model.EscapeClue
+import com.example.domain.model.EscapePuzzleSubmissionOutcome
+import com.example.domain.model.EscapeRoomDefinition
+import com.example.domain.model.EscapeRoomProgress
+import com.example.domain.model.FontScaleLevel
 import com.example.domain.model.LearningBadge
 import com.example.domain.model.MentalProfileSummary
 import com.example.domain.model.PrerequisiteNode
@@ -44,12 +52,17 @@ data class MainUiState(
   val approvedMisconceptionOverrides: Set<String> = emptySet(),
   val studentProfile: StudentProfile? = null,
   val badges: List<LearningBadge> = emptyList(),
-  val themePreference: ThemePreference = ThemePreference.SYSTEM,
+  val appearanceSettings: AppearanceSettings = AppearanceSettings(),
+  val themePreference: ThemePreference = appearanceSettings.themePreference,
+  val colorTheme: AppColorTheme = appearanceSettings.colorTheme,
+  val fontScaleLevel: FontScaleLevel = appearanceSettings.fontScaleLevel,
   val devShowDraftMisconceptions: Boolean = false,
   val lastActiveCaseId: String? = null,
   val probabilisticMisconceptions: List<ProbabilisticMisconceptionSignal> = emptyList(),
   val confidenceCalibrationNotes: List<String> = emptyList(),
   val dueSm2Reviews: List<Sm2ReviewState> = emptyList(),
+  val escapeRooms: List<EscapeRoomDefinition> = EscapeRoomCatalog.allRooms,
+  val escapeRoomProgressById: Map<String, EscapeRoomProgress> = emptyMap(),
 ) {
   val caseRoomById: Map<String, CaseRoomItem>
     get() = caseRoomItems.associateBy { it.caseId }
@@ -134,7 +147,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     val approvedOverrides: Set<String>,
     val profile: StudentProfile,
     val badges: List<LearningBadge>,
-    val themePreference: ThemePreference,
+    val appearanceSettings: AppearanceSettings,
   )
 
   private val coreFlow: Flow<CoreBundle> =
@@ -154,9 +167,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
       repository.approvedMisconceptionOverrides,
       repository.studentProfile,
       repository.badges,
-      repository.themePreference,
-    ) { convinced, overrides, prof, badges, theme ->
-      SecondaryBundle(convinced, overrides, prof, badges, theme)
+      repository.appearanceSettings,
+    ) { convinced, overrides, prof, badges, appearance ->
+      SecondaryBundle(convinced, overrides, prof, badges, appearance)
     }
 
   val uiState: StateFlow<MainUiState> =
@@ -165,7 +178,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
       secondaryFlow,
       repository.devShowDraftMisconceptions,
       repository.lastActiveCaseId,
-    ) { core, sec, showDrafts, lastCaseId ->
+      repository.escapeRoomProgressById,
+    ) { core, sec, showDrafts, lastCaseId, escapeProgress ->
       val now = System.currentTimeMillis()
       val catalog = core.curriculum?.misconceptionCatalog.orEmpty()
       val signals =
@@ -189,12 +203,17 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         approvedMisconceptionOverrides = sec.approvedOverrides,
         studentProfile = sec.profile,
         badges = sec.badges,
-        themePreference = sec.themePreference,
+        appearanceSettings = sec.appearanceSettings,
+        themePreference = sec.appearanceSettings.themePreference,
+        colorTheme = sec.appearanceSettings.colorTheme,
+        fontScaleLevel = sec.appearanceSettings.fontScaleLevel,
         devShowDraftMisconceptions = showDrafts,
         lastActiveCaseId = lastCaseId,
         probabilisticMisconceptions = signals,
         confidenceCalibrationNotes = calibration,
         dueSm2Reviews = dueReviews,
+        escapeRooms = EscapeRoomCatalog.allRooms,
+        escapeRoomProgressById = escapeProgress,
       )
     }
       .stateIn(
@@ -267,6 +286,18 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     viewModelScope.launch { repository.setThemePreference(pref) }
   }
 
+  fun setColorTheme(theme: AppColorTheme) {
+    viewModelScope.launch { repository.setColorTheme(theme) }
+  }
+
+  fun setFontScaleLevel(level: FontScaleLevel) {
+    viewModelScope.launch { repository.setFontScaleLevel(level) }
+  }
+
+  fun resetAppearanceDefaults() {
+    viewModelScope.launch { repository.resetAppearanceDefaults() }
+  }
+
   fun setDevShowDraftMisconceptions(enabled: Boolean) {
     viewModelScope.launch { repository.setDevShowDraftMisconceptions(enabled) }
   }
@@ -277,5 +308,48 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
   fun markLastActiveCase(caseId: String?) {
     viewModelScope.launch { repository.markLastActiveCase(caseId) }
+  }
+
+  suspend fun enterEscapeRoom(room: EscapeRoomDefinition): EscapeRoomProgress =
+    repository.ensureEscapeRoomStarted(room)
+
+  suspend fun moveToEscapeZone(room: EscapeRoomDefinition, zoneId: String): EscapeRoomProgress =
+    repository.moveToEscapeZone(room, zoneId)
+
+  suspend fun inspectEscapeObject(
+    room: EscapeRoomDefinition,
+    objectId: String,
+  ): Pair<EscapeRoomProgress, EscapeClue?> =
+    repository.inspectEscapeObject(room, objectId)
+
+  suspend fun requestEscapeHint(
+    room: EscapeRoomDefinition,
+    puzzleId: String,
+  ): Pair<EscapeRoomProgress, String?> =
+    repository.requestEscapeHint(room, puzzleId)
+
+  suspend fun submitEscapePuzzle(
+    room: EscapeRoomDefinition,
+    puzzleId: String,
+    selectedOptionIds: Set<String> = emptySet(),
+    numericInputText: String = "",
+    selectedOrderedIds: List<String> = emptyList(),
+    selectedBlankAnswers: Map<String, String> = emptyMap(),
+  ): EscapePuzzleSubmissionOutcome? =
+    repository.submitEscapePuzzleAnswer(
+      room = room,
+      puzzleId = puzzleId,
+      selectedOptionIds = selectedOptionIds,
+      numericInputText = numericInputText,
+      selectedOrderedIds = selectedOrderedIds,
+      selectedBlankAnswers = selectedBlankAnswers,
+    )
+
+  fun tickEscapeRoomTime(room: EscapeRoomDefinition, deltaMs: Long) {
+    viewModelScope.launch { repository.addEscapeRoomElapsedTime(room, deltaMs) }
+  }
+
+  fun resetEscapeRoom(room: EscapeRoomDefinition) {
+    viewModelScope.launch { repository.resetEscapeRoom(room) }
   }
 }

@@ -35,6 +35,7 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
@@ -46,11 +47,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.data.repository.TeachSubmissionOutcome
 import com.example.domain.model.DetectiveMood
 import com.example.ui.components.DetectivePromptCard
-import com.example.ui.theme.StatusSuccess
+import com.example.ui.theme.AppTheme
 import com.example.ui.viewmodel.MainUiState
 import com.example.ui.viewmodel.MainViewModel
 import kotlinx.coroutines.launch
@@ -132,12 +134,12 @@ fun TeachDetectiveListScreen(
                   Icon(
                     Icons.Rounded.CheckCircle,
                     contentDescription = "قانع شده",
-                    tint = StatusSuccess,
+                    tint = AppTheme.semanticColors.success,
                   )
                   Text(
                     text = "قانع شد",
                     style = MaterialTheme.typography.labelMedium,
-                    color = StatusSuccess,
+                    color = AppTheme.semanticColors.success,
                     fontWeight = FontWeight.Bold,
                   )
                 }
@@ -210,11 +212,19 @@ fun TeachDetectiveDetailScreen(
 
   Column(modifier = Modifier.fillMaxSize()) {
     TopAppBar(
+      colors =
+        TopAppBarDefaults.topAppBarColors(
+          containerColor = MaterialTheme.colorScheme.surface,
+          titleContentColor = MaterialTheme.colorScheme.onSurface,
+          navigationIconContentColor = MaterialTheme.colorScheme.onSurface,
+        ),
       title = {
         Text(
           text = teachCase.title,
           style = MaterialTheme.typography.titleMedium,
           fontWeight = FontWeight.Bold,
+          maxLines = 1,
+          overflow = TextOverflow.Ellipsis,
         )
       },
       navigationIcon = {
@@ -378,13 +388,13 @@ fun TeachDetectiveDetailScreen(
               colors =
                 CardDefaults.cardColors(
                   containerColor =
-                    if (eval.isConvinced) StatusSuccess.copy(alpha = 0.1f)
+                    if (eval.isConvinced) AppTheme.semanticColors.successContainer
                     else MaterialTheme.colorScheme.surfaceVariant,
                 ),
               border =
                 BorderStroke(
                   1.dp,
-                  if (eval.isConvinced) StatusSuccess else MaterialTheme.colorScheme.outline,
+                  if (eval.isConvinced) AppTheme.semanticColors.success else MaterialTheme.colorScheme.outline,
                 ),
             ) {
               Column(
@@ -413,7 +423,7 @@ fun TeachDetectiveDetailScreen(
                     text = "+${res.earnedXp} امتیاز برای اصلاح باور کارآگاه!",
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.Bold,
-                    color = StatusSuccess,
+                    color = AppTheme.semanticColors.success,
                   )
                 }
               }

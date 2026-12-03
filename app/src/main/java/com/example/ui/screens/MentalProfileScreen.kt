@@ -19,12 +19,12 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.MilitaryTech
+import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.PictureAsPdf
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -48,7 +48,7 @@ import com.example.domain.model.DetectiveMood
 import com.example.domain.model.TeacherReviewStatus
 import com.example.domain.model.ThemePreference
 import com.example.ui.components.DetectivePromptCard
-import com.example.ui.theme.StatusSuccess
+import com.example.ui.theme.AppTheme
 import com.example.ui.viewmodel.MainUiState
 import com.example.ui.viewmodel.MainViewModel
 import kotlinx.coroutines.launch
@@ -57,6 +57,7 @@ import kotlinx.coroutines.launch
 fun MentalProfileScreen(
   uiState: MainUiState,
   viewModel: MainViewModel,
+  onOpenAppearanceSettings: () -> Unit,
 ) {
   if (uiState.isLoading || uiState.curriculum == null) {
     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -98,7 +99,7 @@ fun MentalProfileScreen(
 
   Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
     LazyColumn(
-      modifier = Modifier.widthIn(max = 720.dp).fillMaxSize(),
+      modifier = Modifier.widthIn(max = 720.dp).fillMaxSize().testTag("profile_list"),
       contentPadding = PaddingValues(16.dp),
       verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
@@ -273,7 +274,7 @@ fun MentalProfileScreen(
                 Icon(
                   Icons.Rounded.MilitaryTech,
                   contentDescription = null,
-                  tint = if (badge.isUnlocked) StatusSuccess else MaterialTheme.colorScheme.outline,
+                  tint = if (badge.isUnlocked) AppTheme.semanticColors.success else MaterialTheme.colorScheme.outline,
                 )
                 Column(modifier = Modifier.weight(1f)) {
                   Text(
@@ -330,22 +331,41 @@ fun MentalProfileScreen(
               }
             }
 
-            Text(
-              text = "ظاهر برنامه",
-              style = MaterialTheme.typography.labelLarge,
-              fontWeight = FontWeight.SemiBold,
-            )
-            Row(
-              modifier = Modifier.fillMaxWidth(),
-              horizontalArrangement = Arrangement.spacedBy(8.dp),
+            Surface(
+              shape = RoundedCornerShape(14.dp),
+              color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
             ) {
-              ThemePreference.entries.forEach { pref ->
-                FilterChip(
-                  selected = uiState.themePreference == pref,
-                  onClick = { viewModel.setThemePreference(pref) },
-                  label = { Text(pref.labelFa) },
-                  modifier = Modifier.weight(1f).testTag("theme_${pref.name}"),
+              Column(
+                modifier = Modifier.fillMaxWidth().padding(12.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+              ) {
+                val modeText =
+                  when (uiState.themePreference) {
+                    ThemePreference.LIGHT -> "روشن"
+                    ThemePreference.DARK -> "تاریک"
+                    ThemePreference.SYSTEM -> "هماهنگ با سیستم"
+                  }
+                Text(
+                  text = "شخصی‌سازی ظاهر برنامه",
+                  style = MaterialTheme.typography.labelLarge,
+                  fontWeight = FontWeight.Bold,
                 )
+                Text(
+                  text = "تم: ${uiState.colorTheme.titleFa} • نمایش: $modeText • فونت: ${uiState.fontScaleLevel.labelFa}",
+                  style = MaterialTheme.typography.bodySmall,
+                  color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Button(
+                  onClick = onOpenAppearanceSettings,
+                  modifier =
+                    Modifier.fillMaxWidth()
+                      .heightIn(min = 48.dp)
+                      .testTag("profile_open_appearance_button"),
+                ) {
+                  Icon(Icons.Rounded.Palette, contentDescription = null)
+                  Spacer(Modifier.widthIn(min = 8.dp))
+                  Text("شخصی‌سازی تم رنگی، تاریک/روشن و فونت")
+                }
               }
             }
 
@@ -401,7 +421,7 @@ fun MentalProfileScreen(
                         else "وضعیت: پیش‌نویس (DRAFT)",
                       style = MaterialTheme.typography.labelSmall,
                       color =
-                        if (isApprovedNow) StatusSuccess
+                        if (isApprovedNow) AppTheme.semanticColors.success
                         else MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                   }

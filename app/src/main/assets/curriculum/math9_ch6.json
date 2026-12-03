@@ -1,38 +1,60 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "chapter": {
     "id": "math9_ch6",
     "subjectId": "math_9",
     "officialNumber": 6,
     "title": "فصل ۶: خط و معادله‌های خطی",
-    "description": "معادله خط، شیب خط و عرض از مبدأ، دستگاه معادله‌های خطی",
+    "description": "معادله خط و خطوط خاص، شیب و عرض از مبدأ و خط‌های موازی، حل دستگاه با روش ترسیمی، جایگذاری، حذفی و مسائل کاربردی",
     "targetCaseCount": 15,
+    "officialLessonsCount": 4,
+    "hasVisualDiagrams": true,
     "topics": [
       {
         "id": "math9_ch6_t1",
         "chapterId": "math9_ch6",
-        "title": "معادله خط، شیب و عرض از مبدأ",
-        "summary": "شکل استاندارد y = mx + b، فرمول شیب بین دو نقطه، تقاطع با محورها و شرط موازی بودن دو خط",
+        "officialLessonNumber": 1,
+        "title": "درس ۱: معادله خط، نقطه‌یابی و خطوط خاص",
+        "summary": "شکل استاندارد y = mx + b، بررسی عضویت نقطه (x, y) روی خط، یافتن تقاطع با محورها و معادله خطوط افقی و عمودی",
         "objectives": [
           "مرتب‌سازی معادله خط به صورت y = mx + b پیش از خواندن شیب (m) و عرض از مبدأ (b)",
-          "محاسبه صحیح شیب خط از روی دو نقطه با فرمول (y₂ − y₁) / (x₂ − x₁)",
-          "تشخیص تقاطع با محور طول‌ها (y = 0) و محور عرض‌ها (x = 0)"
+          "تشخیص تقاطع با محور طول‌ها (y = 0) و محور عرض‌ها (x = 0) و رسم خط روی مختصات",
+          "تفکیک خطوط افقی (y = c با شیب صفر) از خطوط عمودی (x = c با شیب تعریف‌نشده)"
         ],
         "lessonSections": [
           {
-            "heading": "۱. شکل استاندارد معادله خط",
-            "body": "تنها زمانی می‌توان ضریب x را به عنوان شیب (m) و عدد ثابت را به عنوان عرض از مبدأ (b) خواند که y با ضریب ۱ در یک سمت تنها باشد (y = mx + b).",
-            "keyFormula": "y = mx + b   |   m = شیب خط   |   b = عرض از مبدأ (در x = 0)"
+            "heading": "۱. شکل استاندارد و بررسی نقطه روی خط",
+            "body": "تنها زمانی می‌توان ضریب x را به عنوان شیب (m) و عدد ثابت را به عنوان عرض از مبدأ (b) خواند که y با ضریب ۱ در یک سمت تنها باشد (y = mx + b). برای بررسی قرار داشتن نقطه (x₀, y₀) روی خط، عدد اول را جای x و عدد دوم را جای y می‌گذاریم.",
+            "keyFormula": "y = mx + b   |   در (x, y): مؤلفه اول x و مؤلفه دوم y است"
           },
           {
-            "heading": "۲. شیب خط گذرنده از دو نقطه",
-            "body": "شیب نسبت تغییرات عمودی (Δy) به تغییرات افقی (Δx) است. دقت کنید همیشه تفاضل yها در صورت و تفاضل xها در مخرج قرار بگیرد و ترتیب نقاط در صورت و مخرج یکسان باشد.",
-            "keyFormula": "m = (y₂ − y₁) / (x₂ − x₁)"
+            "heading": "۲. خطوط افقی و عمودی و محور مختصات",
+            "body": "خط افقی موازی محور x است و معادله آن به شکل y = c است (شیب صفر). خط عمودی موازی محور y است و معادله آن به شکل x = c است (شیب تعریف‌نشده). محل برخورد خط با محور yها در x = 0 و با محور xها در y = 0 به دست می‌آید.",
+            "keyFormula": "خط افقی: y = c (m = 0)   |   خط عمودی: x = c (شیب تعریف‌نشده)",
+            "diagram": {
+              "id": "diag_ch6_special_lines",
+              "type": "COORDINATE_LINE_GRAPH",
+              "title": "خط افقی y = 2 و خط عمودی x = -3",
+              "caption": "محل تقاطع خط افقی y = 2 و عمودی x = -3 نقطه (-3, 2) است.",
+              "coordinateSpec": {
+                "xMin": -5,
+                "xMax": 5,
+                "yMin": -4,
+                "yMax": 5,
+                "lines": [
+                  { "label": "y = 2 (افقی)", "slope": 0.0, "yIntercept": 2.0, "colorRole": "PRIMARY" },
+                  { "label": "x = -3 (عمودی)", "verticalX": -3.0, "colorRole": "SECONDARY" }
+                ],
+                "points": [
+                  { "x": -3.0, "y": 2.0, "label": "(-3, 2)" }
+                ]
+              }
+            }
           }
         ],
         "keyPoints": [
-          "دو خط غیرعمودی موازی هستند اگر و فقط اگر شیب‌هایشان برابر باشد (m₁ = m₂).",
-          "در نقطه (x, y)، عدد اول همیشه x (طول) و عدد دوم y (عرض) است."
+          "خطی که عرض از مبدأ آن صفر است (y = mx) حتماً از مبدأ مختصات (0, 0) می‌گذرد.",
+          "در نقطه (x, y)، عدد اول همیشه x (طول) و عدد دوم y (عرض) است؛ جابه‌جایی آن‌ها بسیار رایج است!"
         ],
         "workedExamples": [
           {
@@ -48,6 +70,86 @@
             "commonTrap": "خواندن عدد ۶ به عنوان شیب بدون تقسیم کردن معادله بر ضریب y."
           },
           {
+            "id": "ex_ch6_4",
+            "title": "تقاطع خط با محورها و رسم نمودار",
+            "problem": "نقاط تقاطع خط 2x + 3y = 6 با محورهای مختصات را بیابید.",
+            "steps": [
+              "تقاطع با محور عرض‌ها (x = 0): 2(0) + 3y = 6 → y = 2 ← نقطه (0, 2).",
+              "تقاطع با محور طول‌ها (y = 0): 2x + 3(0) = 6 → x = 3 ← نقطه (3, 0).",
+              "خط راست از دو نقطه (0, 2) و (3, 0) عبور می‌کند."
+            ],
+            "finalAnswer": "(0, 2) و (3, 0)",
+            "commonTrap": "گذاشتن x = 0 برای یافتن طول از مبدأ و برعکس.",
+            "diagram": {
+              "id": "diag_ex_ch6_4",
+              "type": "COORDINATE_LINE_GRAPH",
+              "title": "رسم خط 2x + 3y = 6 با تقاطع محورها",
+              "coordinateSpec": {
+                "xMin": -2,
+                "xMax": 5,
+                "yMin": -2,
+                "yMax": 4,
+                "lines": [
+                  { "label": "y = (-2/3)x + 2", "slope": -0.6667, "yIntercept": 2.0, "colorRole": "PRIMARY" }
+                ],
+                "points": [
+                  { "x": 0.0, "y": 2.0, "label": "(0, 2)" },
+                  { "x": 3.0, "y": 0.0, "label": "(3, 0)" }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "math9_ch6_t3",
+        "chapterId": "math9_ch6",
+        "officialLessonNumber": 2,
+        "title": "درس ۲: شیب خط، نوشتن معادله خط و خطوط موازی",
+        "summary": "فرمول شیب بین دو نقطه، علامت شیب (صعودی/نزولی)، نوشتن معادله خط و شرط موازی بودن دو خط غیرعمودی",
+        "objectives": [
+          "محاسبه صحیح شیب خط از روی دو نقطه با فرمول (y₂ − y₁) / (x₂ − x₁)",
+          "نوشتن معادله خط با داشتن شیب و یک نقطه یا داشتن دو نقطه",
+          "تشخیص و ساخت معادله خط‌های موازی با استفاده از شرط تساوی شیب‌ها (m₁ = m₂)"
+        ],
+        "lessonSections": [
+          {
+            "heading": "۱. شیب خط گذرنده از دو نقطه",
+            "body": "شیب نسبت تغییرات عمودی (Δy) به تغییرات افقی (Δx) است. تفاضل yها در صورت و تفاضل xها در مخرج قرار می‌گیرد و ترتیب نقاط باید یکسان باشد. شیب مثبت خط صعودی و شیب منفی خط نزولی را نشان می‌دهد.",
+            "keyFormula": "m = (y₂ − y₁) / (x₂ − x₁)"
+          },
+          {
+            "heading": "۲. خطوط موازی و تساوی شیب‌ها",
+            "body": "دو خط غیرعمودی موازی هستند اگر و فقط اگر شیب‌هایشان برابر باشد (m₁ = m₂) و عرض از مبدأهای متفاوتی داشته باشند (b₁ ≠ b₂). اگر b₁ = b₂ هم باشد دو خط بر هم منطبق‌اند.",
+            "keyFormula": "L₁ ∥ L₂  ⇔  m₁ = m₂  (و b₁ ≠ b₂)",
+            "diagram": {
+              "id": "diag_ch6_parallel",
+              "type": "COORDINATE_LINE_GRAPH",
+              "title": "دو خط موازی با شیب برابر m = 2",
+              "caption": "خطوط y = 2x + 1 و y = 2x − 3 شیب برابر دارند و هرگز همدیگر را قطع نمی‌کنند.",
+              "coordinateSpec": {
+                "xMin": -4,
+                "xMax": 4,
+                "yMin": -5,
+                "yMax": 5,
+                "lines": [
+                  { "label": "y = 2x + 1", "slope": 2.0, "yIntercept": 1.0, "colorRole": "PRIMARY" },
+                  { "label": "y = 2x − 3", "slope": 2.0, "yIntercept": -3.0, "colorRole": "SECONDARY" }
+                ],
+                "points": [
+                  { "x": 0.0, "y": 1.0, "label": "(0, 1)" },
+                  { "x": 0.0, "y": -3.0, "label": "(0, -3)" }
+                ]
+              }
+            }
+          }
+        ],
+        "keyPoints": [
+          "وقتی سه نقطه روی یک خط راست باشند، شیب بین جفت‌های اول و دوم برابر شیب بین جفت دوم و سوم است.",
+          "برای نوشتن معادله خط موازی با خط داده‌شده، ابتدا معادله خط اول را به فرم استاندارد y = mx + b ببرید تا m واقعی پیدا شود."
+        ],
+        "workedExamples": [
+          {
             "id": "ex_ch6_2",
             "title": "نوشتن معادله خط گذرنده از دو نقطه",
             "problem": "معادله خط گذرنده از دو نقطه (1, 2) و (3, 8) را بنویسید.",
@@ -58,33 +160,120 @@
             ],
             "finalAnswer": "y = 3x − 1",
             "commonTrap": "نوشتن (3−1)/(8−2) در محاسبه شیب و جابه‌جا کردن طول و عرض."
+          },
+          {
+            "id": "ex_ch6_5",
+            "title": "یافتن معادله خط موازی گذرنده از یک نقطه",
+            "problem": "معادله خطی را بنویسید که از نقطه (2, 5) بگذرد و با خط 4x − 2y = 6 موازی باشد.",
+            "steps": [
+              "ابتدا خط معلوم را استاندارد می‌کنیم: -2y = -4x + 6 → y = 2x − 3، پس شیب m = 2 است.",
+              "چون خط جدید موازی آن است، شیب آن نیز m = 2 و معادله‌اش به صورت y = 2x + b است.",
+              "نقطه (2, 5) را جایگذاری می‌کنیم: 5 = 2(2) + b → b = 1، پس معادله y = 2x + 1 است."
+            ],
+            "finalAnswer": "y = 2x + 1",
+            "commonTrap": "گرفتن ضریب x یعنی ۴ به عنوان شیب بدون تقسیم کردن معادله بر -2."
+          }
+        ]
+      },
+      {
+        "id": "math9_ch6_t4",
+        "chapterId": "math9_ch6",
+        "officialLessonNumber": 3,
+        "title": "درس ۳: دستگاه معادله‌های خطی — روش ترسیمی و جایگذاری",
+        "summary": "مفهوم هندسی جواب دستگاه به عنوان نقطه تقاطع، بررسی تعداد جواب‌های دستگاه (یکتا، بی‌نهایت، بدون جواب) و روش جایگذاری",
+        "objectives": [
+          "تفسیر هندسی جواب دستگاه معادله خطی به عنوان نقطه برخورد دو خط",
+          "تشخیص دستگاه‌های متقاطع (یک جواب)، موازی (بدون جواب) و منطبق (بی‌نهایت جواب)",
+          "اجرای روش جایگذاری با رعایت پرانتز برای جلوگیری از خطای علامت"
+        ],
+        "lessonSections": [
+          {
+            "heading": "۱. روش ترسیمی و حالات مختلف دو خط",
+            "body": "جواب یک دستگاه دو معادله و دو مجهول، مختصات نقطه‌ای است که هم‌زمان روی هر دو خط قرار دارد (نقطه تقاطع). اگر دو خط شیب متفاوت داشته باشند (m₁ ≠ m₂) یک نقطه تقاطع دارند؛ اگر شیب برابر و عرض از مبدأ متفاوت داشته باشند موازی و بدون جواب‌اند؛ و اگر شیب و عرض از مبدأ هر دو برابر باشند منطبق و دارای بی‌نهایت جواب‌اند.",
+            "keyFormula": "m₁ ≠ m₂ ← یک جواب   |   m₁ = m₂, b₁ ≠ b₂ ← بدون جواب   |   m₁ = m₂, b₁ = b₂ ← بی‌نهایت جواب",
+            "diagram": {
+              "id": "diag_ch6_system_intersect",
+              "type": "COORDINATE_LINE_GRAPH",
+              "title": "تقاطع دو خط دستگاه در نقطه (2, 3)",
+              "caption": "دو خط y = 2x − 1 و y = -x + 5 در نقطه P(2, 3) یکدیگر را قطع می‌کنند.",
+              "coordinateSpec": {
+                "xMin": -2,
+                "xMax": 6,
+                "yMin": -3,
+                "yMax": 6,
+                "lines": [
+                  { "label": "y = 2x − 1", "slope": 2.0, "yIntercept": -1.0, "colorRole": "PRIMARY" },
+                  { "label": "y = -x + 5", "slope": -1.0, "yIntercept": 5.0, "colorRole": "SECONDARY" }
+                ],
+                "points": [
+                  { "x": 2.0, "y": 3.0, "label": "P(2, 3)" }
+                ]
+              }
+            }
+          },
+          {
+            "heading": "۲. روش جایگذاری با رعایت پرانتز",
+            "body": "در روش جایگذاری، از یک معادله یک مجهول (مثل y یا x) را بر حسب دیگری تنها می‌کنیم و در معادله دوم قرار می‌دهیم. هنگام جایگذاری حتماً عبارت را داخل پرانتز بگذارید تا ضریب یا علامت منفی پشت آن بر تمام جملات اثر کند.",
+            "keyFormula": "جایگذاری همیشه داخل پرانتز:  3x − (2x + 3) = 1"
+          }
+        ],
+        "keyPoints": [
+          "اگر بعد از حذف متغیر در حل دستگاه به تساوی غلط (مثل 0 = 3) رسیدید، دستگاه بدون جواب است؛ و اگر به تساوی همیشه‌درست (مثل 0 = 0) رسیدید، بی‌نهایت جواب دارد.",
+          "جواب دستگاه باید در «هر دو» معادله صدق کند، نه فقط در یکی از آن‌ها."
+        ],
+        "workedExamples": [
+          {
+            "id": "ex_ch6_6",
+            "title": "حل دستگاه به روش جایگذاری و تفسیر نموداری",
+            "problem": "دستگاه { y = 2x − 1 ; 3x − y = 3 } را حل کنید.",
+            "steps": [
+              "عبارت y = 2x − 1 را با پرانتز در معادله دوم می‌گذاریم: 3x − (2x − 1) = 3.",
+              "منفی پشت پرانتز اعمال می‌شود: 3x − 2x + 1 = 3 → x + 1 = 3 → x = 2.",
+              "در معادله اول جایگذاری می‌کنیم: y = 2(2) − 1 = 3. نقطه تقاطع (2, 3) است."
+            ],
+            "finalAnswer": "(2, 3)",
+            "commonTrap": "باز نکردن علامت -1 پشت پرانتز و نوشتن 3x − 2x − 1 = 3."
+          },
+          {
+            "id": "ex_ch6_7",
+            "title": "تشخیص دستگاه بدون جواب بدون حل طولانی",
+            "problem": "دستگاه { 2x − y = 4 ; 4x − 2y = 5 } چند جواب دارد؟",
+            "steps": [
+              "هر دو را به فرم استاندارد می‌بریم: خط اول y = 2x − 4 (m₁ = 2, b₁ = -4).",
+              "خط دوم: -2y = -4x + 5 → y = 2x − 2.5 (m₂ = 2, b₂ = -2.5).",
+              "چون m₁ = m₂ = 2 و b₁ ≠ b₂ است، دو خط موازی و متمایزند؛ پس دستگاه هیچ جوابی ندارد."
+            ],
+            "finalAnswer": "بدون جواب (دو خط موازی)",
+            "commonTrap": "چون نسبت ضرایب x و y مساوی ۱ به ۲ است، بدون چک کردن عدد ثابت نتیجه بگیرند دو خط منطبق‌اند!"
           }
         ]
       },
       {
         "id": "math9_ch6_t2",
         "chapterId": "math9_ch6",
-        "title": "دستگاه معادله‌های خطی",
-        "summary": "حل دستگاه دو معادله و دو مجهول به روش حذفی و جایگذاری و بررسی صحت جواب در هر دو معادله",
+        "officialLessonNumber": 4,
+        "title": "درس ۴: حل دستگاه به روش حذفی و مسائل کاربردی",
+        "summary": "تراز کردن ضرایب با ضرب کل معادله در عدد مناسب، روش جمع و تفریق معادله‌ها و مدل‌سازی مسائل کلامی با دستگاه",
         "objectives": [
           "ضرب تمام جملات یک معادله (از جمله عدد سمت راست) در روش حذفی",
-          "استفاده صحیح از پرانتز هنگام جایگذاری عبارت در روش جایگذاری",
-          "کنترل جواب نهایی (x, y) در هر دو معادله دستگاه"
+          "انتخاب هوشمندانه بین روش حذفی و جایگذاری برای ساده‌ترین محاسبه",
+          "مدل‌سازی مسائل کلامی (تعداد، قیمت، سن، هندسه) با تعریف دو متغیر و دو معادله"
         ],
         "lessonSections": [
           {
             "heading": "۱. روش حذفی و تعادل تساوی",
-            "body": "وقتی در روش حذفی یک معادله را در عددی ضرب می‌کنیم، باید تک‌تک جملات سمت چپ و سمت راست را در آن عدد ضرب کنیم تا تساوی برقرار بماند.",
+            "body": "وقتی در روش حذفی یک معادله را در عددی ضرب می‌کنیم، باید تک‌تک جملات سمت چپ و عدد ثابت سمت راست را در آن عدد ضرب کنیم تا تساوی برقرار بماند. هدف این است که ضریب یکی از مجهول‌ها در دو معادله قرینه یا مساوی شود.",
             "keyFormula": "ax + by = c  ×k  →  (ka)x + (kb)y = kc"
           },
           {
-            "heading": "۲. روش جایگذاری",
-            "body": "هنگام جایگذاری مقدار یک متغیر در معادله دیگر (به‌خصوص وقتی ضریب منفی پشت آن باشد)، حتماً عبارت را داخل پرانتز بگذارید.",
-            "keyFormula": "جواب دستگاه باید هم‌زمان در هر دو معادله صدق کند."
+            "heading": "۲. حل مسائل کلامی با دستگاه معادله",
+            "body": "در مسائل کلامی دو مجهولی: ۱) دو متغیر x و y را دقیق نام‌گذاری کنید، ۲) دو جمله خبری مسئله را به دو معادله تبدیل کنید، ۳) دستگاه را با روش حذفی یا جایگذاری حل کرده و ۴) هر دو شرط را با متن مسئله امتحان کنید.",
+            "keyFormula": "نام‌گذاری متغیرها ← تشکیل دو معادله ← حل دستگاه ← کنترل در متن"
           }
         ],
         "keyPoints": [
-          "اگر زوج (x, y) فقط در یک معادله صدق کند، جواب دستگاه نیست!"
+          "اگر زوج (x, y) فقط در یک معادله صدق کند، جواب دستگاه نیست!",
+          "اگر ضریب یکی از مجهول‌ها ۱ یا -1 است روش جایگذاری، و اگر ضرایب متقارن یا قابل هم‌ضریب شدن باشند روش حذفی سریع‌تر است."
         ],
         "workedExamples": [
           {
@@ -98,6 +287,19 @@
             ],
             "finalAnswer": "(3, 1)",
             "commonTrap": "فراموش کردن ضرب عدد ۵ در ۲ و نوشتن 2x + 4y = 5."
+          },
+          {
+            "id": "ex_ch6_8",
+            "title": "مسئله کلامی با دستگاه معادله",
+            "problem": "در یک مزرعه مجموع تعداد مرغ و گوسفند ۱۸ و مجموع پاهای آن‌ها ۵۰ است. چند گوسفند در مزرعه است؟",
+            "steps": [
+              "تعداد مرغ را x (۲ پا) و گوسفند را y (۴ پا) می‌گذاریم.",
+              "معادله تعداد: x + y = 18  |  معادله پاها: 2x + 4y = 50.",
+              "معادله اول را در ۲ ضرب می‌کنیم: 2x + 2y = 36.",
+              "از معادله دوم کم می‌کنیم: (2x + 4y) − (2x + 2y) = 50 − 36 → 2y = 14 → y = 7 گوسفند (و ۱۱ مرغ)."
+            ],
+            "finalAnswer": "۷ گوسفند",
+            "commonTrap": "ضرب نکردن ۱۸ در ۲ هنگام هم‌ضریب کردن xها یا اشتباه گرفتن x و y در پاسخ نهایی."
           }
         ]
       }
@@ -649,7 +851,485 @@
           "correctOption": "هر دو"
         }
       ],
-      "convincedMessage": "کاملاً قانع شدم! با (4, 1) نشان دادی که صدق در یک معادله کافی نیست."
+      "convincedMessage": "کاملاً قانع شدم! با (4, 1) نشان دادی که صدق در یک معادله کافی نیست.",
+      "counterExampleHint": "زوجی انتخاب کن که جمعشان ۵ شود ولی تفاضلشان ۱ نباشد."
+    }
+  ],
+  "practiceExercises": [
+    {
+      "id": "prac_ch6_01",
+      "chapterId": "math9_ch6",
+      "topicId": "math9_ch6_t1",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "BASIC",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "اگر نقطه (2, k) روی خط 3x − y = 4 قرار داشته باشد، مقدار k کدام است؟",
+      "options": [
+        { "id": "o1", "text": "2", "isCorrect": true },
+        { "id": "o2", "text": "-2", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o3", "text": "10", "isCorrect": false, "misconceptionHintId": "mis_line_intercept_swap" },
+        { "id": "o4", "text": "1", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" }
+      ],
+      "finalAnswerSummary": "k = 2",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "جایگذاری مختصات نقطه در معادله", "mathematicalWork": "x = 2 , y = k  →  3(2) − k = 4", "explanation": "عدد اول زوج مرتب طول (x) و عدد دوم عرض (y) است." },
+        { "stepNumber": 2, "title": "حل برای k", "mathematicalWork": "6 − k = 4  →  k = 6 − 4 = 2", "explanation": "نقطه (2, 2) روی خط قرار دارد." }
+      ],
+      "commonPitfallNote": "اگر به اشتباه k را جای x و ۲ را جای y قرار دهید معادله غلط 3k − 2 = 4 و جواب اشتباه ایجاد می‌شود.",
+      "relatedMisconceptionId": "mis_line_intercept_swap",
+      "prerequisiteNodeId": "math9_ch6_t1"
+    },
+    {
+      "id": "prac_ch6_02",
+      "chapterId": "math9_ch6",
+      "topicId": "math9_ch6_t1",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "INTERMEDIATE",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "مساحت مثلثی که خط 3x + 4y = 12 با محورهای طول و عرض مختصات می‌سازد چند واحد مربع است؟",
+      "diagram": {
+        "id": "diag_prac_ch6_02",
+        "type": "COORDINATE_LINE_GRAPH",
+        "title": "مثلث خط 3x + 4y = 12 با محورهای مختصات",
+        "coordinateSpec": {
+          "xMin": -1,
+          "xMax": 6,
+          "yMin": -1,
+          "yMax": 5,
+          "lines": [
+            { "label": "3x + 4y = 12", "slope": -0.75, "yIntercept": 3.0, "colorRole": "PRIMARY" }
+          ],
+          "points": [
+            { "x": 4.0, "y": 0.0, "label": "A(4, 0)" },
+            { "x": 0.0, "y": 3.0, "label": "B(0, 3)" }
+          ]
+        }
+      },
+      "options": [
+        { "id": "o1", "text": "6", "isCorrect": true },
+        { "id": "o2", "text": "12", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o3", "text": "7", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o4", "text": "24", "isCorrect": false, "misconceptionHintId": "mis_line_intercept_swap" }
+      ],
+      "finalAnswerSummary": "6 واحد مربع",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "یافتن محل برخورد با دو محور", "mathematicalWork": "x = 0 → 4y = 12 → y = 3   |   y = 0 → 3x = 12 → x = 4", "explanation": "خط محورهای مختصات را در نقاط (4, 0) و (0, 3) قطع می‌کند." },
+        { "stepNumber": 2, "title": "محاسبه مساحت مثلث قائم‌الزاویه", "mathematicalWork": "S = (قاعده × ارتفاع) / 2 = (4 × 3) / 2 = 6", "explanation": "محورهای x و y بر هم عمودند و دو ضلع قائمه به طول‌های ۴ و ۳ می‌سازند." }
+      ],
+      "commonPitfallNote": "فراموش کردن تقسیم بر ۲ در فرمول مساحت مثلث پاسخ غلط ۱۲ را می‌سازد.",
+      "relatedMisconceptionId": "mis_line_intercept_swap",
+      "prerequisiteNodeId": "math9_ch6_t1"
+    },
+    {
+      "id": "prac_ch6_03",
+      "chapterId": "math9_ch6",
+      "topicId": "math9_ch6_t1",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "ADVANCED",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "معادله خطی که از نقطه (4, -5) می‌گذرد و موازی محور طول‌ها (محور x) است کدام است؟",
+      "options": [
+        { "id": "o1", "text": "y = -5", "isCorrect": true },
+        { "id": "o2", "text": "x = 4", "isCorrect": false, "misconceptionHintId": "mis_line_intercept_swap" },
+        { "id": "o3", "text": "y = 4", "isCorrect": false, "misconceptionHintId": "mis_line_intercept_swap" },
+        { "id": "o4", "text": "y = 4x − 5", "isCorrect": false, "misconceptionHintId": "mis_line_slope_inverted" }
+      ],
+      "finalAnswerSummary": "y = -5",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "جهت خط موازی محور x", "mathematicalWork": "خط موازی محور x ← خط افقی ← شیب m = 0", "explanation": "روی یک خط افقی ارتفاع (y) همه نقاط ثابت می‌ماند." },
+        { "stepNumber": 2, "title": "تعیین مقدار ثابت y", "mathematicalWork": "چون از (4, -5) می‌گذرد ← y = -5", "explanation": "نقطه دارای عرض y = -5 است، پس معادله خط افقی y = -5 می‌باشد." }
+      ],
+      "commonPitfallNote": "خط x = 4 عمودی (موازی محور y) است نه موازی محور x؛ بسیاری افقی و عمودی را جابه‌جا می‌گیرند.",
+      "relatedMisconceptionId": "mis_line_intercept_swap",
+      "prerequisiteNodeId": "math9_ch6_t1"
+    },
+    {
+      "id": "prac_ch6_04",
+      "chapterId": "math9_ch6",
+      "topicId": "math9_ch6_t3",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "BASIC",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "شیب خط گذرنده از دو نقطه (-1, 4) و (3, -4) کدام است؟",
+      "options": [
+        { "id": "o1", "text": "-2", "isCorrect": true },
+        { "id": "o2", "text": "-1/2", "isCorrect": false, "misconceptionHintId": "mis_line_slope_inverted" },
+        { "id": "o3", "text": "2", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o4", "text": "-4", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" }
+      ],
+      "finalAnswerSummary": "-2",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "نوشتن فرمول شیب", "mathematicalWork": "m = (y₂ − y₁) / (x₂ − x₁) = (-4 − 4) / (3 − (-1))", "explanation": "تغییرات عرض در صورت و تغییرات طول در مخرج با ترتیب یکسان قرار می‌گیرند." },
+        { "stepNumber": 2, "title": "محاسبه علامت‌ها", "mathematicalWork": "m = -8 / 4 = -2", "explanation": "در مخرج 3 − (-1) = 4 می‌شود و حاصل شیب -2 (خط نزولی) است." }
+      ],
+      "commonPitfallNote": "در مخرج عبارت 3 − (-1) برابر ۴ است نه ۲؛ همچنین برعکس نوشتن کسر پاسخ غلط -1/2 را می‌دهد.",
+      "relatedMisconceptionId": "mis_line_slope_inverted",
+      "prerequisiteNodeId": "math9_ch6_t3"
+    },
+    {
+      "id": "prac_ch6_05",
+      "chapterId": "math9_ch6",
+      "topicId": "math9_ch6_t3",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "INTERMEDIATE",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "اگر دو خط 2y − kx = 6 و y + 3x = 5 با هم موازی باشند، مقدار k کدام است؟",
+      "options": [
+        { "id": "o1", "text": "-6", "isCorrect": true },
+        { "id": "o2", "text": "-3", "isCorrect": false, "misconceptionHintId": "mis_line_intercept_swap" },
+        { "id": "o3", "text": "6", "isCorrect": false, "misconceptionHintId": "mis_alg_minus_paren" },
+        { "id": "o4", "text": "-3/2", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" }
+      ],
+      "finalAnswerSummary": "k = -6",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "استاندارد کردن خط اول", "mathematicalWork": "2y = kx + 6  →  y = (k/2)x + 3   ⇒   m₁ = k/2", "explanation": "همه جملات را بر ۲ تقسیم می‌کنیم." },
+        { "stepNumber": 2, "title": "استاندارد کردن خط دوم و مساوی قرار دادن شیب‌ها", "mathematicalWork": "y = -3x + 5 ⇒ m₂ = -3  |  k/2 = -3 → k = -6", "explanation": "شرط موازی بودن تساوی دو شیب است (عرض از مبدأها ۳ و ۵ هم نابرابرند)." }
+      ],
+      "commonPitfallNote": "فراموش کردن انتقال 3x به سمت راست (گرفتن شیب دوم برابر +3) یا خواندن k بدون تقسیم بر ۲ از دام‌های رایج است.",
+      "relatedMisconceptionId": "mis_line_intercept_swap",
+      "prerequisiteNodeId": "math9_ch6_t3"
+    },
+    {
+      "id": "prac_ch6_06",
+      "chapterId": "math9_ch6",
+      "topicId": "math9_ch6_t3",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "ADVANCED",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "برای چه مقداری از a سه نقطه (1, 2) ، (3, 6) و (5, a) روی یک خط راست قرار می‌گیرند؟",
+      "options": [
+        { "id": "o1", "text": "10", "isCorrect": true },
+        { "id": "o2", "text": "8", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o3", "text": "7", "isCorrect": false, "misconceptionHintId": "mis_line_slope_inverted" },
+        { "id": "o4", "text": "12", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" }
+      ],
+      "finalAnswerSummary": "a = 10",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "محاسبه شیب خط از دو نقطه اول", "mathematicalWork": "m = (6 − 2) / (3 − 1) = 4 / 2 = 2", "explanation": "نقاط روی یک خط راست همگی شیب یکسانی می‌سازند." },
+        { "stepNumber": 2, "title": "تساوی شیب با نقطه سوم", "mathematicalWork": "(a − 6) / (5 − 3) = 2  →  (a − 6) / 2 = 2  →  a − 6 = 4  →  a = 10", "explanation": "با هر ۲ واحد افزایش x، مقدار y به اندازه ۴ واحد افزایش می‌یابد." }
+      ],
+      "commonPitfallNote": "برعکس نوشتن کسر شیب یا افزودن عدد ثابت ۲ به جای ۲×۲ = ۴ به عرض ۶ باعث خطا می‌شود.",
+      "relatedMisconceptionId": "mis_line_slope_inverted",
+      "prerequisiteNodeId": "math9_ch6_t3"
+    },
+    {
+      "id": "prac_ch6_07",
+      "chapterId": "math9_ch6",
+      "topicId": "math9_ch6_t4",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "BASIC",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "دستگاه معادله خطی { x + 2y = 6 ; 3x + 6y = 18 } چند جواب دارد؟",
+      "options": [
+        { "id": "o1", "text": "بی‌نهایت جواب (دو خط منطبق)", "isCorrect": true },
+        { "id": "o2", "text": "بدون جواب (دو خط موازی)", "isCorrect": false, "misconceptionHintId": "mis_line_intercept_swap" },
+        { "id": "o3", "text": "دقیقاً یک جواب", "isCorrect": false, "misconceptionHintId": "mis_sys_partial_elim" },
+        { "id": "o4", "text": "دو جواب", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" }
+      ],
+      "finalAnswerSummary": "بی‌نهایت جواب (منطبق)",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "مقایسه دو معادله", "mathematicalWork": "3 × (x + 2y = 6)  →  3x + 6y = 18", "explanation": "معادله دوم دقیقاً ۳ برابر تمام جملات معادله اول است." },
+        { "stepNumber": 2, "title": "تفسیر هندسی", "mathematicalWork": "هر دو خط برابر y = -0.5x + 3 هستند", "explanation": "چون شیب و عرض از مبدأ یکسان دارند، دو خط کاملاً بر هم منطبق‌اند و بی‌نهایت نقطه مشترک دارند." }
+      ],
+      "commonPitfallNote": "تشخیص تفاوت خط موازی متمایز (بدون جواب) با خط منطبق (بی‌نهایت جواب) نیازمند بررسی عدد ثابت سمت راست هم هست.",
+      "relatedMisconceptionId": "mis_sys_partial_elim",
+      "prerequisiteNodeId": "math9_ch6_t4"
+    },
+    {
+      "id": "prac_ch6_08",
+      "chapterId": "math9_ch6",
+      "topicId": "math9_ch6_t4",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "INTERMEDIATE",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "اگر (x, y) جواب دستگاه { y = 3x − 2 ; 5x − 2y = 1 } باشد، مقدار x + y کدام است؟",
+      "options": [
+        { "id": "o1", "text": "10", "isCorrect": true },
+        { "id": "o2", "text": "-10", "isCorrect": false, "misconceptionHintId": "mis_alg_minus_paren" },
+        { "id": "o3", "text": "4", "isCorrect": false, "misconceptionHintId": "mis_alg_minus_paren" },
+        { "id": "o4", "text": "6", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" }
+      ],
+      "finalAnswerSummary": "x + y = 10",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "جایگذاری با پرانتز در معادله دوم", "mathematicalWork": "5x − 2(3x − 2) = 1  →  5x − 6x + 4 = 1", "explanation": "ضریب -2 در هر دو جمله 3x و -2 ضرب می‌شود." },
+        { "stepNumber": 2, "title": "یافتن x و y", "mathematicalWork": "-x = -3 → x = 3   |   y = 3(3) − 2 = 7", "explanation": "در x = 3 و y = 7 داریم 5(3) − 2(7) = 1." },
+        { "stepNumber": 3, "title": "جمع پاسخ", "mathematicalWork": "x + y = 3 + 7 = 10", "explanation": "حواستان به سؤال نهایی (x + y) باشد." }
+      ],
+      "commonPitfallNote": "نگذاشتن پرانتز در -2(3x − 2) و نوشتن -6x − 4 پاسخ غلط می‌دهد.",
+      "relatedMisconceptionId": "mis_alg_minus_paren",
+      "prerequisiteNodeId": "math9_ch6_t4"
+    },
+    {
+      "id": "prac_ch6_09",
+      "chapterId": "math9_ch6",
+      "topicId": "math9_ch6_t4",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "ADVANCED",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "اگر دستگاه { ax − 3y = 6 ; 4x − 6y = 10 } هیچ جوابی نداشته باشد، مقدار a کدام است؟",
+      "options": [
+        { "id": "o1", "text": "2", "isCorrect": true },
+        { "id": "o2", "text": "4", "isCorrect": false, "misconceptionHintId": "mis_line_intercept_swap" },
+        { "id": "o3", "text": "-2", "isCorrect": false, "misconceptionHintId": "mis_alg_minus_paren" },
+        { "id": "o4", "text": "6", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" }
+      ],
+      "finalAnswerSummary": "a = 2",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "یافتن شیب دو خط", "mathematicalWork": "خط اول: y = (a/3)x − 2   |   خط دوم: y = (4/6)x − 10/6 = (2/3)x − 5/3", "explanation": "هر دو خط را به فرم y = mx + b تبدیل می‌کنیم." },
+        { "stepNumber": 2, "title": "اعمال شرط موازی بودن (بدون جواب)", "mathematicalWork": "a/3 = 2/3  →  a = 2   (و -2 ≠ -5/3)", "explanation": "شیب‌ها مساوی و عرض از مبدأها متفاوت‌اند، پس به ازای a = 2 دو خط موازی و بدون نقطه‌ی برخوردند." }
+      ],
+      "commonPitfallNote": "در دستگاه‌های بدون جواب باید علاوه بر تساوی شیب‌ها، نابرابری عرض از مبدأها را هم بررسی کرد.",
+      "relatedMisconceptionId": "mis_line_intercept_swap",
+      "prerequisiteNodeId": "math9_ch6_t4"
+    },
+    {
+      "id": "prac_ch6_10",
+      "chapterId": "math9_ch6",
+      "topicId": "math9_ch6_t2",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "BASIC",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "در دستگاه { 2x + y = 11 ; x − y = 4 } مقدار y کدام است؟",
+      "options": [
+        { "id": "o1", "text": "1", "isCorrect": true },
+        { "id": "o2", "text": "5", "isCorrect": false, "misconceptionHintId": "mis_line_intercept_swap" },
+        { "id": "o3", "text": "-1", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o4", "text": "3", "isCorrect": false, "misconceptionHintId": "mis_sys_partial_elim" }
+      ],
+      "finalAnswerSummary": "y = 1",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "حذف y با جمع مستقیم دو معادله", "mathematicalWork": "(2x + y) + (x − y) = 11 + 4  →  3x = 15  →  x = 5", "explanation": "چون ضرایب y یعنی +1 و -1 قرینه هم‌اند، با جمع فوری حذف می‌شوند." },
+        { "stepNumber": 2, "title": "یافتن y و بررسی در معادله دوم", "mathematicalWork": "5 − y = 4  →  y = 1   |   چک در اولی: 2(5) + 1 = 11", "explanation": "هر دو معادله با (5, 1) درست هستند و سؤال مقدار y را خواسته است." }
+      ],
+      "commonPitfallNote": "توقف پس از پیدا کردن x = 5 در حالی که سؤال مقدار y را پرسیده یکی از بی‌دقتی‌های رایج آزمون است.",
+      "relatedMisconceptionId": "mis_sys_partial_elim",
+      "prerequisiteNodeId": "math9_ch6_t2"
+    },
+    {
+      "id": "prac_ch6_11",
+      "chapterId": "math9_ch6",
+      "topicId": "math9_ch6_t2",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "INTERMEDIATE",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "مجموع دو عدد ۲۳ است و دو برابر عدد بزرگ‌تر منهای عدد کوچک‌تر برابر ۱۶ می‌باشد. اختلاف این دو عدد کدام است؟",
+      "options": [
+        { "id": "o1", "text": "3", "isCorrect": true },
+        { "id": "o2", "text": "13", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o3", "text": "10", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o4", "text": "7", "isCorrect": false, "misconceptionHintId": "mis_sys_partial_elim" }
+      ],
+      "finalAnswerSummary": "3",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "مدل‌سازی با دستگاه", "mathematicalWork": "x + y = 23   |   2x − y = 16", "explanation": "عدد بزرگ‌تر x و عدد کوچک‌تر y فرض می‌شود." },
+        { "stepNumber": 2, "title": "جمع دو معادله و یافتن دو عدد", "mathematicalWork": "3x = 39 → x = 13   |   y = 23 − 13 = 10", "explanation": "چک: 2(13) − 10 = 16 درست است." },
+        { "stepNumber": 3, "title": "محاسبه اختلاف دو عدد", "mathematicalWork": "13 − 10 = 3", "explanation": "سؤال اختلاف دو عدد را خواسته است." }
+      ],
+      "commonPitfallNote": "به جای پاسخ نهایی اختلاف (۳)، اعلام کردن خود عدد ۱۳ یا ۱۰ دقت به خواسته مسئله را می‌طلبد.",
+      "relatedMisconceptionId": "mis_sys_partial_elim",
+      "prerequisiteNodeId": "math9_ch6_t2"
+    },
+    {
+      "id": "prac_ch6_12",
+      "chapterId": "math9_ch6",
+      "topicId": "math9_ch6_t2",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "ADVANCED",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "قیمت ۳ دفتر و ۲ خودکار ۴۴ هزار تومان، و قیمت ۲ دفتر و ۵ خودکار ۵۵ هزار تومان است. قیمت ۱ دفتر و ۱ خودکار روی هم چند هزار تومان است؟",
+      "options": [
+        { "id": "o1", "text": "17", "isCorrect": true },
+        { "id": "o2", "text": "15", "isCorrect": false, "misconceptionHintId": "mis_sys_partial_elim" },
+        { "id": "o3", "text": "19", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o4", "text": "10", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" }
+      ],
+      "finalAnswerSummary": "17 هزار تومان",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "تشکیل دستگاه", "mathematicalWork": "3d + 2p = 44   |   2d + 5p = 55", "explanation": "قیمت دفتر d و قیمت خودکار p فرض می‌شود." },
+        { "stepNumber": 2, "title": "هم‌ضریب کردن کامل برای حذف d", "mathematicalWork": "6d + 4p = 88   و   6d + 15p = 165", "explanation": "معادله اول در ۲ و معادله دوم در ۳ (هر سه جمله) ضرب می‌شود." },
+        { "stepNumber": 3, "title": "تفریق و یافتن مجموع", "mathematicalWork": "11p = 77 → p = 7   |   3d + 14 = 44 → d = 10   |   d + p = 17", "explanation": "دفتر ۱۰ هزار تومان و خودکار ۷ هزار تومان و مجموعشان ۱۷ هزار تومان است." }
+      ],
+      "commonPitfallNote": "در ضرب معادله اول در ۲ و دومی در ۳، عددهای سمت راست (۴۴ و ۵۵) هم حتماً باید ضرب شوند.",
+      "relatedMisconceptionId": "mis_sys_partial_elim",
+      "prerequisiteNodeId": "math9_ch6_t2"
+    }
+  ],
+  "chapterExamQuestions": [
+    {
+      "id": "exam_ch6_01",
+      "chapterId": "math9_ch6",
+      "topicId": "math9_ch6_t1",
+      "kind": "CHAPTER_EXAM",
+      "difficulty": "BASIC",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "عرض از مبدأ خط 4x + 2y = 10 کدام است؟",
+      "options": [
+        { "id": "o1", "text": "5", "isCorrect": true },
+        { "id": "o2", "text": "10", "isCorrect": false, "misconceptionHintId": "mis_line_intercept_swap" },
+        { "id": "o3", "text": "-2", "isCorrect": false, "misconceptionHintId": "mis_line_intercept_swap" },
+        { "id": "o4", "text": "2.5", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" }
+      ],
+      "finalAnswerSummary": "5",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "تبدیل به فرم استاندارد", "mathematicalWork": "2y = -4x + 10  →  y = -2x + 5", "explanation": "دو طرف را بر ۲ تقسیم می‌کنیم تا y تنها شود." },
+        { "stepNumber": 2, "title": "خواندن عرض از مبدأ", "mathematicalWork": "در x = 0 داریم y = 5  ←  b = 5", "explanation": "عرض از مبدأ یعنی عدد ثابت پس از تنها شدن y با ضریب ۱." }
+      ],
+      "commonPitfallNote": "خواندن ۱۰ به عنوان عرض از مبدأ بدون تقسیم بر ضریب ۲ در 2y خطای رایج است.",
+      "relatedMisconceptionId": "mis_line_intercept_swap"
+    },
+    {
+      "id": "exam_ch6_02",
+      "chapterId": "math9_ch6",
+      "topicId": "math9_ch6_t3",
+      "kind": "CHAPTER_EXAM",
+      "difficulty": "BASIC",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "شیب خط گذرنده از دو نقطه (0, 4) و (2, 0) کدام است؟",
+      "options": [
+        { "id": "o1", "text": "-2", "isCorrect": true },
+        { "id": "o2", "text": "2", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o3", "text": "-1/2", "isCorrect": false, "misconceptionHintId": "mis_line_slope_inverted" },
+        { "id": "o4", "text": "1/2", "isCorrect": false, "misconceptionHintId": "mis_line_slope_inverted" }
+      ],
+      "finalAnswerSummary": "-2",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "جایگذاری در فرمول شیب", "mathematicalWork": "m = (0 − 4) / (2 − 0) = -4 / 2 = -2", "explanation": "تفاضل عرض‌ها تقسیم بر تفاضل طول‌ها با ترتیب یکسان." },
+        { "stepNumber": 2, "title": "کنترل هندسی", "mathematicalWork": "با حرکت از (0, 4) به (2, 0) خط پایین می‌رود ← شیب منفی", "explanation": "منفی بودن شیب با نزولی بودن خط هم‌خوان است." }
+      ],
+      "commonPitfallNote": "قرار دادن تفاضل x در صورت و y در مخرج جواب -1/2 را می‌سازد.",
+      "relatedMisconceptionId": "mis_line_slope_inverted"
+    },
+    {
+      "id": "exam_ch6_03",
+      "chapterId": "math9_ch6",
+      "topicId": "math9_ch6_t3",
+      "kind": "CHAPTER_EXAM",
+      "difficulty": "INTERMEDIATE",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "معادله خطی با شیب -3 که از نقطه (2, -1) می‌گذرد کدام است؟",
+      "options": [
+        { "id": "o1", "text": "y = -3x + 5", "isCorrect": true },
+        { "id": "o2", "text": "y = -3x − 1", "isCorrect": false, "misconceptionHintId": "mis_line_intercept_swap" },
+        { "id": "o3", "text": "y = -3x − 7", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o4", "text": "y = -3x + 1", "isCorrect": false, "misconceptionHintId": "mis_line_intercept_swap" }
+      ],
+      "finalAnswerSummary": "y = -3x + 5",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "نوشتن فرم کلی خط", "mathematicalWork": "y = -3x + b", "explanation": "شیب m = -3 معلوم است." },
+        { "stepNumber": 2, "title": "یافتن عرض از مبدأ با نقطه (2, -1)", "mathematicalWork": "-1 = -3(2) + b  →  -1 = -6 + b  →  b = 5", "explanation": "پس معادله خط y = -3x + 5 است." }
+      ],
+      "commonPitfallNote": "قرار دادن عرض نقطه (-1) به جای عرض از مبدأ (b) یکی از تله‌های رایج این مبحث است.",
+      "relatedMisconceptionId": "mis_line_intercept_swap"
+    },
+    {
+      "id": "exam_ch6_04",
+      "chapterId": "math9_ch6",
+      "topicId": "math9_ch6_t4",
+      "kind": "CHAPTER_EXAM",
+      "difficulty": "INTERMEDIATE",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "نقطه تقاطع دو خط y = x + 3 و 2x + y = 9 در کدام ناحیه دستگاه مختصات قرار دارد؟",
+      "options": [
+        { "id": "o1", "text": "ناحیه اول (x > 0 , y > 0)", "isCorrect": true },
+        { "id": "o2", "text": "ناحیه دوم (x < 0 , y > 0)", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o3", "text": "ناحیه سوم (x < 0 , y < 0)", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o4", "text": "ناحیه چهارم (x > 0 , y < 0)", "isCorrect": false, "misconceptionHintId": "mis_line_intercept_swap" }
+      ],
+      "finalAnswerSummary": "ناحیه اول — نقطه (2, 5)",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "حل دستگاه با جایگذاری", "mathematicalWork": "2x + (x + 3) = 9  →  3x + 3 = 9  →  3x = 6  →  x = 2", "explanation": "مقدار y از معادله اول به معادله دوم منتقل می‌شود." },
+        { "stepNumber": 2, "title": "یافتن y و تشخیص ناحیه", "mathematicalWork": "y = 2 + 3 = 5   →   (2, 5)", "explanation": "هر دو مختصه مثبت‌اند، پس نقطه تقاطع در ناحیه اول مختصات است." }
+      ],
+      "commonPitfallNote": "فراموش کردن جایگذاری برای یافتن y یا جابه‌جا کردن علامت ۳ هنگام انتقال باعث تغییر ناحیه می‌شود.",
+      "relatedMisconceptionId": "mis_line_intercept_swap"
+    },
+    {
+      "id": "exam_ch6_05",
+      "chapterId": "math9_ch6",
+      "topicId": "math9_ch6_t2",
+      "kind": "CHAPTER_EXAM",
+      "difficulty": "INTERMEDIATE",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "در دستگاه { 3x − 2y = 7 ; 2x + 3y = 9 } با روش حذفی، کدام زوج مرتب جواب دقیق دستگاه است؟",
+      "options": [
+        { "id": "o1", "text": "(3, 1)", "isCorrect": true },
+        { "id": "o2", "text": "(1, 3)", "isCorrect": false, "misconceptionHintId": "mis_line_intercept_swap" },
+        { "id": "o3", "text": "(3, -1)", "isCorrect": false, "misconceptionHintId": "mis_sys_partial_elim" },
+        { "id": "o4", "text": "(5, 4)", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" }
+      ],
+      "finalAnswerSummary": "(3, 1)",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "قرینه کردن ضرایب y", "mathematicalWork": "معادله اول × 3: 9x − 6y = 21   |   معادله دوم × 2: 4x + 6y = 18", "explanation": "ک.م.م ضرایب y یعنی ۲ و ۳ برابر ۶ است." },
+        { "stepNumber": 2, "title": "جمع دو معادله و یافتن هر دو مجهول", "mathematicalWork": "13x = 39 → x = 3   |   3(3) − 2y = 7 → 2y = 2 → y = 1", "explanation": "بررسی: 2(3)+3(1)=9 و 3(3)−2(1)=7 هر دو برقرارند." }
+      ],
+      "commonPitfallNote": "در گام پایانی همیشه ترتیب (x, y) یعنی (3, 1) را بنویسید، نه برعکس (1, 3)!",
+      "relatedMisconceptionId": "mis_sys_partial_elim"
+    },
+    {
+      "id": "exam_ch6_06",
+      "chapterId": "math9_ch6",
+      "topicId": "math9_ch6_t4",
+      "kind": "CHAPTER_EXAM",
+      "difficulty": "INTERMEDIATE",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "درباره دستگاه { y = mx + 4 ; 6x − 2y = 10 } کدام گزاره درست است؟",
+      "options": [
+        { "id": "o1", "text": "به ازای m = 3 بدون جواب است و برای هیچ mای بی‌نهایت جواب ندارد.", "isCorrect": true },
+        { "id": "o2", "text": "به ازای m = 3 بی‌نهایت جواب دارد.", "isCorrect": false, "misconceptionHintId": "mis_line_intercept_swap" },
+        { "id": "o3", "text": "به ازای m = -3 بدون جواب است.", "isCorrect": false, "misconceptionHintId": "mis_alg_minus_paren" },
+        { "id": "o4", "text": "برای همه مقادیر m یک جواب یکتا دارد.", "isCorrect": false, "misconceptionHintId": "mis_sys_partial_elim" }
+      ],
+      "finalAnswerSummary": "برای m = 3 موازی و بدون جواب است",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "نوشتن خط دوم به فرم استاندارد", "mathematicalWork": "-2y = -6x + 10  →  y = 3x − 5", "explanation": "خط دوم دارای شیب ۳ و عرض از مبدأ -5 است." },
+        { "stepNumber": 2, "title": "مقایسه شیب و عرض از مبدأ", "mathematicalWork": "m₁ = m , b₁ = +4   |   m₂ = 3 , b₂ = -5", "explanation": "چون عرض از مبدأها هرگز برابر نیستند (4 ≠ -5)، دو خط هیچ‌وقت منطبق نمی‌شوند؛ اما در m = 3 موازی و بدون جواب می‌شوند." }
+      ],
+      "commonPitfallNote": "بسیاری به اشتباه تصور می‌کنند تساوی شیب‌ها یعنی بی‌نهایت جواب، در حالی که برای انطباق باید عرض از مبدأها هم مساوی باشند.",
+      "relatedMisconceptionId": "mis_line_intercept_swap"
+    },
+    {
+      "id": "exam_ch6_07",
+      "chapterId": "math9_ch6",
+      "topicId": "math9_ch6_t1",
+      "kind": "CHAPTER_EXAM",
+      "difficulty": "ADVANCED",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "اگر خط y = (k − 1)x + 2k − 8 از مبدأ مختصات (0, 0) بگذرد، شیب این خط کدام است؟",
+      "options": [
+        { "id": "o1", "text": "3", "isCorrect": true },
+        { "id": "o2", "text": "4", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o3", "text": "1", "isCorrect": false, "misconceptionHintId": "mis_line_intercept_swap" },
+        { "id": "o4", "text": "-1", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" }
+      ],
+      "finalAnswerSummary": "شیب = 3",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "شرط گذر از مبدأ مختصات", "mathematicalWork": "در x = 0 باید y = 0 شود ← عرض از مبدأ برابر صفر است: 2k − 8 = 0 → k = 4", "explanation": "خط گذرنده از (0, 0) عرض از مبدأ صفر دارد." },
+        { "stepNumber": 2, "title": "محاسبه شیب خط با k = 4", "mathematicalWork": "m = k − 1 = 4 − 1 = 3", "explanation": "معادله خط y = 3x می‌شود و شیب آن ۳ است (۴ مقدار k است نه شیب!)." }
+      ],
+      "commonPitfallNote": "اعلام عدد ۴ به جای ۳ اشتباهی است که در آن به جای مقدار شیب (k − 1)، خود پارامتر k گزارش می‌شود.",
+      "relatedMisconceptionId": "mis_line_intercept_swap"
+    },
+    {
+      "id": "exam_ch6_08",
+      "chapterId": "math9_ch6",
+      "topicId": "math9_ch6_t2",
+      "kind": "CHAPTER_EXAM",
+      "difficulty": "ADVANCED",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "اکنون سن مادر ۳ برابر سن فرزند است. ۵ سال پیش مجموع سن آن دو ۵۰ سال بود. اکنون سن فرزند چند سال است؟",
+      "options": [
+        { "id": "o1", "text": "15", "isCorrect": true },
+        { "id": "o2", "text": "12.5", "isCorrect": false, "misconceptionHintId": "mis_sys_partial_elim" },
+        { "id": "o3", "text": "45", "isCorrect": false, "misconceptionHintId": "mis_line_intercept_swap" },
+        { "id": "o4", "text": "14", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" }
+      ],
+      "finalAnswerSummary": "۱۵ سال",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "تشکیل دو معادله", "mathematicalWork": "m = 3c   |   (m − 5) + (c − 5) = 50", "explanation": "سن کنونی مادر m و فرزند c است؛ ۵ سال پیش از سن هر دو ۵ سال کم شده است." },
+        { "stepNumber": 2, "title": "جایگذاری و حل دستگاه", "mathematicalWork": "m + c − 10 = 50 → m + c = 60  |  3c + c = 60 → 4c = 60 → c = 15", "explanation": "اکنون فرزند ۱۵ و مادر ۴۵ سال دارند (۵ سال پیش ۱۰ و ۴۰، جمعاً ۵۰ سال)." }
+      ],
+      "commonPitfallNote": "کم کردن تنها یک بار ۵ به جای دو بار (برای هر دو نفر جمعاً ۱۰ سال) منجر به معادله غلط 4c = 55 می‌شود.",
+      "relatedMisconceptionId": "mis_sys_partial_elim"
     }
   ]
 }

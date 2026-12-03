@@ -1,29 +1,54 @@
 {
   "schemaVersion": 2,
-  "versionCode": 2,
-  "versionName": "2.0.0-math9",
-  "releasedAt": "2026-12-01",
-  "notes": "بسته آفلاین ریاضی پایه نهم (فصل‌های ۴، ۵ و ۶ منطبق بر chap.sch.ir)",
+  "versionCode": 4,
+  "versionName": "3.0.0-math9-full8",
+  "releasedAt": "2026-12-03",
+  "notes": "بسته جامع و کامل آفلاین تمام ۸ فصل کتاب رسمی ریاضی پایه نهم (مجموعه‌ها، عددهای حقیقی، استدلال و اثبات در هندسه، توان و ریشه، عبارت‌های جبری، خط و معادله‌های خطی، عبارت‌های گویا، حجم و مساحت)",
   "files": [
     {
       "id": "core",
       "fileName": "math9_core.json",
-      "sha256": "ef18e0431d56bff56a26807e75e47d6cbd5c5a84b40c1b9a371470c675fd3609"
+      "sha256": "c066c8ecb34034dc5bbbb7c19424d8d4a043a2855b683ce1a2903b0446f9155d"
+    },
+    {
+      "id": "ch1",
+      "fileName": "math9_ch1.json",
+      "sha256": "5cc2af24acbff07f0952ccf76ba57539fa0c0056789b7c2ef1b28bbd94068bf1"
+    },
+    {
+      "id": "ch2",
+      "fileName": "math9_ch2.json",
+      "sha256": "5c13376d371e8bc6e843b22077f284f987f9f44f2c8cf18ee9eba63fd505c22f"
+    },
+    {
+      "id": "ch3",
+      "fileName": "math9_ch3.json",
+      "sha256": "6f52abfda34c97171fba57e855c02b136b9b4891dfba977ee738d3d29b57b662"
     },
     {
       "id": "ch4",
       "fileName": "math9_ch4.json",
-      "sha256": "a85ca7b746be633e5086b3bb6f19bc198ec4e827f8849b749078ffd32e05d864"
+      "sha256": "2882a52166f2a66f535df5d49c83346bb8586ab8b53cc34acdb7124a163f7ec8"
     },
     {
       "id": "ch5",
       "fileName": "math9_ch5.json",
-      "sha256": "d4198fc0742f1723b4261ae16480223784aeb2fef8301ff6b9f14d9399fbb1a4"
+      "sha256": "d47c08bc423683e1a023e9b21f19ec97073e9c18cce0448230ea923df6b954c3"
     },
     {
       "id": "ch6",
       "fileName": "math9_ch6.json",
-      "sha256": "076716e8b5322d718a3b0a0ff12c95b9fb9023a2219bfe060a087682f21abe02"
+      "sha256": "40086d3403b58fe751d979bbd5c93ee02dba65ba6c468b4448a15cbd8279f43b"
+    },
+    {
+      "id": "ch7",
+      "fileName": "math9_ch7.json",
+      "sha256": "3b1a1babb4dd6c3fcef97189f88e60e6aea4e4a07358c1933a8336ac56488287"
+    },
+    {
+      "id": "ch8",
+      "fileName": "math9_ch8.json",
+      "sha256": "b45a6550e1acebfec0d97e7a3dd20441f9a80a07c6d7c66f609039bf850a1e65"
     }
   ]
 }

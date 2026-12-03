@@ -1,0 +1,1264 @@
+{
+  "schemaVersion": 2,
+  "chapter": {
+    "id": "math9_ch2",
+    "subjectId": "math_9",
+    "officialNumber": 2,
+    "title": "فصل ۲: عددهای حقیقی",
+    "description": "عددهای گویا و گنگ، محور اعداد حقیقی، بازه‌ها، تقریب و مقایسه، قدرمطلق و قانون √(x²) = |x|",
+    "targetCaseCount": 12,
+    "officialLessonsCount": 3,
+    "hasVisualDiagrams": true,
+    "topics": [
+      {
+        "id": "math9_ch2_t1",
+        "chapterId": "math9_ch2",
+        "officialLessonNumber": 1,
+        "title": "درس ۱: عددهای گویا و گنگ (معرفی عددهای حقیقی)",
+        "summary": "تفکیک عددهای گویا (ℚ) و گنگ (ℚ')، نمایش اعشاری مختوم و متناوب، تعریف عددهای حقیقی (ℝ) و چگالی محور اعداد",
+        "objectives": [
+          "تشخیص عدد گویا (قابل نوشتن به صورت کسر a/b با b ≠ 0) از عدد گنگ بدون فریب ظاهر رادیکال یا π",
+          "تبدیل اعشار مختوم و متناوب ساده به کسر و شناخت نمایش اعشاری نامختومِ غیرمتناوب اعداد گنگ",
+          "یافتن عدد گویا و عدد گنگ بین دو عدد حقیقی دلخواه و شناخت ساختار مجموعه‌های عددی ℝ = ℚ ∪ ℚ'"
+        ],
+        "lessonSections": [
+          {
+            "heading": "۱. تفاوت ریشه‌ای عدد گویا و عدد گنگ",
+            "body": "هر عددی که بتوان آن را به صورت کسر a/b نوشت (که a و b عدد صحیح و b ≠ 0 باشد)، عدد گویا (ℚ) است. نمایش اعشاری عددهای گویا یا مختوم (پایان‌پذیر، مثل 0.75) و یا متناوب (تکرار منظم ارقام، مثل ...0.333 = 1/3) است. اما عددهایی که نمایش اعشاری آن‌ها نه پایان می‌یابد و نه دوره تکرار منظمی دارد، عدد گنگ (ℚ') نام دارند؛ مانند √2، √3، √5 و عدد π.",
+            "keyFormula": "ℚ = { a/b | a,b ∈ ℤ , b ≠ 0 }   |   ℝ = ℚ ∪ ℚ'   (ℚ ∩ ℚ' = ∅)",
+            "diagram": {
+              "id": "diag_ch2_real_hierarchy",
+              "type": "VENN_DIAGRAM",
+              "title": "ساختار مجموعه عددهای حقیقی ℝ",
+              "caption": "اعداد گویا (ℚ) و اعداد گنگ (ℚ') دو مجموعه کاملاً جدا از هم هستند که اجتماعشان کل اعداد حقیقی ℝ را می‌سازد.",
+              "vennSpec": {
+                "universalSetLabel": "ℝ (اعداد حقیقی)",
+                "firstSetLabel": "ℚ (گویا: ℤ، کسر، متناوب)",
+                "secondSetLabel": "ℚ' (گنگ: √2، π، √5)",
+                "onlyFirstItems": ["-3", "0.75", "1/3", "√9"],
+                "intersectionItems": [],
+                "onlySecondItems": ["√2", "π", "-√5"],
+                "outsideItems": [],
+                "highlightedRegion": "UNION"
+              }
+            }
+          },
+          {
+            "heading": "۲. تله‌های رایج در تشخیص گویا و گنگ",
+            "body": "صرف وجود علامت رادیکال یا π نشانه گنگ بودن نیست! ابتدا باید عبارت را تا حد ممکن ساده کرد: مثلاً √0.04 = 0.2 = 1/5 گویا است، √(9/16) = 3/4 گویا است و کسر π/π = 1 نیز یک عدد طبیعی و گویا است. همچنین بین هر دو عدد حقیقی متمایز، بی‌نهایت عدد گویا و بی‌نهایت عدد گنگ وجود دارد (خاصیت چگالی).",
+            "keyFormula": "√0.09 = 0.3 ∈ ℚ   |   √2 + 1 ∈ ℚ'   |   π / π = 1 ∈ ℚ"
+          },
+          {
+            "heading": "۳. پیدا کردن عدد گنگ روی محور با فیثاغورس",
+            "body": "برای نمایش دقیق √2 روی محور، مربعی به ضلع ۱ واحد از مبدأ رسم می‌کنیم؛ طول قطر آن طبق رابطه فیثاغورس برابر √(1² + 1²) = √2 است. اگر پرگار را به اندازه این قطر باز کنیم و کمانی روی محور بزنیم، جایگاه دقیق √2 (تقریباً 1.414) مشخص می‌شود. به همین ترتیب برای √5 مثلثی با اضلاع قائم ۱ و ۲ می‌سازیم (√(1² + 2²) = √5).",
+            "keyFormula": "√(a² + b²)  ←  وتر مثلث قائم‌الزاویه با اضلاع قائم a و b"
+          }
+        ],
+        "keyPoints": [
+          "جمع یا ضرب یک عدد گویا و یک عدد گنگ همیشه گنگ است (به جز ضرب در صفر که صفر و گویا می‌شود).",
+          "جمع یا ضرب دو عدد گنگ می‌تواند گویا شود! مثل √2 × √8 = √16 = 4 یا (2 + √3) + (2 − √3) = 4.",
+          "برای مقایسه عدد گنگ منفی مثل -√10 و -√12 به خاطر بسپارید هر چه قدرمطلق عدد منفی بزرگ‌تر باشد، خود آن عدد کوچک‌تر است."
+        ],
+        "workedExamples": [
+          {
+            "id": "ex_ch2_1",
+            "title": "تفکیک عددهای گویا و گنگ پس از ساده‌سازی",
+            "problem": "در میان عددهای √0.16 ، 2π/π ، √12/√3 ، 0.1010010001... و √5 کدام‌ها گویا و کدام‌ها گنگ‌اند؟",
+            "steps": [
+              "√0.16 = 0.4 = 2/5 ← پس گویاست.",
+              "2π/π = 2 (با خط زدن عامل ضربی π ≠ 0) ← عدد صحیح و گویاست.",
+              "√12/√3 = √(12/3) = √4 = 2 ← گویاست.",
+              "عدد 0.1010010001... الگوی غیرمتناوب و نامختوم دارد (تعداد صفرها مدام زیاد می‌شود) ← گنگ است.",
+              "√5 جذر عدد غیرمربع کامل است ← گنگ است."
+            ],
+            "finalAnswer": "گویا: √0.16، 2π/π، √12/√3  |  گنگ: √5 و 0.1010010001...",
+            "commonTrap": "قضاوت شتاب‌زده روی 0.1010010001... به عنوان عدد متناوب، در حالی که دوره گردش ثابت ندارد!"
+          },
+          {
+            "id": "ex_ch2_2",
+            "title": "یافتن عدد گنگ و گویا بین دو کسر",
+            "problem": "یک عدد گویا و یک عدد گنگ بین دو عدد 1/3 و 1/2 معرفی کنید.",
+            "steps": [
+              "ابتدا حدود اعشاری را می‌نویسیم: 1/3 ≈ 0.333 و 1/2 = 0.5.",
+              "برای عدد گویا می‌توان میانگین دو عدد را گرفت: (1/3 + 1/2) / 2 = (5/6) / 2 = 5/12 ≈ 0.416.",
+              "برای عدد گنگ بین 0.333 و 0.5، دو طرف را به توان ۲ می‌بریم: (1/3)² = 1/9 ≈ 0.111 و (1/2)² = 1/4 = 0.25.",
+              "عدد گویای غیرمربع کاملی مثل 0.15 یا 0.2 بین 0.111 و 0.25 انتخاب می‌کنیم؛ پس √0.2 یا √(1/5) بین 1/3 و 1/2 است."
+            ],
+            "finalAnswer": "گویا: 5/12   |   گنگ: √0.2 (یا 0.41010010001...)",
+            "commonTrap": "نوشتن میانگین دو عدد یعنی 5/12 به عنوان عدد گنگ، یا انتخاب √0.3 که از 0.5 بزرگ‌تر است!"
+          },
+          {
+            "id": "ex_ch2_3",
+            "title": "شمارش اعداد گنگ حاصل از عملگرها",
+            "problem": "اگر a = √3 − 1 و b = √3 + 1 باشد، آیا a + b و a · b گویا هستند؟",
+            "steps": [
+              "مجموع: a + b = (√3 − 1) + (√3 + 1) = 2√3. چون ۲ گویا و غیرصفر و √3 گنگ است، حاصل‌ضرب 2√3 گنگ است.",
+              "حاصل‌ضرب: a · b = (√3 − 1)(√3 + 1) = (√3)² − 1² = 3 − 1 = 2 (اتحاد مزدوج) که عددی گویاست."
+            ],
+            "finalAnswer": "a + b گنگ است (2√3) اما a · b گویاست (2)",
+            "commonTrap": "تصور کردن اینکه مجموع دو عدد گنگ همیشه گنگ و حاصل‌ضرب دو عدد گنگ هم همیشه گنگ است."
+          }
+        ]
+      },
+      {
+        "id": "math9_ch2_t2",
+        "chapterId": "math9_ch2",
+        "officialLessonNumber": 2,
+        "title": "درس ۲: محور اعداد حقیقی، بازه‌ها و تقریب",
+        "summary": "نمایش زیرمجموعه‌های پیوسته اعداد حقیقی با بازه‌ها [a,b] و (a,b)، اجتماع و اشتراک بازه‌ها روی محور و تقریب اعداد حقیقی",
+        "objectives": [
+          "تبدیل بازه‌های باز، بسته و نیم‌باز بین نمایش بازه‌ای، نامساوی توصیفی و نمودار محور اعداد",
+          "محاسبه دقیق اجتماع، اشتراک و تفاضل دو بازه با توجه به دایره‌های توپر و توخالی مرزی",
+          "مقایسه اعداد حقیقی و محاسبه تقریب با گرد کردن یا قطع کردن تا دقت مشخص"
+        ],
+        "lessonSections": [
+          {
+            "heading": "۱. بازه‌های عددی روی محور اعداد حقیقی",
+            "body": "بین هر دو نقطه روی محور، بی‌نهایت عدد حقیقی وجود دارد؛ به همین دلیل نمی‌توان زیرمجموعه‌های پیوسته ℝ را با آکولاد و فهرست اعضا نوشت. برای این کار از بازه‌ها استفاده می‌کنیم: کروشه [ ] نشان‌دهنده شامل بودن نقطه مرزی (علامت ≤ یا ≥ و دایره توپر روی محور) و پرانتز ( ) نشان‌دهنده شامل نبودن نقطه مرزی (علامت < یا > و دایره توخالی) است.",
+            "keyFormula": "[a, b] = {x ∈ ℝ | a ≤ x ≤ b}   |   (a, b) = {x ∈ ℝ | a < x < b}",
+            "diagram": {
+              "id": "diag_ch2_intervals_line",
+              "type": "NUMBER_LINE",
+              "title": "نمایش دو بازه و نقطه گنگ روی محور اعداد حقیقی",
+              "caption": "بازه [-2, 1) از ۲- (توپر) تا ۱ (توخالی) کشیده شده و √5 ≈ 2.24 روی محور مشخص است.",
+              "numberLineSpec": {
+                "minValue": -4,
+                "maxValue": 5,
+                "showOrigin": true,
+                "points": [
+                  { "value": -2.0, "label": "-2 (توپر)", "isHollow": false },
+                  { "value": 1.0, "label": "1 (توخالی)", "isHollow": true },
+                  { "value": 2.236, "label": "√5", "isIrrational": true }
+                ],
+                "intervals": [
+                  { "startValue": -2.0, "endValue": 1.0, "startInclusive": true, "endInclusive": false, "label": "[-2, 1)" },
+                  { "startValue": 2.0, "endValue": 4.0, "startInclusive": false, "endInclusive": true, "label": "(2, 4]" }
+                ]
+              }
+            }
+          },
+          {
+            "heading": "۲. اجتماع و اشتراک بازه‌ها",
+            "body": "برای یافتن اشتراک دو بازه (A ∩ B)، همیشه ابتدا هر دو بازه را روی یک محور رسم کنید؛ بخش مشترک (هم‌پوشانی دو خط) اشتراک است و نقطه مرزی فقط وقتی در اشتراک می‌آید که در هر دو بازه توپر باشد. در اجتماع (A ∪ B)، تمام نقاطی که حداقل روی یکی از دو بازه باشند وارد می‌شوند؛ اگر دو بازه با هم شکاف نداشته باشند یک بازه واحد می‌سازند.",
+            "keyFormula": "[-1, 3) ∩ (1, 5] = (1, 3)   |   [-1, 3) ∪ [3, 5] = [-1, 5]"
+          },
+          {
+            "heading": "۳. مقایسه و تقریب اعداد حقیقی",
+            "body": "برای مقایسه دو عدد رادیکالی مثبت مثل 2√5 و 3√2، کافی است ضریب بیرونی را به توان ۲ برسانیم و زیر رادیکال ببریم (√20 در برابر √18، پس 2√5 > 3√2). در تقریب به روش قطع کردن، رقم‌های بعد از مرتبه مورد نظر حذف می‌شوند؛ اما در تقریب با گرد کردن، اگر اولین رقم حذفی ۵ یا بیشتر باشد رقم قبلی یکی اضافه می‌شود.",
+            "keyFormula": "a√b = √(a²b)  (برای a ≥ 0)"
+          }
+        ],
+        "keyPoints": [
+          "نمادهای +∞ و -∞ همیشه همراه با پرانتز ( ) نوشته می‌شوند نه کروشه [ ].",
+          "اگر یک طرف بازه [-2, 3) توخالی (۳ ∉ A) و طرف دیگر (3, 5] نیز توخالی (۳ ∉ B) باشد، نه اشتراکشان ۳ دارد و نه اجتماعشان یکپارچه است!",
+          "تفاوت بین {x ∈ ℤ | -1 ≤ x < 3} (فقط ۳ عدد صحیح) و [-1, 3) (بی‌نهایت عدد حقیقی) بسیار اساسی است."
+        ],
+        "workedExamples": [
+          {
+            "id": "ex_ch2_4",
+            "title": "اشتراک و تفاضل دو بازه روی محور",
+            "problem": "اگر A = [-3, 2] و B = (-1, 5) باشد، دو مجموعه A ∩ B و A − B را به صورت بازه بنویسید.",
+            "steps": [
+              "روی محور می‌بینیم بخش مشترک بین -1 و 2 قرار دارد: -1 در A هست ولی در B توخالی است، پس در اشتراک نمی‌آید (-1 توخالی). عدد 2 در هر دو بازه هست، پس توپر می‌ماند.",
+              "بنابراین A ∩ B = (-1, 2].",
+              "برای تفاضل A − B یعنی نقاطی از [-3, 2] که در (-1, 5) نباشند: بازه از -3 تا -1 در B نیست. خود -1 در A هست و در B نیست، پس -1 در A − B باقی می‌ماند!",
+              "بنابراین A − B = [-3, -1]."
+            ],
+            "finalAnswer": "A ∩ B = (-1, 2]   |   A − B = [-3, -1]",
+            "commonTrap": "نوشتن [-3, -1) برای A − B با این تصور که چون -1 در B پرانتز دارد در تفاضل هم پرانتز می‌گیرد؛ در حالی که چون -1 در B نبوده از A حذف نشده است!"
+          },
+          {
+            "id": "ex_ch2_5",
+            "title": "مقایسه دو عدد حقیقی بدون ماشین‌حساب",
+            "problem": "سه عدد A = 3√5 ، B = 4√3 و C = 7 را از کوچک به بزرگ مرتب کنید.",
+            "steps": [
+              "هر سه عدد مثبت را به صورت یک رادیکال ساده می‌نویسیم (ضرایب را به توان ۲ رسانده به داخل می‌بریم):",
+              "A = √(9 × 5) = √45   |   B = √(16 × 3) = √48   |   C = √(7²) = √49.",
+              "چون 45 < 48 < 49 است، داریم A < B < C."
+            ],
+            "finalAnswer": "3√5 < 4√3 < 7",
+            "commonTrap": "مقایسه تقریبی ذهنی 3×2.2 و 4×1.7 که در اعداد نزدیک به هم به خطا می‌انجامد."
+          },
+          {
+            "id": "ex_ch2_6",
+            "title": "اتحاد دو بازه مجاور با مرز مشترک",
+            "problem": "حاصل [-4, 1) ∪ (1, 3] و [-4, 1) ∪ [1, 3] را مقایسه کنید.",
+            "steps": [
+              "در عبارت اول عدد ۱ نه در [-4, 1) هست و نه در (1, 3]؛ بنابراین بین دو بازه در نقطه ۱ حفره داریم و می‌توان نوشت [-4, 3] − {1}.",
+              "در عبارت دوم عدد ۱ در بازه دوم [1, 3] موجود است، پس شکاف پر می‌شود و کل مجموعه برابر یک بازه پیوسته [-4, 3] است."
+            ],
+            "finalAnswer": "اولی: [-4, 3] − {1}   |   دومی: [-4, 3]",
+            "commonTrap": "سرهم کردن [-4, 1) ∪ (1, 3] به صورت [-4, 3] بدون توجه به غایب بودن عدد ۱."
+          }
+        ]
+      },
+      {
+        "id": "math9_ch2_t3",
+        "chapterId": "math9_ch2",
+        "officialLessonNumber": 3,
+        "title": "درس ۳: قدرمطلق و محاسبات با عددهای حقیقی",
+        "summary": "تفسیر هندسی قدرمطلق به عنوان فاصله روی محور، تعریف جبری قدرمطلق، ساده کردن √(x²) = |x|، معادلات قدرمطلقی و نامساوی مثلثی",
+        "objectives": [
+          "تعیین علامت عبارت داخل قدرمطلق و خارج کردن صحیح اعداد گنگ و جبری از قدرمطلق",
+          "به‌کارگیری رابطه بنیادی √(a²) = |a| و تشخیص تفاوت آن با (√a)²",
+          "تفسیر هندسی |x − a| به عنوان فاصله تا a روی محور، حل معادله |x − a| = r و شناخت نامساوی |a + b| ≤ |a| + |b|"
+        ],
+        "lessonSections": [
+          {
+            "heading": "۱. تعریف هندسی و جبری قدرمطلق",
+            "body": "قدرمطلق عدد حقیقی x (با نماد |x|) یعنی فاصله نقطه x تا مبدأ (صفر) روی محور اعداد؛ بنابراین قدرمطلق هیچ عددی منفی نیست. به زبان جبری، اگر عبارت داخل قدرمطلق نامنفی باشد عیناً بیرون می‌آید، اما اگر منفی باشد باید قرینه شود تا حاصل مثبت شود! به همین ترتیب، |a − b| فاصله بین دو نقطه a و b روی محور است.",
+            "keyFormula": "|x| = x (اگر x ≥ 0)   |   |x| = -x (اگر x < 0)   |   فاصله a و b = |a − b|",
+            "diagram": {
+              "id": "diag_ch2_abs_line",
+              "type": "NUMBER_LINE",
+              "title": "تفسیر هندسی معادله |x − 1| = 3 روی محور اعداد",
+              "caption": "نقطه‌هایی که فاصله‌شان تا ۱ دقیقاً ۳ واحد است عبارت‌اند از -2 و +4.",
+              "numberLineSpec": {
+                "minValue": -4,
+                "maxValue": 6,
+                "showOrigin": true,
+                "points": [
+                  { "value": -2.0, "label": "1 − 3 = -2", "isHollow": false },
+                  { "value": 1.0, "label": "مرکز (1)", "isHollow": false },
+                  { "value": 4.0, "label": "1 + 3 = 4", "isHollow": false }
+                ]
+              }
+            }
+          },
+          {
+            "heading": "۲. خارج کردن عبارت‌های گنگ و توان دوم از قدرمطلق",
+            "body": "برای ساده‌سازی |2 − √7| باید ببینیم ۲ بزرگ‌تر است یا √7. چون 2 = √4 < √7، تفاضل (2 − √7) منفی است؛ پس برای مثبت شدن باید قرینه‌اش کنیم: |2 − √7| = √7 − 2. همچنین به یاد داشته باشید که برای هر عدد حقیقی x داریم √(x²) = |x|، نه خود x!",
+            "keyFormula": "√(x²) = |x|   |   |a − b| = بزرگ‌تر − کوچک‌تر"
+          },
+          {
+            "heading": "۳. ویژگی‌های قدرمطلق و نامساوی مثلثی",
+            "body": "قدرمطلق روی ضرب و تقسیم پخش می‌شود (|a·b| = |a|·|b| و |a/b| = |a|/|b|)، اما روی جمع و تفریق در حالت کلی برابر نیست! اگر a و b هم‌علامت باشند |a + b| = |a| + |b| است، اما اگر غیرهم‌علامت باشند در جمع اثر هم را خنثی می‌کنند و |a + b| < |a| + |b| می‌شود (نامساوی مثلثی: |a + b| ≤ |a| + |b|).",
+            "keyFormula": "|a · b| = |a| · |b|   |   |a + b| ≤ |a| + |b|"
+          }
+        ],
+        "keyPoints": [
+          "برای x < 0 عبارت -x مثبت است؛ پس |x| = -x مقدار منفی نیست!",
+          "اگر چند جمله داخل قدرمطلق باشد (مثلاً |√3 − 2|)، پس از تعیین علامت و منفی پشت پرانتز باید علامت همه جملات قرینه شود: 2 − √3.",
+          "معادله |x − a| = r برای r > 0 دو جواب x = a + r و x = a − r دارد، و برای r < 0 هیچ جوابی ندارد."
+        ],
+        "workedExamples": [
+          {
+            "id": "ex_ch2_7",
+            "title": "ساده کردن قدرمطلق عددهای گنگ و √(x²)",
+            "problem": "حاصل عبارت |3 − √11| + √((√11 − 4)²) را ساده کنید.",
+            "steps": [
+              "علامت 3 − √11 را می‌سنجیم: چون 3 = √9 < √11 است، پس 3 − √11 < 0 و قدرمطلق آن می‌شود √11 − 3.",
+              "عبارت دوم √((√11 − 4)²) برابر قدرمطلق |√11 − 4| است.",
+              "چون 4 = √16 > √11 است، پس √11 − 4 < 0 و قرینه‌اش می‌شود 4 − √11.",
+              "جمع دو بخش: (√11 − 3) + (4 − √11) = 4 − 3 = 1."
+            ],
+            "finalAnswer": "1",
+            "commonTrap": "حذف کردن مستقیم توان ۲ و رادیکال در بخش دوم بدون گذاشتن قدرمطلق که باعث می‌شود جواب نادرست 2√11 − 7 به دست آید."
+          },
+          {
+            "id": "ex_ch2_8",
+            "title": "ساده‌سازی قدرمطلق‌های جبری روی یک بازه مشخص",
+            "problem": "اگر -2 < x < 1 باشد، عبارت √(x² − 4x + 4) + |x + 2| را ساده کنید.",
+            "steps": [
+              "عبارت زیر رادیکال مربع کامل است: x² − 4x + 4 = (x − 2)²، پس جذرش برابر |x − 2| می‌شود.",
+              "با شرط -2 < x < 1: چون x < 1 < 2 است، پس x − 2 همیشه منفی است ⇒ |x − 2| = 2 − x.",
+              "از طرفی چون x > -2 است، پس x + 2 > 0 همیشه مثبت است ⇒ |x + 2| = x + 2.",
+              "جمع دو بخش: (2 − x) + (x + 2) = 4."
+            ],
+            "finalAnswer": "4",
+            "commonTrap": "ساده کردن √((x − 2)²) به صورت x − 2 یا برعکس کردن اشتباه علامت x + 2."
+          },
+          {
+            "id": "ex_ch2_9",
+            "title": "حل معادله قدرمطلقی",
+            "problem": "مجموع ریشه‌های معادله |2x − 5| − 3 = 4 را بیابید.",
+            "steps": [
+              "ابتدا قدرمطلق را تنها می‌کنیم: |2x − 5| = 7.",
+              "دو حالت برای درون قدرمطلق می‌نویسیم: ۲x − 5 = 7  یا  ۲x − 5 = -7.",
+              "حالت اول: 2x = 12 ← x₁ = 6.",
+              "حالت دوم: 2x = -2 ← x₂ = -1.",
+              "مجموع ریشه‌ها: 6 + (-1) = 5."
+            ],
+            "finalAnswer": "5 (ریشه‌ها: 6 و -1)",
+            "commonTrap": "قرینه کردن مستقیم ریشه اول و گرفتن -6 به جای حل معادله 2x − 5 = -7!"
+          }
+        ]
+      }
+    ]
+  },
+  "crimeSceneCases": [
+    {
+      "id": "case_ch2_01",
+      "chapterId": "math9_ch2",
+      "topicId": "math9_ch2_t1",
+      "title": "دامِ ظاهرِ رادیکالی در عددهای گویا",
+      "studentPersona": "حلِ آرش",
+      "difficultyTier": "CONCEPTUAL_MISCONCEPTION",
+      "problemStatement": "کدام عدد در فهرست {√0.25, √18/√2, 3π/π, √6} گنگ است؟",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "عددهای √0.25 و √18/√2 و √6 همگی رادیکال دارند، پس هر سه گنگ‌اند.", "isErrorLine": true, "hintIfMissed": "قبل از برچسب گنگ زدن، باید هر رادیکال را ساده کنی!" },
+        { "lineNumber": 2, "expression": "فقط 3π/π بعد از ساده‌سازی ۳ می‌شود و گویا است.", "isErrorLine": false }
+      ],
+      "primaryMisconceptionId": "mis_real_irrational_classify",
+      "distractorMisconceptionIds": ["mis_rad_sum_split", "mis_arith_slip", "mis_real_abs_and_sqrt_sq"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "√0.25 = 0.5 = 1/2 و √18/√2 = √9 = 3 هر دو گویا هستند؛ در این فهرست تنها √6 گنگ است.", "isCorrect": true },
+        { "id": "w2", "text": "3π/π هم گنگ است چون π در صورت و مخرج وجود دارد.", "isCorrect": false },
+        { "id": "w3", "text": "√0.25 برابر 0.05 است اما همچنان گنگ است.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "تنها عدد گنگ فهرست کدام است؟",
+          "options": [
+            { "id": "s1", "text": "√6 (زیرا ۶ مربع کامل نیست و رادیکال از بین نمی‌رود)", "isCorrect": true },
+            { "id": "s2", "text": "√0.25 و √6", "isCorrect": false },
+            { "id": "s3", "text": "3π/π", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "ظاهر رادیکال یا π فریبنده است؛ همیشه اول کسرها و ریشه‌ها را تا آخر ساده کن!"
+    },
+    {
+      "id": "case_ch2_02",
+      "chapterId": "math9_ch2",
+      "topicId": "math9_ch2_t1",
+      "title": "اعشار متناوب، گویا یا گنگ؟",
+      "studentPersona": "حلِ نازنین",
+      "difficultyTier": "CONCEPTUAL_MISCONCEPTION",
+      "problemStatement": "عدد اعشاری 0.777... را بررسی کنید که گویا است یا گنگ.",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "رقم ۷ تا بی‌نهایت ادامه پیدا می‌کند و تمام نمی‌شود.", "isErrorLine": false },
+        { "lineNumber": 2, "expression": "چون اعشارش تمام نمی‌شود، یک عدد گنگ است.", "isErrorLine": true, "hintIfMissed": "آیا تکرار منظم رقم ۷ باعث نمی‌شود این عدد شکل کسری داشته باشد؟" }
+      ],
+      "primaryMisconceptionId": "mis_real_irrational_classify",
+      "distractorMisconceptionIds": ["mis_arith_slip", "mis_real_interval_endpoints", "mis_set_elem_vs_subset"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "اعشارِ نامختومِ متناوب همواره گویاست و به کسر تبدیل می‌شود: 0.777... = 7/9. فقط اعشار نامختوم غیرمتناوب گنگ است.", "isCorrect": true },
+        { "id": "w2", "text": "این عدد برابر 7/10 است چون بعد از ممیز ۷ آمده است.", "isCorrect": false },
+        { "id": "w3", "text": "هر عددی که سه نقطه داشته باشد حتماً گنگ است.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "نوع عدد 0.777... و معادل کسری آن کدام است؟",
+          "options": [
+            { "id": "s1", "text": "گویا و برابر 7/9", "isCorrect": true },
+            { "id": "s2", "text": "گنگ و برابر با √0.6", "isCorrect": false },
+            { "id": "s3", "text": "گویا و برابر 7/10", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "دو شرط با هم عدد گنگ می‌سازند: ۱) تمام نشدن (نامختوم) و ۲) نداشتن دوره تناوب منظم!"
+    },
+    {
+      "id": "case_ch2_03",
+      "chapterId": "math9_ch2",
+      "topicId": "math9_ch2_t1",
+      "title": "جذر عدد اعشاری با تعداد ارقام فرد",
+      "studentPersona": "حلِ امید",
+      "difficultyTier": "SIMPLE_COMPUTATIONAL",
+      "problemStatement": "تشخیص دهید √0.9 یک عدد گویاست یا گنگ.",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "۹ جذرش ۳ است و یک رقم اعشار دارد.", "isErrorLine": false },
+        { "lineNumber": 2, "expression": "پس √0.9 = 0.3 و یک عدد گویا است.", "isErrorLine": true, "hintIfMissed": "محاسبه کن 0.3 × 0.3 چند می‌شود؟ آیا 0.9 می‌شود یا 0.09؟" }
+      ],
+      "primaryMisconceptionId": "mis_arith_slip",
+      "distractorMisconceptionIds": ["mis_real_irrational_classify", "mis_pow_mul_exp", "mis_rad_sum_split"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "0.3² برابر 0.09 است نه 0.9! کسر 0.9 = 9/10 دارای مخرج ۱۰ (غیرمربع کامل) است؛ پس √(9/10) = 3/√10 عددی گنگ است.", "isCorrect": true },
+        { "id": "w2", "text": "√0.9 برابر 0.03 است و گویا است.", "isCorrect": false },
+        { "id": "w3", "text": "چون ۹ مربع کامل است جذر هیچ کسری از ۹ گنگ نمی‌شود.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "نمایش دقیق √0.9 کدام است؟",
+          "options": [
+            { "id": "s1", "text": "√(9/10) = 3 / √10  (گنگ)", "isCorrect": true },
+            { "id": "s2", "text": "0.3 (گویا)", "isCorrect": false },
+            { "id": "s3", "text": "0.03 (گویا)", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "عدد اعشاری وقتی جذر اعشاری رند دارد که تعداد ارقام بعد از ممیزش زوج باشد (مثل 0.09 نه 0.9)!"
+    },
+    {
+      "id": "case_ch2_04",
+      "chapterId": "math9_ch2",
+      "topicId": "math9_ch2_t1",
+      "title": "حاصل‌ضرب دو عدد گنگ",
+      "studentPersona": "حلِ فرزانه",
+      "difficultyTier": "CONCEPTUAL_MISCONCEPTION",
+      "problemStatement": "آیا عبارت (√8 + √2) × √2 یک عدد گنگ است؟",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "درون پرانتز √8 و √2 هر دو گنگ‌اند و بیرون هم √2 گنگ است.", "isErrorLine": false },
+        { "lineNumber": 2, "expression": "چون عمل بین عددهای گنگ انجام شده، حاصل قطعاً گنگ می‌ماند.", "isErrorLine": true, "hintIfMissed": "حاصل ضرب توزیعی (√8 × √2) + (√2 × √2) را حساب کن!" }
+      ],
+      "primaryMisconceptionId": "mis_real_irrational_classify",
+      "distractorMisconceptionIds": ["mis_rad_unlike_add", "mis_rad_sum_split", "mis_arith_slip"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "با پخش کردن ضرب داریم: √16 + √4 = 4 + 2 = 6 که عددی طبیعی و گویاست! حاصل‌ضرب دو عدد گنگ ممکن است گویا شود.", "isCorrect": true },
+        { "id": "w2", "text": "حاصل برابر √10 × √2 = √20 است و گنگ می‌ماند.", "isCorrect": false },
+        { "id": "w3", "text": "چون در پرانتز جمع داریم جواب √10 است.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "مقدار دقیق (√8 + √2) × √2 کدام است؟",
+          "options": [
+            { "id": "s1", "text": "√16 + √4 = 4 + 2 = 6 (گویا)", "isCorrect": true },
+            { "id": "s2", "text": "√10 × √2 = √20 (گنگ)", "isCorrect": false },
+            { "id": "s3", "text": "2√2 (گنگ)", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "مجموعه اعداد گنگ تحت جمع و ضرب بسته نیست؛ همیشه قبل از قضاوت، عبارت را ساده کن!"
+    },
+    {
+      "id": "case_ch2_05",
+      "chapterId": "math9_ch2",
+      "topicId": "math9_ch2_t2",
+      "title": "نقطه مرزیِ غایب در اشتراک بازه‌ها",
+      "studentPersona": "حلِ بهروز",
+      "difficultyTier": "SIGN_OR_PRIORITY",
+      "problemStatement": "اشتراک دو بازه [-2, 3) ∩ [3, 6] را بیابید.",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "بازه اول تا ۳ می‌رسد و بازه دوم از ۳ شروع می‌شود.", "isErrorLine": false },
+        { "lineNumber": 2, "expression": "پس عدد ۳ مشترک است و اشتراک برابر {3} می‌شود.", "isErrorLine": true, "hintIfMissed": "آیا در [-2, 3) کروشه داریم یا پرانتز؟ یعنی ۳ عضو بازه اول هست؟" }
+      ],
+      "primaryMisconceptionId": "mis_real_interval_endpoints",
+      "distractorMisconceptionIds": ["mis_set_elem_vs_subset", "mis_set_union_double_count", "mis_arith_slip"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "در بازه [-2, 3) علامت پرانتز یعنی ۳ عضو بازه اول نیست (فقط تا قبل از ۳). پس هیچ عدد مشترکی در هر دو بازه وجود ندارد و اشتراک برابر ∅ است.", "isCorrect": true },
+        { "id": "w2", "text": "اشتراک بازه (-2, 6) است.", "isCorrect": false },
+        { "id": "w3", "text": "چون هر دو بازه کنار هم‌اند اشتراکشان [3, 3] = ∅ نیست بلکه {3} است.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "نتیجه درست [-2, 3) ∩ [3, 6] کدام است؟",
+          "options": [
+            { "id": "s1", "text": "∅ (مجموعه تهی)", "isCorrect": true },
+            { "id": "s2", "text": "{3}", "isCorrect": false },
+            { "id": "s3", "text": "[-2, 6]", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "اگر نقطه مرزی در یکی توپر [ و در دیگری توخالی ) باشد، در اشتراک (∩) حذف می‌شود اما در اجتماع (∪) بازه‌ها را به هم می‌چسباند!"
+    },
+    {
+      "id": "case_ch2_06",
+      "chapterId": "math9_ch2",
+      "topicId": "math9_ch2_t2",
+      "title": "تله منفی در مقایسه رادیکال‌ها",
+      "studentPersona": "حلِ تارا",
+      "difficultyTier": "SIGN_OR_PRIORITY",
+      "problemStatement": "دو عدد -2√3 و -√10 را مقایسه کنید.",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "ابتدا ضریب ۲ را داخل رادیکال می‌بریم: 2√3 = √(4×3) = √12", "isErrorLine": false },
+        { "lineNumber": 2, "expression": "چون ۱۲ > ۱۰ است، پس -2√3 > -√10 می‌شود.", "isErrorLine": true, "hintIfMissed": "روی محور اعداد منفی، -√12 سمت چپ‌تر است یا -√10؟" }
+      ],
+      "primaryMisconceptionId": "mis_arith_slip",
+      "distractorMisconceptionIds": ["mis_real_abs_and_sqrt_sq", "mis_alg_ineq_flip", "mis_pow_neg_base_paren"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "درست است که √12 > √10، اما وقتی هر دو قرینه می‌شوند جهت نامساوی برعکس می‌گردد: -√12 < -√10، پس -2√3 < -√10.", "isCorrect": true },
+        { "id": "w2", "text": "2√3 برابر √6 است نه √12.", "isCorrect": false },
+        { "id": "w3", "text": "ضریب منفی نباید اصلاً در مقایسه لحاظ شود.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "مقایسه درست بین -2√3 و -√10 کدام است؟",
+          "options": [
+            { "id": "s1", "text": "-2√3 = -√12 < -√10", "isCorrect": true },
+            { "id": "s2", "text": "-2√3 = -√12 > -√10", "isCorrect": false },
+            { "id": "s3", "text": "-2√3 = -√6 > -√10", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "علامت منفی جهت نامساوی را برعکس می‌کند؛ عدد منفی با اندازه بزرگ‌تر، از مبدأ دورتر و در نتیجه کوچک‌تر است!"
+    },
+    {
+      "id": "case_ch2_07",
+      "chapterId": "math9_ch2",
+      "topicId": "math9_ch2_t3",
+      "title": "خروج بی‌قدرمطلق از زیر رادیکال!",
+      "studentPersona": "حلِ علیرضا",
+      "difficultyTier": "CONCEPTUAL_MISCONCEPTION",
+      "problemStatement": "حاصل √((-7)²) − √(3²) را به دست آورید.",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "توان ۲ با ریشه دوم خط می‌خورد: √((-7)²) = -7", "isErrorLine": true, "hintIfMissed": "ریشه دومِ یک عدد مثبت مثل 49 = (-7)² چطور می‌تواند منفی باشد؟" },
+        { "lineNumber": 2, "expression": "بنابراین -7 − 3 = -10", "isErrorLine": false }
+      ],
+      "primaryMisconceptionId": "mis_real_abs_and_sqrt_sq",
+      "distractorMisconceptionIds": ["mis_pow_neg_base_paren", "mis_arith_slip", "mis_rad_sum_split"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "همیشه √(x²) = |x| است نه خود x. یعنی √((-7)²) = |-7| = +7 و حاصل برابر 7 − 3 = 4 می‌شود.", "isCorrect": true },
+        { "id": "w2", "text": "(-7)² برابر -49 است و اصلاً رادیکال تعریف نمی‌شود.", "isCorrect": false },
+        { "id": "w3", "text": "باید -7 + 3 = -4 می‌نوشت.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "پاسخ صحیح √((-7)²) − √(3²) چیست؟",
+          "options": [
+            { "id": "s1", "text": "|-7| − |3| = 7 − 3 = 4", "isCorrect": true },
+            { "id": "s2", "text": "-7 − 3 = -10", "isCorrect": false },
+            { "id": "s3", "text": "7 + 3 = 10", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "قانون طلایی ریشه زوج: √(x²) را هرگز مستقیم ساده نکن؛ همیشه اول به |x| تبدیلش کن!"
+    },
+    {
+      "id": "case_ch2_08",
+      "chapterId": "math9_ch2",
+      "topicId": "math9_ch2_t2",
+      "title": "تفاضل دو بازه و خطای حذف نقطه مرزی",
+      "studentPersona": "حلِ کیانا",
+      "difficultyTier": "DOUBLE_ERROR",
+      "problemStatement": "اگر A = [-1, 4] و B = (2, 6) باشد، تفاضل A − B و B − A را بنویسید.",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "در A − B بازه (2, 4] حذف می‌شود پس A − B = [-1, 2)", "isErrorLine": true, "hintIfMissed": "آیا عدد ۲ عضو بازه B هست که از A حذف شده باشد؟" },
+        { "lineNumber": 2, "expression": "برای B − A داریم: B − A = [4, 6)", "isErrorLine": true, "hintIfMissed": "آیا عدد ۴ در A عضو بود؟ پس وقتی A را از B کم می‌کنیم ۴ حذف می‌شود یا می‌ماند؟" }
+      ],
+      "primaryMisconceptionId": "mis_real_interval_endpoints",
+      "secondaryMisconceptionId": "mis_set_diff_order_swap",
+      "distractorMisconceptionIds": ["mis_set_union_double_count", "mis_arith_slip"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "در A − B چون ۲ در B نیست، از A حذف نمی‌شود پس A − B = [-1, 2]. برعکس در B − A چون ۴ در A هست، از B حذف می‌شود پس B − A = (4, 6).", "isCorrect": true },
+        { "id": "w2", "text": "هر دو نقطه ۲ و ۴ باید کروشه [ ] داشته باشند.", "isCorrect": false },
+        { "id": "w3", "text": "A − B همان (-1, 2) و B − A همان (4, 6] است.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "بازه‌های دقیق A − B و B − A کدام‌اند؟",
+          "options": [
+            { "id": "s1", "text": "A − B = [-1, 2]  و  B − A = (4, 6)", "isCorrect": true },
+            { "id": "s2", "text": "A − B = [-1, 2)  و  B − A = [4, 6)", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "در تفاضل بازه‌ها کروشه و پرانتز معکوس عمل می‌کنند: اگر نقطه مرزی در مجموعه کم‌شونده نباشد، در جواب توپر می‌ماند و برعکس!"
+    },
+    {
+      "id": "case_ch2_09",
+      "chapterId": "math9_ch2",
+      "topicId": "math9_ch2_t3",
+      "title": "خارج کردن دو جمله منفی از قدرمطلق",
+      "studentPersona": "حلِ پدرام",
+      "difficultyTier": "SIGN_OR_PRIORITY",
+      "problemStatement": "حاصل |√5 − 3| + 2 را ساده کنید.",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "چون √5 < 3 است، عبارت داخل قدرمطلق منفی است.", "isErrorLine": false },
+        { "lineNumber": 2, "expression": "پس منفی می‌کنیم: |√5 − 3| = -√5 − 3", "isErrorLine": true, "hintIfMissed": "قرینه (√5 − 3) علامت ۳ را هم تغییر می‌دهد نه فقط √5!" }
+      ],
+      "primaryMisconceptionId": "mis_real_abs_and_sqrt_sq",
+      "secondaryMisconceptionId": "mis_alg_minus_paren",
+      "distractorMisconceptionIds": ["mis_arith_slip", "mis_rad_unlike_add"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "قرینه (√5 − 3) برابر -(√5 − 3) = -√5 + 3 = 3 − √5 است؛ پس حاصل کل برابر (3 − √5) + 2 = 5 − √5 می‌شود.", "isCorrect": true },
+        { "id": "w2", "text": "√5 − 3 مثبت است پس تغییر نمی‌کند.", "isCorrect": false },
+        { "id": "w3", "text": "باید بنویسد √5 + 3 + 2.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "مقدار ساده‌شده |√5 − 3| + 2 کدام است؟",
+          "options": [
+            { "id": "s1", "text": "(3 − √5) + 2 = 5 − √5", "isCorrect": true },
+            { "id": "s2", "text": "(-√5 − 3) + 2 = -√5 − 1", "isCorrect": false },
+            { "id": "s3", "text": "√5 − 1", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "قدرمطلق تفاضل دو عدد یعنی «بزرگ‌تر منهای کوچک‌تر»! پس |√5 − 3| خیلی سریع می‌شود 3 − √5."
+    },
+    {
+      "id": "case_ch2_10",
+      "chapterId": "math9_ch2",
+      "topicId": "math9_ch2_t3",
+      "title": "فاصله دو نقطه منفی روی محور",
+      "studentPersona": "حلِ مهسا",
+      "difficultyTier": "SIMPLE_COMPUTATIONAL",
+      "problemStatement": "فاصله بین دو نقطه A(-5) و B(2) روی محور اعداد چقدر است؟",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "فاصله = |-5 + 2| = |-3| = 3", "isErrorLine": true, "hintIfMissed": "فرمول فاصله دو نقطه قدرمطلقِ تفاضلشان است (|a − b|) نه قدرمطلقِ جمع!" }
+      ],
+      "primaryMisconceptionId": "mis_arith_slip",
+      "distractorMisconceptionIds": ["mis_real_abs_and_sqrt_sq", "mis_alg_minus_paren", "mis_set_diff_order_swap"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "فاصله دو نقطه روی محور برابر |-5 − 2| = |-7| = 7 واحد است (از ۵- تا ۰ پنج واحد و تا ۲ دو واحد دیگر).", "isCorrect": true },
+        { "id": "w2", "text": "فاصله برابر -7 است.", "isCorrect": false },
+        { "id": "w3", "text": "فاصله برابر |-5| − |2| = 3 است.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "محاسبه صحیح فاصله A(-5) و B(2) کدام است؟",
+          "options": [
+            { "id": "s1", "text": "|2 − (-5)| = |7| = 7", "isCorrect": true },
+            { "id": "s2", "text": "|-5 + 2| = 3", "isCorrect": false },
+            { "id": "s3", "text": "-5 − 2 = -7", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "فاصله دو طرفِ صفر همیشه با هم جمع می‌شوند؛ قدرمطلقِ تفاضل |a − b| این کار را دقیق انجام می‌دهد."
+    },
+    {
+      "id": "case_ch2_11",
+      "chapterId": "math9_ch2",
+      "topicId": "math9_ch2_t3",
+      "title": "توزبع غلط قدرمطلق روی جمع",
+      "studentPersona": "حلِ فرید",
+      "difficultyTier": "CONCEPTUAL_MISCONCEPTION",
+      "problemStatement": "عبارت |x + 3| را برای x = -5 بررسی کنید و نشان دهید آیا با |x| + 3 برابر است؟",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "قدرمطلق همیشه پخش می‌شود: |x + 3| = |x| + |3|", "isErrorLine": true, "hintIfMissed": "مقدار x = -5 را جداگانه در دو طرف امتحان کن!" },
+        { "lineNumber": 2, "expression": "در x = -5 می‌شود |-5| + 3 = 8", "isErrorLine": false }
+      ],
+      "primaryMisconceptionId": "mis_real_abs_and_sqrt_sq",
+      "distractorMisconceptionIds": ["mis_rad_sum_split", "mis_arith_slip", "mis_alg_minus_paren"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "در x = -5 داریم |-5 + 3| = |-2| = 2 در حالی که |-5| + |3| = 8. قدرمطلق روی جمع توزیع نمی‌شود (|a+b| ≤ |a|+|b|).", "isCorrect": true },
+        { "id": "w2", "text": "|-5 + 3| برابر -2 است نه 2.", "isCorrect": false },
+        { "id": "w3", "text": "برای هیچ عددی |a + b| با |a| + |b| برابر نیست.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "مقدار درست |-5 + 3| و رابطه کلی قدرمطلق جمع کدام است؟",
+          "options": [
+            { "id": "s1", "text": "|-5 + 3| = 2  و  |a + b| ≤ |a| + |b|", "isCorrect": true },
+            { "id": "s2", "text": "|-5 + 3| = 8  و  |a + b| = |a| + |b|", "isCorrect": false },
+            { "id": "s3", "text": "|-5 + 3| = -2  و  |a + b| ≥ |a| + |b|", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "فقط وقتی هر دو عدد هم‌علامت (یا صفر) باشند قدرمطلقِ جمع برابر جمعِ قدرمطلق‌هاست!"
+    },
+    {
+      "id": "case_ch2_12",
+      "chapterId": "math9_ch2",
+      "topicId": "math9_ch2_t3",
+      "title": "معادله قدرمطلق با دو خطای هم‌زمان",
+      "studentPersona": "حلِ دانا",
+      "difficultyTier": "DOUBLE_ERROR",
+      "problemStatement": "معادله |x − 3| + 5 = 2 را حل کنید.",
+      "suspectLines": [
+        { "lineNumber": 1, "expression": "بدون انتقال ۵ می‌نویسیم: x − 3 + 5 = 2 و x − 3 + 5 = -2", "isErrorLine": true, "hintIfMissed": "پیش از برداشتن قدرمطلق، باید ۵ را به طرف دیگر منتقل کنی!" },
+        { "lineNumber": 2, "expression": "پس x = 0 یا x = -4 هر دو جواب معادله‌اند.", "isErrorLine": true, "hintIfMissed": "وقتی ۵ را ببری سمت راست می‌شود |x − 3| = -3؛ آیا قدرمطلق می‌تواند منفی شود؟" }
+      ],
+      "primaryMisconceptionId": "mis_real_abs_and_sqrt_sq",
+      "secondaryMisconceptionId": "mis_arith_slip",
+      "distractorMisconceptionIds": ["mis_alg_minus_paren", "mis_real_interval_endpoints"],
+      "whyWrongOptions": [
+        { "id": "w1", "text": "ابتدا قدرمطلق را تنها می‌کنیم: |x − 3| = 2 − 5 = -3. چون قدرمطلق هرگز منفی نمی‌شود، این معادله هیچ جوابی ندارد (∅).", "isCorrect": true },
+        { "id": "w2", "text": "چون |x − 3| = -3 می‌شود باید خروجی منفی برداریم یعنی x − 3 = 3.", "isCorrect": false },
+        { "id": "w3", "text": "جواب درست فقط x = 0 است.", "isCorrect": false }
+      ],
+      "solutionBuilderSteps": [
+        {
+          "slotPrompt": "پس از تنها کردن قدرمطلق چه معادله‌ای حاصل می‌شود و جواب چیست؟",
+          "options": [
+            { "id": "s1", "text": "|x − 3| = -3  ←  ناممکن، معادله جواب ندارد (∅)", "isCorrect": true },
+            { "id": "s2", "text": "|x − 3| = 3  ←  x = 6 یا x = 0", "isCorrect": false }
+          ]
+        }
+      ],
+      "detectiveClosingNote": "قانون اول معادلات قدرمطلقی: اول قدرمطلق را تنها کن! اگر طرف دیگر منفی شد، بی‌درنگ بگو جواب ندارد."
+    }
+  ],
+  "teachDetectiveCases": [
+    {
+      "id": "teach_ch2_01",
+      "chapterId": "math9_ch2",
+      "topicId": "math9_ch2_t3",
+      "title": "افشای توزیع نادرست قدرمطلق روی جمع",
+      "relatedMisconceptionId": "mis_real_abs_and_sqrt_sq",
+      "detectiveWrongBelief": "کارآگاه باور دارد قدرمطلق همیشه روی جمع هم پخش می‌شود و همیشه داریم |a + b| = |a| + |b|.",
+      "evaluationRule": "ABS_VALUE_SUM_NOT_SUM_ABS",
+      "firstVarLabel": "عدد اول (a)",
+      "secondVarLabel": "عدد دوم (b)",
+      "candidateFirstValues": [-5, -3, 2, 4],
+      "candidateSecondValues": [-2, 3, 5],
+      "diagram": {
+        "id": "diag_teach_ch2_01",
+        "type": "NUMBER_LINE",
+        "title": "اثر خنثی‌سازی علامت‌های مخالف روی محور",
+        "caption": "وقتی یکی مثبت و یکی منفی است، در جمع به سمت صفر برمی‌گردند اما در جمع قدرمطلق‌ها فاصله‌ها جمع می‌شوند.",
+        "numberLineSpec": {
+          "minValue": -5,
+          "maxValue": 6,
+          "showOrigin": true,
+          "points": [
+            { "value": -3.0, "label": "a = -3", "isHollow": false },
+            { "value": 2.0, "label": "-3 + 5 = 2", "isHollow": false },
+            { "value": 5.0, "label": "b = 5", "isHollow": false }
+          ]
+        }
+      },
+      "reasoningBlanks": [
+        {
+          "prompt": "چه زمانی |a + b| اکیداً کوچک‌تر از |a| + |b| می‌شود؟",
+          "options": [
+            "وقتی a و b غیرهم‌علامت باشند (یکی مثبت و یکی منفی)، چون در جمع اثر یکدیگر را خنثی می‌کنند.",
+            "وقتی هر دو عدد مثبت باشند.",
+            "وقتی یکی از عددها صفر باشد."
+          ],
+          "correctOption": "وقتی a و b غیرهم‌علامت باشند (یکی مثبت و یکی منفی)، چون در جمع اثر یکدیگر را خنثی می‌کنند."
+        }
+      ],
+      "convincedMessage": "فهمیدم! وقتی دو عدد علامت مخالف دارند در جمع همدیگر را کم می‌کنند، پس |a + b| ≤ |a| + |b| برقرار است.",
+      "counterExampleHint": "برای نقض ادعا باید یک عدد مثبت و یک عدد منفی (غیرهم‌علامت) انتخاب کنی."
+    },
+    {
+      "id": "teach_ch2_02",
+      "chapterId": "math9_ch2",
+      "topicId": "math9_ch2_t3",
+      "title": "آیا √(x²) همیشه برابر خود x است؟",
+      "relatedMisconceptionId": "mis_real_abs_and_sqrt_sq",
+      "detectiveWrongBelief": "کارآگاه می‌گوید توان ۲ و ریشه دوم همیشه همدیگر را خط می‌زنند و برای هر عدد حقیقی x داریم √(x²) = x.",
+      "evaluationRule": "SQRT_OF_SQUARE_ABS",
+      "firstVarLabel": "مقدار عددی x",
+      "secondVarLabel": "ضریب کمکی (بدون اثر)",
+      "candidateFirstValues": [-5, -4, -2, 0, 3, 5],
+      "candidateSecondValues": [0, 1],
+      "reasoningBlanks": [
+        {
+          "prompt": "چرا به ازای عددهای منفی، √(x²) با x برابر نیست و باید |x| نوشته شود؟",
+          "options": [
+            "زیرا به توان ۲ رساندن، عدد منفی را مثبت می‌کند و ریشه دوم همیشه خروجی نامنفی دارد؛ بنابراین √(x²) = |x| = -x.",
+            "زیرا جذر عددهای منفی وجود ندارد حتی اگر به توان ۲ برسند.",
+            "زیرا توان ۲ روی منفی تأثیری ندارد."
+          ],
+          "correctOption": "زیرا به توان ۲ رساندن، عدد منفی را مثبت می‌کند و ریشه دوم همیشه خروجی نامنفی دارد؛ بنابراین √(x²) = |x| = -x."
+        }
+      ],
+      "convincedMessage": "کاملاً قانع شدم! برای x های مثبت √(x²) = x است ولی به طور کلی همیشه √(x²) = |x| می‌شود.",
+      "counterExampleHint": "عددهای مثبت ادعا را نقض نمی‌کنند؛ یک مقدار منفی برای x (مثل -4) امتحان کن!"
+    },
+    {
+      "id": "teach_ch2_03",
+      "chapterId": "math9_ch2",
+      "topicId": "math9_ch2_t3",
+      "title": "نامساوی مثلثی در محاسبه خطا و فاصله",
+      "relatedMisconceptionId": "mis_real_abs_and_sqrt_sq",
+      "detectiveWrongBelief": "کارآگاه ادعا می‌کند اگر جابه‌جایی اول a و جابه‌جایی دوم b باشد، قدرمطلق مجموع جابه‌جایی‌ها با مجموع مسافت‌های پیموده‌شده برابر است.",
+      "evaluationRule": "ABS_VALUE_SUM_NOT_SUM_ABS",
+      "firstVarLabel": "جابه‌جایی اول (a)",
+      "secondVarLabel": "جابه‌جایی دوم (b)",
+      "candidateFirstValues": [-4, -1, 3, 6],
+      "candidateSecondValues": [-3, 2, 4],
+      "reasoningBlanks": [
+        {
+          "prompt": "اگر ۵ قدم به راست و ۳ قدم به چپ (برخلاف جهت) حرکت کنیم، مسافت پیموده‌شده در برابر جابه‌جایی نهایی چگونه است؟",
+          "options": [
+            "مسافت پیموده شده |5| + |-3| = 8 قدم است، اما فاصله نهایی از مبدأ |5 + (-3)| = 2 قدم است.",
+            "هر دو برابر ۸ قدم هستند.",
+            "جابه‌جایی نهایی از مسافت کل بیشتر است."
+          ],
+          "correctOption": "مسافت پیموده شده |5| + |-3| = 8 قدم است، اما فاصله نهایی از مبدأ |5 + (-3)| = 2 قدم است."
+        }
+      ],
+      "convincedMessage": "چه مثال ملموسی! در حرکت رفت و برگشت، جابه‌جایی نهایی کوچک‌تر از کل مسافت پیموده‌شده است.",
+      "counterExampleHint": "یک حرکت رو به جلو (مثبت) و یک حرکت رو به عقب (منفی) انتخاب کن."
+    }
+  ],
+  "practiceExercises": [
+    {
+      "id": "prac_ch2_01",
+      "chapterId": "math9_ch2",
+      "topicId": "math9_ch2_t1",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "BASIC",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "در میان عددهای زیر، کدام یک عدد گنگ است؟",
+      "options": [
+        { "id": "o1", "text": "π / 2", "isCorrect": true },
+        { "id": "o2", "text": "√1.44", "isCorrect": false, "misconceptionHintId": "mis_real_irrational_classify" },
+        { "id": "o3", "text": "0.272727...", "isCorrect": false, "misconceptionHintId": "mis_real_irrational_classify" },
+        { "id": "o4", "text": "√(25 / 49)", "isCorrect": false, "misconceptionHintId": "mis_real_irrational_classify" }
+      ],
+      "finalAnswerSummary": "π / 2",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "ساده‌سازی گزینه‌های رادیکالی و متناوب", "mathematicalWork": "√1.44 = 1.2 = 6/5  |  √(25/49) = 5/7  |  0.272727... = 27/99 = 3/11", "explanation": "هر سه گزینه دیگر قابل تبدیل به کسر صحیح هستند و گویایند." },
+        { "stepNumber": 2, "title": "بررسی π / 2", "mathematicalWork": "π ∈ ℚ' ,  2 ∈ ℚ − {0}  ⇒  π/2 ∈ ℚ'", "explanation": "تقسیم یک عدد گنگ بر عدد گویای غیرصفر همچنان گنگ است." }
+      ],
+      "commonPitfallNote": "اعداد متناوب مانند ...0.2727 و رادیکال‌های رند مثل √1.44 = 1.2 عدد گویا هستند.",
+      "relatedMisconceptionId": "mis_real_irrational_classify",
+      "prerequisiteNodeId": "math9_ch2_t1"
+    },
+    {
+      "id": "prac_ch2_02",
+      "chapterId": "math9_ch2",
+      "topicId": "math9_ch2_t1",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "INTERMEDIATE",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "برای ساختن نقطه √10 روی محور اعداد از مبدأ با مثلث قائم‌الزاویه، اضلاع زاویه قائمه را کدام می‌توان انتخاب کرد؟",
+      "options": [
+        { "id": "o1", "text": "۱ و ۳", "isCorrect": true },
+        { "id": "o2", "text": "۲ و ۳", "isCorrect": false, "misconceptionHintId": "mis_rad_sum_split" },
+        { "id": "o3", "text": "۲ و ۸", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o4", "text": "۴ و ۶", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" }
+      ],
+      "finalAnswerSummary": "۱ و ۳",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "استفاده از قضیه فیثاغورس", "mathematicalWork": "a² + b² = 10", "explanation": "مجموع مربعات دو ضلع قائمه باید برابر ۱۰ شود." },
+        { "stepNumber": 2, "title": "تجزیه ۱۰ به مجموع دو مربع کامل", "mathematicalWork": "1² + 3² = 1 + 9 = 10  →  وتر = √10", "explanation": "اضلاع ۱ و ۳ دقیقاً وتر به طول √10 می‌سازند." }
+      ],
+      "commonPitfallNote": "جمع کردن مستقیم اضلاع (2 + 8 = 10 یا 4 + 6 = 10) بدون توان ۲ خطاست.",
+      "relatedMisconceptionId": "mis_arith_slip",
+      "prerequisiteNodeId": "math9_ch2_t1"
+    },
+    {
+      "id": "prac_ch2_03",
+      "chapterId": "math9_ch2",
+      "topicId": "math9_ch2_t1",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "INTERMEDIATE",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "حاصل عبارت (√50 − √18) / √2 کدام است و در کدام مجموعه قرار می‌گیرد؟",
+      "options": [
+        { "id": "o1", "text": "2 — عددی طبیعی و گویا", "isCorrect": true },
+        { "id": "o2", "text": "2√2 — عددی گنگ", "isCorrect": false, "misconceptionHintId": "mis_rad_unlike_add" },
+        { "id": "o3", "text": "4 — عددی طبیعی و گویا", "isCorrect": false, "misconceptionHintId": "mis_rad_unlike_add" },
+        { "id": "o4", "text": "√16 — عددی گنگ", "isCorrect": false, "misconceptionHintId": "mis_real_irrational_classify" }
+      ],
+      "finalAnswerSummary": "2 — عددی طبیعی و گویا",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "ساده‌سازی صورت", "mathematicalWork": "√50 = 5√2   |   √18 = 3√2  ⇒  5√2 − 3√2 = 2√2", "explanation": "هر دو رادیکال بر حسب √2 ساده و تفریق می‌شوند." },
+        { "stepNumber": 2, "title": "تقسیم بر √2", "mathematicalWork": "(2√2) / √2 = 2 ∈ ℕ ⊂ ℚ", "explanation": "عامل √2 ساده می‌شود و عدد صحیح ۲ به دست می‌آید." }
+      ],
+      "commonPitfallNote": "کم کردن ۵۰ − ۱۸ = ۳۲ و نوشتن √32 / √2 = √16 = 4 خطای جمع و تفریق زیر رادیکال است.",
+      "relatedMisconceptionId": "mis_rad_unlike_add",
+      "prerequisiteNodeId": "math9_ch2_t1"
+    },
+    {
+      "id": "prac_ch2_04",
+      "chapterId": "math9_ch2",
+      "topicId": "math9_ch2_t1",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "ADVANCED",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "کدام گزاره درباره عددهای گویا و گنگ همواره درست است؟",
+      "options": [
+        { "id": "o1", "text": "مجموع یک عدد گویای غیرصفر و یک عدد گنگ همواره گنگ است.", "isCorrect": true },
+        { "id": "o2", "text": "مجموع دو عدد گنگ همواره یک عدد گنگ است.", "isCorrect": false, "misconceptionHintId": "mis_real_irrational_classify" },
+        { "id": "o3", "text": "حاصل‌ضرب هر عدد گویا در یک عدد گنگ همواره گنگ است.", "isCorrect": false, "misconceptionHintId": "mis_real_irrational_classify" },
+        { "id": "o4", "text": "بین دو عدد گویای متوالی، فقط تعداد متناهی عدد گنگ وجود دارد.", "isCorrect": false, "misconceptionHintId": "mis_real_irrational_classify" }
+      ],
+      "finalAnswerSummary": "مجموع یک عدد گویای غیرصفر و یک عدد گنگ همواره گنگ است.",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "اثبات با برهان خلف برای گزینه درست", "mathematicalWork": "اگر r + i = q (گویا) باشد ⇒ i = q − r (گویا)، تناقض!", "explanation": "اگر جمع یک گویا و یک گنگ گویا می‌شد، تفاضل دو عدد گویا عدد گنگ را می‌ساخت که غیرممکن است." },
+        { "stepNumber": 2, "title": "مثال نقض سایر گزینه‌ها", "mathematicalWork": "(2+√3)+(2−√3)=4 ∈ ℚ  |  0 × √5 = 0 ∈ ℚ", "explanation": "جمع دو عدد گنگ می‌تواند گویا شود و ضرب ۰ در گنگ برابر صفر (گویا) است." }
+      ],
+      "commonPitfallNote": "عدد صفر تنها استثنای ضرب گویا در گنگ است (0 × √2 = 0 ∈ ℚ).",
+      "relatedMisconceptionId": "mis_real_irrational_classify",
+      "prerequisiteNodeId": "math9_ch2_t1"
+    },
+    {
+      "id": "prac_ch2_05",
+      "chapterId": "math9_ch2",
+      "topicId": "math9_ch2_t2",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "BASIC",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "مطابق محور اعداد زیر، حاصل اشتراک [-2, 3) ∩ (0, 5] کدام است؟",
+      "diagram": {
+        "id": "diag_prac_ch2_05",
+        "type": "NUMBER_LINE",
+        "title": "هم‌پوشانی بازه‌های [-2, 3) و (0, 5]",
+        "numberLineSpec": {
+          "minValue": -3,
+          "maxValue": 6,
+          "showOrigin": true,
+          "points": [
+            { "value": -2.0, "label": "-2", "isHollow": false },
+            { "value": 0.0, "label": "0", "isHollow": true },
+            { "value": 3.0, "label": "3", "isHollow": true },
+            { "value": 5.0, "label": "5", "isHollow": false }
+          ],
+          "intervals": [
+            { "startValue": -2.0, "endValue": 3.0, "startInclusive": true, "endInclusive": false, "label": "[-2, 3)" },
+            { "startValue": 0.0, "endValue": 5.0, "startInclusive": false, "endInclusive": true, "label": "(0, 5]" }
+          ]
+        }
+      },
+      "options": [
+        { "id": "o1", "text": "(0, 3)", "isCorrect": true },
+        { "id": "o2", "text": "[0, 3]", "isCorrect": false, "misconceptionHintId": "mis_real_interval_endpoints" },
+        { "id": "o3", "text": "[-2, 5]", "isCorrect": false, "misconceptionHintId": "mis_set_union_double_count" },
+        { "id": "o4", "text": "(0, 3]", "isCorrect": false, "misconceptionHintId": "mis_real_interval_endpoints" }
+      ],
+      "finalAnswerSummary": "(0, 3)",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "تعیین حدود ناحیه هم‌پوشانی", "mathematicalWork": "از 0 تا 3 هر دو بازه نقاط مشترک دارند.", "explanation": "نقاط بین ۰ و ۳ درون هر دو بازه قرار دارند." },
+        { "stepNumber": 2, "title": "بررسی نقاط مرزی ۰ و ۳", "mathematicalWork": "0 ∉ (0, 5]  و  3 ∉ [-2, 3)  ⇒  هر دو پرانتز باز می‌گیرند: (0, 3)", "explanation": "نقطه ۰ در بازه دوم نیست و نقطه ۳ در بازه اول نیست؛ پس هیچ‌کدام در اشتراک نیستند." }
+      ],
+      "commonPitfallNote": "برای اشتراک دو بازه فقط در صورتی کروشه [ ] می‌آید که نقطه مرزی در هر دو بازه موجود باشد.",
+      "relatedMisconceptionId": "mis_real_interval_endpoints",
+      "prerequisiteNodeId": "math9_ch2_t2"
+    },
+    {
+      "id": "prac_ch2_06",
+      "chapterId": "math9_ch2",
+      "topicId": "math9_ch2_t2",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "INTERMEDIATE",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "اگر A = [-4, 1) و B = [-1, 5) باشد، حاصل (A ∪ B) − (A ∩ B) کدام است؟",
+      "options": [
+        { "id": "o1", "text": "[-4, -1) ∪ [1, 5)", "isCorrect": true },
+        { "id": "o2", "text": "[-4, -1] ∪ (1, 5)", "isCorrect": false, "misconceptionHintId": "mis_real_interval_endpoints" },
+        { "id": "o3", "text": "[-1, 1)", "isCorrect": false, "misconceptionHintId": "mis_set_diff_order_swap" },
+        { "id": "o4", "text": "[-4, 5)", "isCorrect": false, "misconceptionHintId": "mis_set_union_double_count" }
+      ],
+      "finalAnswerSummary": "[-4, -1) ∪ [1, 5)",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "محاسبه اجتماع و اشتراک", "mathematicalWork": "A ∪ B = [-4, 5)   |   A ∩ B = [-1, 1)", "explanation": "نقطه -1 در هر دو بازه هست (کروشه) ولی نقطه 1 در A نیست (پرانتز)." },
+        { "stepNumber": 2, "title": "حذف اشتراک از اجتماع", "mathematicalWork": "[-4, 5) − [-1, 1) = [-4, -1) ∪ [1, 5)", "explanation": "چون -1 در [-1, 1) هست حذف می‌شود (پرانتز باز) و چون 1 در [-1, 1) نیست در بخش دوم باقی می‌ماند (کروشه بسته)." }
+      ],
+      "commonPitfallNote": "تغییر پرانتز به کروشه و برعکس در مرزهای -1 و 1 هنگام تفاضل، مهم‌ترین چالش بازه‌هاست.",
+      "relatedMisconceptionId": "mis_real_interval_endpoints",
+      "prerequisiteNodeId": "math9_ch2_t2"
+    },
+    {
+      "id": "prac_ch2_07",
+      "chapterId": "math9_ch2",
+      "topicId": "math9_ch2_t2",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "INTERMEDIATE",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "با توجه به اینکه √12 ≈ 3.464 است، مقدار تقریبی عدد √12 − 2 با گرد کردن تا یک رقم اعشار کدام است؟",
+      "options": [
+        { "id": "o1", "text": "1.5", "isCorrect": true },
+        { "id": "o2", "text": "1.4", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o3", "text": "1.46", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o4", "text": "2.5", "isCorrect": false, "misconceptionHintId": "mis_rad_sum_split" }
+      ],
+      "finalAnswerSummary": "1.5",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "محاسبه مقدار عددی با دقت کافی", "mathematicalWork": "√12 − 2 ≈ 3.464 − 2 = 1.464", "explanation": "ابتدا تفاضل را انجام می‌دهیم." },
+        { "stepNumber": 2, "title": "گرد کردن تا یک رقم اعشار", "mathematicalWork": "رقم دهم = ۴ ، رقم صدم = ۶ ≥ ۵  ⇒  گردشده = 1.5", "explanation": "چون رقم بعد از ۴ برابر ۶ است، رقم دهم یک واحد افزایش می‌یابد." }
+      ],
+      "commonPitfallNote": "بریدن رقم‌های اضافی بدون نگاه کردن به رقم ۶ باعث نوشتن ۱.۴ (قطع کردن به جای گرد کردن) می‌شود.",
+      "relatedMisconceptionId": "mis_arith_slip",
+      "prerequisiteNodeId": "math9_ch2_t2"
+    },
+    {
+      "id": "prac_ch2_08",
+      "chapterId": "math9_ch2",
+      "topicId": "math9_ch2_t2",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "ADVANCED",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "کدام نامساوی درباره ترتیب چهار عدد A = -√20 ، B = -3√2 ، C = -4.5 و D = -√19 صحیح است؟",
+      "options": [
+        { "id": "o1", "text": "C < A < D < B", "isCorrect": true },
+        { "id": "o2", "text": "B < D < A < C", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o3", "text": "A < C < D < B", "isCorrect": false, "misconceptionHintId": "mis_pow_neg_base_paren" },
+        { "id": "o4", "text": "C < B < D < A", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" }
+      ],
+      "finalAnswerSummary": "C < A < D < B",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "تبدیل قدرمطلق همه به رادیکال واحد", "mathematicalWork": "|A|=√20  |  |B|=√(9×2)=√18  |  |C|=√(4.5²)=√20.25  |  |D|=√19", "explanation": "4.5² = 20.25 و 3√2 = √18 است." },
+        { "stepNumber": 2, "title": "مرتب‌سازی اعداد منفی (معکوس قدرمطلق)", "mathematicalWork": "√18 < √19 < √20 < √20.25  ⇒  -√20.25 < -√20 < -√19 < -√18  ⇒  C < A < D < B", "explanation": "بزرگ‌ترین قدرمطلق در سمت منفی‌ها، کوچک‌ترین عدد است." }
+      ],
+      "commonPitfallNote": "فراموش کردن معکوس شدن ترتیب برای اعداد منفی باعث می‌شود گزینه برعکس (B < D < A < C) انتخاب شود.",
+      "relatedMisconceptionId": "mis_pow_neg_base_paren",
+      "prerequisiteNodeId": "math9_ch2_t2"
+    },
+    {
+      "id": "prac_ch2_09",
+      "chapterId": "math9_ch2",
+      "topicId": "math9_ch2_t3",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "BASIC",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "حاصل عبارت |3 − √11| + √((√11 − 4)²) کدام است؟",
+      "options": [
+        { "id": "o1", "text": "1", "isCorrect": true },
+        { "id": "o2", "text": "2√11 − 7", "isCorrect": false, "misconceptionHintId": "mis_real_abs_and_sqrt_sq" },
+        { "id": "o3", "text": "7", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o4", "text": "-1", "isCorrect": false, "misconceptionHintId": "mis_real_abs_and_sqrt_sq" }
+      ],
+      "finalAnswerSummary": "1",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "تعیین محدوده √11", "mathematicalWork": "3 = √9 < √11 < √16 = 4", "explanation": "عدد √11 بین ۳ و ۴ است." },
+        { "stepNumber": 2, "title": "خارج کردن از قدرمطلق و رادیکال", "mathematicalWork": "|3 − √11| = √11 − 3   |   √((√11 − 4)²) = |√11 − 4| = 4 − √11", "explanation": "هر دو تفاضل منفی بوده‌اند و قرینه می‌شوند." },
+        { "stepNumber": 3, "title": "جمع نهایی", "mathematicalWork": "(√11 − 3) + (4 − √11) = 1", "explanation": "جملات √11 و -√11 با هم حذف می‌شوند." }
+      ],
+      "commonPitfallNote": "بیرون آوردن √((√11 − 4)²) به صورت √11 − 4 بدون قدرمطلق بزرگ‌ترین دام این سؤال است.",
+      "relatedMisconceptionId": "mis_real_abs_and_sqrt_sq",
+      "prerequisiteNodeId": "math9_ch2_t3"
+    },
+    {
+      "id": "prac_ch2_10",
+      "chapterId": "math9_ch2",
+      "topicId": "math9_ch2_t3",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "INTERMEDIATE",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "معادله |3x + 6| = 9 چند ریشه دارد و مجموع ریشه‌های آن کدام است؟",
+      "options": [
+        { "id": "o1", "text": "۲ ریشه با مجموع -4", "isCorrect": true },
+        { "id": "o2", "text": "۲ ریشه با مجموع 0", "isCorrect": false, "misconceptionHintId": "mis_real_abs_and_sqrt_sq" },
+        { "id": "o3", "text": "۲ ریشه با مجموع +4", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o4", "text": "فقط ۱ ریشه برابر 1", "isCorrect": false, "misconceptionHintId": "mis_real_abs_and_sqrt_sq" }
+      ],
+      "finalAnswerSummary": "۲ ریشه با مجموع -4 (x=1 و x=-5)",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "تشکیل دو معادله خطی", "mathematicalWork": "3x + 6 = 9  ⇒  3x = 3  ⇒  x₁ = 1   |   3x + 6 = -9  ⇒  3x = -15  ⇒  x₂ = -5", "explanation": "درون قدرمطلق می‌تواند برابر +9 یا -9 باشد." },
+        { "stepNumber": 2, "title": "محاسبه مجموع ریشه‌ها", "mathematicalWork": "x₁ + x₂ = 1 + (-5) = -4", "explanation": "مجموع دو ریشه برابر ۴- است." }
+      ],
+      "commonPitfallNote": "قرینه کردن ریشه اول (x₁ = 1 ← x₂ = -1) به جای حل معادله دوم سبب می‌شود مجموع صفر به دست آید.",
+      "relatedMisconceptionId": "mis_real_abs_and_sqrt_sq",
+      "prerequisiteNodeId": "math9_ch2_t3"
+    },
+    {
+      "id": "prac_ch2_11",
+      "chapterId": "math9_ch2",
+      "topicId": "math9_ch2_t3",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "INTERMEDIATE",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "اگر a < 0 < b و |a| > |b| باشد، حاصل ساده‌شده عبارت |a + b| + |b − a| کدام است؟",
+      "options": [
+        { "id": "o1", "text": "-2a", "isCorrect": true },
+        { "id": "o2", "text": "2b", "isCorrect": false, "misconceptionHintId": "mis_real_abs_and_sqrt_sq" },
+        { "id": "o3", "text": "2a", "isCorrect": false, "misconceptionHintId": "mis_real_abs_and_sqrt_sq" },
+        { "id": "o4", "text": "0", "isCorrect": false, "misconceptionHintId": "mis_alg_minus_paren" }
+      ],
+      "finalAnswerSummary": "-2a",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "تعیین علامت a + b و b − a", "mathematicalWork": "چون a منفی، b مثبت و |a| > |b| است:  a + b < 0   |   چون b > a است:  b − a > 0", "explanation": "مجموع دو عدد غیرهم‌علامت هم‌علامتِ عدد با قدرمطلق بزرگ‌تر (یعنی منفی) است." },
+        { "stepNumber": 2, "title": "باز کردن قدرمطلق‌ها", "mathematicalWork": "|a + b| = -(a + b) = -a − b   |   |b − a| = b − a", "explanation": "عبارت اول قرینه می‌شود و عبارت دوم بدون تغییر می‌ماند." },
+        { "stepNumber": 3, "title": "جمع جبری", "mathematicalWork": "(-a − b) + (b − a) = -2a", "explanation": "دقت کنید چون a < 0 است، -2a عددی مثبت خواهد بود." }
+      ],
+      "commonPitfallNote": "تصور کردن اینکه چون -2a علامت منفی دارد پس نمی‌تواند حاصل جمع دو قدرمطلق باشد غلط است؛ وقتی a منفی باشد، -2a مثبت است!",
+      "relatedMisconceptionId": "mis_real_abs_and_sqrt_sq",
+      "prerequisiteNodeId": "math9_ch2_t3"
+    },
+    {
+      "id": "prac_ch2_12",
+      "chapterId": "math9_ch2",
+      "topicId": "math9_ch2_t3",
+      "kind": "LESSON_EXERCISE",
+      "difficulty": "ADVANCED",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "برای کدام مقدار x رابطه |x + 4| + |x − 2| = 6 برقرار نیست؟",
+      "options": [
+        { "id": "o1", "text": "x = 3", "isCorrect": true },
+        { "id": "o2", "text": "x = -4", "isCorrect": false, "misconceptionHintId": "mis_real_abs_and_sqrt_sq" },
+        { "id": "o3", "text": "x = 0", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o4", "text": "x = 2", "isCorrect": false, "misconceptionHintId": "mis_real_interval_endpoints" }
+      ],
+      "finalAnswerSummary": "x = 3",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "تفسیر هندسی مجموع فواصل", "mathematicalWork": "|x − (-4)| + |x − 2| = فاصله تا -4 + فاصله تا +2", "explanation": "فاصله بین -4 و +2 دقیقاً برابر ۶ واحد است. برای هر نقطه درون [-4, 2] مجموع فواصل دقیقاً ۶ است." },
+        { "stepNumber": 2, "title": "آزمون نقطه بیرونی x = 3", "mathematicalWork": "|3 + 4| + |3 − 2| = 7 + 1 = 8 ≠ 6", "explanation": "چون ۳ بیرون از [-4, 2] است مجموع فواصل از ۶ بیشتر می‌شود." }
+      ],
+      "commonPitfallNote": "از دید هندسی، پاسخ این معادله کل بازه بسته [-4, 2] است نه فقط دو نقطه!",
+      "relatedMisconceptionId": "mis_real_abs_and_sqrt_sq",
+      "prerequisiteNodeId": "math9_ch2_t3"
+    }
+  ],
+  "chapterExamQuestions": [
+    {
+      "id": "exam_ch2_01",
+      "chapterId": "math9_ch2",
+      "topicId": "math9_ch2_t1",
+      "kind": "CHAPTER_EXAM",
+      "difficulty": "BASIC",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "در میان عددهای 0.010110111... ، √(16/81) ، 1.252525... و (√2 − 1)(√2 + 1) چند عدد گویا وجود دارد؟",
+      "options": [
+        { "id": "o1", "text": "3 عدد", "isCorrect": true },
+        { "id": "o2", "text": "2 عدد", "isCorrect": false, "misconceptionHintId": "mis_real_irrational_classify" },
+        { "id": "o3", "text": "1 عدد", "isCorrect": false, "misconceptionHintId": "mis_real_irrational_classify" },
+        { "id": "o4", "text": "هر 4 عدد گویا هستند", "isCorrect": false, "misconceptionHintId": "mis_real_irrational_classify" }
+      ],
+      "finalAnswerSummary": "3 عدد",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "بررسی تک‌تک عبارات", "mathematicalWork": "√(16/81) = 4/9 ∈ ℚ  |  1.252525... ∈ ℚ (متناوب)  |  (√2−1)(√2+1) = 2 − 1 = 1 ∈ ℚ", "explanation": "هر سه عدد قابلیت تبدیل به کسر صحیح دارند." },
+        { "stepNumber": 2, "title": "یافتن عدد گنگ", "mathematicalWork": "0.010110111... (غیرمتناوب و نامختوم) ∈ ℚ'", "explanation": "تعداد ۱ ها در هر دسته بیشتر می‌شود؛ پس عدد گنگ است و جمعاً ۳ عدد گویا داریم." }
+      ],
+      "commonPitfallNote": "نگاه نکردن به اتحاد مزدوج (√2−1)(√2+1) = 1 و گنگ پنداشتن آن از خطاهای رایج است.",
+      "relatedMisconceptionId": "mis_real_irrational_classify",
+      "prerequisiteNodeId": "math9_ch2_t1"
+    },
+    {
+      "id": "exam_ch2_02",
+      "chapterId": "math9_ch2",
+      "topicId": "math9_ch2_t1",
+      "kind": "CHAPTER_EXAM",
+      "difficulty": "INTERMEDIATE",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "روی محور اعداد، بین دو عدد √3 و √26 چند عدد صحیح وجود دارد؟",
+      "options": [
+        { "id": "o1", "text": "4 عدد", "isCorrect": true },
+        { "id": "o2", "text": "3 عدد", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o3", "text": "5 عدد", "isCorrect": false, "misconceptionHintId": "mis_real_interval_endpoints" },
+        { "id": "o4", "text": "2 عدد", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" }
+      ],
+      "finalAnswerSummary": "4 عدد (2، 3، 4، 5)",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "تخمین دو سر بازه", "mathematicalWork": "1 < √3 < 2  (≈ 1.73)   |   5 < √26 < 6  (≈ 5.10)", "explanation": "√3 بین √1 و √4 است و √26 کمی بیشتر از √25=5 می‌باشد." },
+        { "stepNumber": 2, "title": "شمارش اعداد صحیح میانی", "mathematicalWork": "{2, 3, 4, 5} → 4 عدد", "explanation": "اعداد صحیح ۲ تا ۵ در این بازه قرار می‌گیرند." }
+      ],
+      "commonPitfallNote": "درج کردن عدد ۱ یا ندیدن عدد ۵ (چون √26 از ۵ بزرگ‌تر است) تعداد را ۳ نشان می‌دهد.",
+      "relatedMisconceptionId": "mis_real_interval_endpoints",
+      "prerequisiteNodeId": "math9_ch2_t1"
+    },
+    {
+      "id": "exam_ch2_03",
+      "chapterId": "math9_ch2",
+      "topicId": "math9_ch2_t2",
+      "kind": "CHAPTER_EXAM",
+      "difficulty": "INTERMEDIATE",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "اگر A = (-3, 4] و B = (-1, 6) و C = [2, 8] باشد، مجموعه (A ∩ B) − C برابر چیست؟",
+      "options": [
+        { "id": "o1", "text": "(-1, 2)", "isCorrect": true },
+        { "id": "o2", "text": "(-1, 2]", "isCorrect": false, "misconceptionHintId": "mis_real_interval_endpoints" },
+        { "id": "o3", "text": "[-1, 2)", "isCorrect": false, "misconceptionHintId": "mis_real_interval_endpoints" },
+        { "id": "o4", "text": "(-3, 2)", "isCorrect": false, "misconceptionHintId": "mis_set_diff_order_swap" }
+      ],
+      "finalAnswerSummary": "(-1, 2)",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "محاسبه A ∩ B", "mathematicalWork": "(-3, 4] ∩ (-1, 6) = (-1, 4]", "explanation": "اشتراک بازه‌ها شامل اعداد بزرگ‌تر از -1 تا خود ۴ است." },
+        { "stepNumber": 2, "title": "کم کردن بازه C = [2, 8]", "mathematicalWork": "(-1, 4] − [2, 8] = (-1, 2)", "explanation": "چون عدد ۲ در C هست (کروشه بسته)، از نتیجه حذف می‌شود و در انتهای جواب پرانتز باز می‌گیرد." }
+      ],
+      "commonPitfallNote": "گذاشتن کروشه روی ۲ در حالی که خود ۲ عضو C بوده و باید حذف شود.",
+      "relatedMisconceptionId": "mis_real_interval_endpoints",
+      "prerequisiteNodeId": "math9_ch2_t2"
+    },
+    {
+      "id": "exam_ch2_04",
+      "chapterId": "math9_ch2",
+      "topicId": "math9_ch2_t2",
+      "kind": "CHAPTER_EXAM",
+      "difficulty": "INTERMEDIATE",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "بازه توصیف‌شده با {x ∈ ℝ | -3 < 2x − 1 ≤ 5} کدام است؟",
+      "options": [
+        { "id": "o1", "text": "(-1, 3]", "isCorrect": true },
+        { "id": "o2", "text": "[-1, 3)", "isCorrect": false, "misconceptionHintId": "mis_real_interval_endpoints" },
+        { "id": "o3", "text": "(-2, 2]", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o4", "text": "(-3, 5]", "isCorrect": false, "misconceptionHintId": "mis_real_interval_endpoints" }
+      ],
+      "finalAnswerSummary": "(-1, 3]",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "اضافه کردن +1 به همه طرف‌ها", "mathematicalWork": "-3 + 1 < 2x ≤ 5 + 1  →  -2 < 2x ≤ 6", "explanation": "برای آزاد کردن 2x ابتدا ۱ را با هر سه بخش جمع می‌کنیم." },
+        { "stepNumber": 2, "title": "تقسیم بر ۲", "mathematicalWork": "-1 < x ≤ 3  ⇒  (-1, 3]", "explanation": "تقسیم بر عدد مثبت ۲ جهت نامساوی‌ها را تغییر نمی‌دهد." }
+      ],
+      "commonPitfallNote": "یادمان باشد +1 را هم به -3 و هم به 5 اضافه کنیم نه فقط به یک سمت!",
+      "relatedMisconceptionId": "mis_real_interval_endpoints",
+      "prerequisiteNodeId": "math9_ch2_t2"
+    },
+    {
+      "id": "exam_ch2_05",
+      "chapterId": "math9_ch2",
+      "topicId": "math9_ch2_t3",
+      "kind": "CHAPTER_EXAM",
+      "difficulty": "INTERMEDIATE",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "عبارت |√2 − 1| + |1 − √2| + |√2 − 2| پس از ساده‌سازی کدام است؟",
+      "options": [
+        { "id": "o1", "text": "√2", "isCorrect": true },
+        { "id": "o2", "text": "3√2 − 2", "isCorrect": false, "misconceptionHintId": "mis_real_abs_and_sqrt_sq" },
+        { "id": "o3", "text": "2 − √2", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o4", "text": "0", "isCorrect": false, "misconceptionHintId": "mis_real_abs_and_sqrt_sq" }
+      ],
+      "finalAnswerSummary": "√2",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "تعیین علامت سه عبارت", "mathematicalWork": "1 < √2 < 2  ⇒  √2−1 > 0 ، 1−√2 < 0 ، √2−2 < 0", "explanation": "چون √2 ≈ 1.41 است فقط اولی مثبت و دو تای بعدی منفی‌اند." },
+        { "stepNumber": 2, "title": "جمع سه قدرمطلق", "mathematicalWork": "(√2 − 1) + (√2 − 1) + (2 − √2) = 2√2 − 2 + 2 − √2 = √2", "explanation": "اعداد ثابت -1−1+2 صفر می‌شوند و می‌ماند √2." }
+      ],
+      "commonPitfallNote": "جمع کردن قدرمطلق دو عبارت قرینه (|a| + |-a| = 2|a|) برابر ۲ برابر است نه صفر!",
+      "relatedMisconceptionId": "mis_real_abs_and_sqrt_sq",
+      "prerequisiteNodeId": "math9_ch2_t3"
+    },
+    {
+      "id": "exam_ch2_06",
+      "chapterId": "math9_ch2",
+      "topicId": "math9_ch2_t3",
+      "kind": "CHAPTER_EXAM",
+      "difficulty": "ADVANCED",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "اگر نقطه‌هایی روی محور اعداد داشته باشیم که فاصله‌شان از عدد ۳ کمتر یا مساوی ۲ باشد، این نقطه‌ها دقیقاً کدام بازه را می‌سازند؟",
+      "diagram": {
+        "id": "diag_exam_ch2_06",
+        "type": "NUMBER_LINE",
+        "title": "ناحیه فاصله کمتر یا مساوی ۲ تا مرکز ۳",
+        "numberLineSpec": {
+          "minValue": 0,
+          "maxValue": 6,
+          "showOrigin": true,
+          "points": [
+            { "value": 1.0, "label": "3 − 2 = 1", "isHollow": false },
+            { "value": 3.0, "label": "مرکز ۳", "isHollow": false },
+            { "value": 5.0, "label": "3 + 2 = 5", "isHollow": false }
+          ],
+          "intervals": [
+            { "startValue": 1.0, "endValue": 5.0, "startInclusive": true, "endInclusive": true, "label": "|x − 3| ≤ 2" }
+          ]
+        }
+      },
+      "options": [
+        { "id": "o1", "text": "[1, 5]", "isCorrect": true },
+        { "id": "o2", "text": "[-2, 2]", "isCorrect": false, "misconceptionHintId": "mis_real_abs_and_sqrt_sq" },
+        { "id": "o3", "text": "(-5, -1)", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o4", "text": "(1, 5)", "isCorrect": false, "misconceptionHintId": "mis_real_interval_endpoints" }
+      ],
+      "finalAnswerSummary": "[1, 5]",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "تبدیل به نامعادله قدرمطلقی", "mathematicalWork": "|x − 3| ≤ 2  ⇔  -2 ≤ x − 3 ≤ 2", "explanation": "فاصله x تا ۳ یعنی |x − 3|." },
+        { "stepNumber": 2, "title": "یافتن بازه x", "mathematicalWork": "3 − 2 ≤ x ≤ 3 + 2  ⇒  1 ≤ x ≤ 5  ⇒  [1, 5]", "explanation": "بازه از ۲ واحد چپ ۳ تا ۲ واحد راست ۳ شامل مرزهاست." }
+      ],
+      "commonPitfallNote": "چون عبارت «کمتر یا مساوی» آمده دو سر بازه باید بسته [1, 5] باشند.",
+      "relatedMisconceptionId": "mis_real_abs_and_sqrt_sq",
+      "prerequisiteNodeId": "math9_ch2_t3"
+    },
+    {
+      "id": "exam_ch2_07",
+      "chapterId": "math9_ch2",
+      "topicId": "math9_ch2_t3",
+      "kind": "CHAPTER_EXAM",
+      "difficulty": "ADVANCED",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "حاصل‌ضرب ریشه‌های معادله |2x − 5| = 7 کدام است؟",
+      "options": [
+        { "id": "o1", "text": "-6", "isCorrect": true },
+        { "id": "o2", "text": "-36", "isCorrect": false, "misconceptionHintId": "mis_real_abs_and_sqrt_sq" },
+        { "id": "o3", "text": "6", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" },
+        { "id": "o4", "text": "5", "isCorrect": false, "misconceptionHintId": "mis_arith_slip" }
+      ],
+      "finalAnswerSummary": "-6",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "حل دو معادله", "mathematicalWork": "2x − 5 = 7 ⇒ x₁ = 6   |   2x − 5 = -7 ⇒ 2x = -2 ⇒ x₂ = -1", "explanation": "دو ریشه ۶ و ۱- به دست می‌آیند." },
+        { "stepNumber": 2, "title": "محاسبه حاصل‌ضرب", "mathematicalWork": "6 × (-1) = -6", "explanation": "حاصل‌ضرب دو ریشه برابر ۶- است (مجموعشان ۵ بود)." }
+      ],
+      "commonPitfallNote": "قرینه فرض کردن ریشه دوم (-6 به جای -1) حاصل‌ضرب نادرست -36 را می‌دهد.",
+      "relatedMisconceptionId": "mis_real_abs_and_sqrt_sq",
+      "prerequisiteNodeId": "math9_ch2_t3"
+    },
+    {
+      "id": "exam_ch2_08",
+      "chapterId": "math9_ch2",
+      "topicId": "math9_ch2_t3",
+      "kind": "CHAPTER_EXAM",
+      "difficulty": "ADVANCED",
+      "inputMode": "SINGLE_CHOICE",
+      "prompt": "اگر x ∈ (-2, 1) باشد، حاصل عبارت √(x² − 4x + 4) + |x − 1| کدام است؟",
+      "options": [
+        { "id": "o1", "text": "3 − 2x", "isCorrect": true },
+        { "id": "o2", "text": "2x − 3", "isCorrect": false, "misconceptionHintId": "mis_real_abs_and_sqrt_sq" },
+        { "id": "o3", "text": "1", "isCorrect": false, "misconceptionHintId": "mis_alg_minus_paren" },
+        { "id": "o4", "text": "-1", "isCorrect": false, "misconceptionHintId": "mis_real_abs_and_sqrt_sq" }
+      ],
+      "finalAnswerSummary": "3 − 2x",
+      "stepByStepSolution": [
+        { "stepNumber": 1, "title": "تبدیل مربع کامل به قدرمطلق", "mathematicalWork": "√((x − 2)²) + |x − 1| = |x − 2| + |x − 1|", "explanation": "ریشه دوم یک مربع با قدرمطلق بیان می‌شود." },
+        { "stepNumber": 2, "title": "تعیین علامت روی بازه (-2, 1)", "mathematicalWork": "x < 1 < 2  ⇒  x − 2 < 0  و  x − 1 < 0", "explanation": "به عنوان نمونه برای x = 0 هر دو عبارت منفی‌اند." },
+        { "stepNumber": 3, "title": "ساده‌سازی", "mathematicalWork": "(2 − x) + (1 − x) = 3 − 2x", "explanation": "هر دو قدرمطلق قرینه می‌شوند و حاصل 3 − 2x می‌شود." }
+      ],
+      "commonPitfallNote": "ساده کردن √((x−2)²) به x−2 برای x < 2 غلط است و نتیجه ۱ یا ۲x − ۳ را می‌سازد.",
+      "relatedMisconceptionId": "mis_real_abs_and_sqrt_sq",
+      "prerequisiteNodeId": "math9_ch2_t3"
+    }
+  ]
+}

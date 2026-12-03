@@ -16,17 +16,25 @@ import com.example.data.local.db.UnlockedBadgeEntity
 import com.example.domain.engine.CaseRoomEngine
 import com.example.domain.engine.ConfidenceMatrixEngine
 import com.example.domain.engine.CrimeSceneEvaluator
+import com.example.domain.engine.EscapeRoomEngine
 import com.example.domain.engine.GamificationEngine
 import com.example.domain.engine.MasteryAndSm2Engine
 import com.example.domain.engine.MisconceptionDiagnosticEngine
 import com.example.domain.engine.PrerequisiteGraphEngine
 import com.example.domain.engine.TeachDetectiveEngine
+import com.example.domain.model.AppColorTheme
+import com.example.domain.model.AppearanceSettings
 import com.example.domain.model.AttemptRecord
 import com.example.domain.model.CaseRoomItem
 import com.example.domain.model.CaseRoomStatus
 import com.example.domain.model.ConfidenceLevel
 import com.example.domain.model.CrimeSceneCase
 import com.example.domain.model.CrimeSceneEvaluationResult
+import com.example.domain.model.EscapeClue
+import com.example.domain.model.EscapePuzzleSubmissionOutcome
+import com.example.domain.model.EscapeRoomDefinition
+import com.example.domain.model.EscapeRoomProgress
+import com.example.domain.model.FontScaleLevel
 import com.example.domain.model.LearningBadge
 import com.example.domain.model.Sm2ReviewState
 import com.example.domain.model.StudentProfile
@@ -76,6 +84,7 @@ class LearningRepository(context: Context) {
   val caseRoomEngine = CaseRoomEngine()
   val prerequisiteEngine = PrerequisiteGraphEngine()
   val gamificationEngine = GamificationEngine()
+  val escapeRoomEngine = EscapeRoomEngine()
 
   private val _curriculum = MutableStateFlow<LoadedCurriculum?>(null)
   val curriculum: StateFlow<LoadedCurriculum?> = _curriculum.asStateFlow()
@@ -104,8 +113,12 @@ class LearningRepository(context: Context) {
     dao.observeStudentProfile().map { it?.toDomain() ?: defaultProfile() }
 
   val themePreference: Flow<ThemePreference> = prefs.themePreference
+  val colorTheme: Flow<AppColorTheme> = prefs.colorTheme
+  val fontScaleLevel: Flow<FontScaleLevel> = prefs.fontScaleLevel
+  val appearanceSettings: Flow<AppearanceSettings> = prefs.appearanceSettings
   val devShowDraftMisconceptions: Flow<Boolean> = prefs.devShowDraftMisconceptions
   val lastActiveCaseId: Flow<String?> = prefs.lastActiveCaseId
+  val escapeRoomProgressById: Flow<Map<String, EscapeRoomProgress>> = prefs.escapeRoomProgressById
 
   val badges: Flow<List<LearningBadge>> =
     combine(attempts, caseRoomItems, convincedTeachCaseIds, topicMasteries) {
@@ -348,6 +361,12 @@ class LearningRepository(context: Context) {
 
   suspend fun setThemePreference(pref: ThemePreference) = prefs.setThemePreference(pref)
 
+  suspend fun setColorTheme(theme: AppColorTheme) = prefs.setColorTheme(theme)
+
+  suspend fun setFontScaleLevel(level: FontScaleLevel) = prefs.setFontScaleLevel(level)
+
+  suspend fun resetAppearanceDefaults() = prefs.resetAppearanceDefaults()
+
   suspend fun setDevShowDraftMisconceptions(enabled: Boolean) =
     prefs.setDevShowDraftMisconceptions(enabled)
 
@@ -363,6 +382,107 @@ class LearningRepository(context: Context) {
 
   suspend fun markLastActiveCase(caseId: String?) {
     prefs.setLastActiveCaseId(caseId)
+  }
+
+  suspend fun ensureEscapeRoomStarted(room: EscapeRoomDefinition): EscapeRoomProgress {
+    val now = System.currentTimeMillis()
+    return prefs.updateEscapeRoomProgress(room.id) { existing ->
+      existing ?: escapeRoomEngine.initialProgress(room, now)
+    }
+  }
+
+  suspend fun moveToEscapeZone(room: EscapeRoomDefinition, targetZoneId: String): EscapeRoomProgress {
+    val now = System.currentTimeMillis()
+    return prefs.updateEscapeRoomProgress(room.id) { existing ->
+      val current = existing ?: escapeRoomEngine.initialProgress(room, now)
+      escapeRoomEngine.moveToZone(room, current, targetZoneId, now)
+    }
+  }
+
+  suspend fun inspectEscapeObject(
+    room: EscapeRoomDefinition,
+    objectId: String,
+  ): Pair<EscapeRoomProgress, EscapeClue?> {
+    val obj = room.objectById(objectId) ?: return ensureEscapeRoomStarted(room) to null
+    val now = System.currentTimeMillis()
+    var discoveredClue: EscapeClue? = null
+    val updated =
+      prefs.updateEscapeRoomProgress(room.id) { existing ->
+        val current = existing ?: escapeRoomEngine.initialProgress(room, now)
+        val (next, clue) = escapeRoomEngine.inspectObject(room, current, obj, now)
+        discoveredClue = clue
+        next
+      }
+    return updated to discoveredClue
+  }
+
+  suspend fun requestEscapeHint(
+    room: EscapeRoomDefinition,
+    puzzleId: String,
+  ): Pair<EscapeRoomProgress, String?> {
+    val puzzle = room.puzzleById(puzzleId) ?: return ensureEscapeRoomStarted(room) to null
+    val now = System.currentTimeMillis()
+    var hintText: String? = null
+    val updated =
+      prefs.updateEscapeRoomProgress(room.id) { existing ->
+        val current = existing ?: escapeRoomEngine.initialProgress(room, now)
+        val (next, hint) = escapeRoomEngine.revealNextHint(room, current, puzzle)
+        hintText = hint
+        next
+      }
+    return updated to hintText
+  }
+
+  suspend fun submitEscapePuzzleAnswer(
+    room: EscapeRoomDefinition,
+    puzzleId: String,
+    selectedOptionIds: Set<String> = emptySet(),
+    numericInputText: String = "",
+    selectedOrderedIds: List<String> = emptyList(),
+    selectedBlankAnswers: Map<String, String> = emptyMap(),
+  ): EscapePuzzleSubmissionOutcome? {
+    val puzzle = room.puzzleById(puzzleId) ?: return null
+    val now = System.currentTimeMillis()
+    var outcome: EscapePuzzleSubmissionOutcome? = null
+    prefs.updateEscapeRoomProgress(room.id) { existing ->
+      val current = existing ?: escapeRoomEngine.initialProgress(room, now)
+      val result =
+        escapeRoomEngine.evaluatePuzzleSubmission(
+          room = room,
+          progress = current,
+          puzzle = puzzle,
+          selectedOptionIds = selectedOptionIds,
+          numericInputText = numericInputText,
+          selectedOrderedIds = selectedOrderedIds,
+          selectedBlankAnswers = selectedBlankAnswers,
+          nowMs = now,
+        )
+      outcome = result
+      result.updatedProgress
+    }
+    return outcome
+  }
+
+  suspend fun addEscapeRoomElapsedTime(room: EscapeRoomDefinition, deltaMs: Long) {
+    if (deltaMs <= 0L) return
+    val now = System.currentTimeMillis()
+    prefs.updateEscapeRoomProgress(room.id) { existing ->
+      val current = existing ?: escapeRoomEngine.initialProgress(room, now)
+      if (current.isCompleted) {
+        current
+      } else {
+        val next = current.copy(elapsedTimeMs = current.elapsedTimeMs + deltaMs)
+        val liveScore = escapeRoomEngine.computeLiveScore(room, next)
+        next.copy(
+          finalScore = liveScore,
+          bestScore = maxOf(current.bestScore, liveScore),
+        )
+      }
+    }
+  }
+
+  suspend fun resetEscapeRoom(room: EscapeRoomDefinition) {
+    prefs.clearEscapeRoomProgress(room.id)
   }
 
   private fun defaultProfile(sessionKey: String = currentDayKey(System.currentTimeMillis())) =

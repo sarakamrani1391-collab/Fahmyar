@@ -4,6 +4,8 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -34,6 +36,7 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -47,6 +50,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.data.repository.CrimeSubmissionOutcome
 import com.example.domain.model.ConfidenceLevel
@@ -55,13 +59,12 @@ import com.example.domain.model.TeacherReviewStatus
 import com.example.ui.components.ConfidenceOutcomeBanner
 import com.example.ui.components.DetectivePromptCard
 import com.example.ui.components.DifficultyTierBadge
-import com.example.ui.theme.StatusError
-import com.example.ui.theme.StatusSuccess
+import com.example.ui.theme.AppTheme
 import com.example.ui.viewmodel.MainUiState
 import com.example.ui.viewmodel.MainViewModel
 import kotlinx.coroutines.launch
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun CrimeSceneScreen(
   caseId: String,
@@ -118,11 +121,19 @@ fun CrimeSceneScreen(
 
   Column(modifier = Modifier.fillMaxSize()) {
     TopAppBar(
+      colors =
+        TopAppBarDefaults.topAppBarColors(
+          containerColor = MaterialTheme.colorScheme.surface,
+          titleContentColor = MaterialTheme.colorScheme.onSurface,
+          navigationIconContentColor = MaterialTheme.colorScheme.onSurface,
+        ),
       title = {
         Text(
           text = crimeCase.title,
           style = MaterialTheme.typography.titleMedium,
           fontWeight = FontWeight.Bold,
+          maxLines = 1,
+          overflow = TextOverflow.Ellipsis,
         )
       },
       navigationIcon = {
@@ -395,16 +406,17 @@ fun CrimeSceneScreen(
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
               )
-              Row(
+              FlowRow(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
               ) {
                 ConfidenceLevel.entries.forEach { level ->
                   FilterChip(
                     selected = confidence == level,
                     onClick = { if (outcome == null) confidence = level },
                     label = { Text(level.labelFa) },
-                    modifier = Modifier.weight(1f).testTag("confidence_${level.name}"),
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("confidence_${level.name}"),
                   )
                 }
               }
@@ -504,7 +516,7 @@ fun CrimeSceneScreen(
                       text = "+${res.earnedXp} امتیاز تجربه ثبت شد.",
                       style = MaterialTheme.typography.labelLarge,
                       fontWeight = FontWeight.Bold,
-                      color = StatusSuccess,
+                      color = AppTheme.semanticColors.success,
                     )
                   }
                   if (res.nextSm2ReviewAt != null) {
@@ -555,13 +567,13 @@ fun CrimeSceneScreen(
                     confidence = null
                     startTimeMs.longValue = System.currentTimeMillis()
                   },
-                  modifier = Modifier.weight(1f).testTag("crime_retry_button"),
+                  modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("crime_retry_button"),
                 ) {
                   Text("تلاش دوباره")
                 }
                 Button(
                   onClick = { onOpenChapter(crimeCase.chapterId) },
-                  modifier = Modifier.weight(1f).testTag("crime_next_button"),
+                  modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("crime_next_button"),
                 ) {
                   Text("فهرست فصل")
                 }
@@ -632,7 +644,7 @@ private fun CheckResultRow(label: String, ok: Boolean) {
     Icon(
       imageVector = if (ok) Icons.Rounded.CheckCircle else Icons.Rounded.Close,
       contentDescription = null,
-      tint = if (ok) StatusSuccess else StatusError,
+      tint = if (ok) AppTheme.semanticColors.success else MaterialTheme.colorScheme.error,
     )
     Text(
       text = label,

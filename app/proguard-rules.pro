@@ -19,3 +19,25 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# kotlinx.serialization keep rules (required if R8 minification is enabled in release builds)
+-keepattributes *Annotation*,InnerClasses
+-dontnote kotlinx.serialization.AnnotationsKt
+-keepclassmembers class kotlinx.serialization.json.** {
+    *** Companion;
+}
+-keepclasseswithmembers class kotlinx.serialization.json.** {
+    kotlinx.serialization.KSerializer serializer(...);
+}
+-keep,includedescriptorclasses class com.example.domain.model.**$$serializer { *; }
+-keep,includedescriptorclasses class com.example.data.content.**$$serializer { *; }
+-keepclassmembers class com.example.domain.model.** {
+    *** Companion;
+}
+-keepclassmembers class com.example.data.content.** {
+    *** Companion;
+}
+
+# Room keep rules
+-keep class * extends androidx.room.RoomDatabase
+-dontwarn androidx.room.paging.**

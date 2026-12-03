@@ -22,15 +22,14 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.domain.model.CaseRoomStatus
 import com.example.domain.model.ConfidenceOutcomeCell
 import com.example.domain.model.CrimeSceneDifficulty
 import com.example.domain.model.TopicMasteryStatus
-import com.example.ui.theme.StatusError
-import com.example.ui.theme.StatusInfo
-import com.example.ui.theme.StatusSuccess
-import com.example.ui.theme.StatusWarning
+import com.example.ui.theme.AppTheme
 import kotlin.math.roundToInt
 
 @Composable
@@ -39,13 +38,14 @@ fun CaseRoomStatusChip(
   modifier: Modifier = Modifier,
 ) {
   val scheme = MaterialTheme.colorScheme
+  val semantic = AppTheme.semanticColors
   val (bg, fg) =
     when (status) {
-      CaseRoomStatus.NEW -> StatusInfo.copy(alpha = 0.14f) to StatusInfo
+      CaseRoomStatus.NEW -> semantic.infoContainer to semantic.onInfoContainer
       CaseRoomStatus.INVESTIGATING -> scheme.tertiaryContainer to scheme.onTertiaryContainer
-      CaseRoomStatus.NEEDS_PRACTICE -> StatusError.copy(alpha = 0.14f) to StatusError
-      CaseRoomStatus.AWAITING_REEVALUATION -> StatusWarning.copy(alpha = 0.16f) to StatusWarning
-      CaseRoomStatus.SOLVED -> StatusSuccess.copy(alpha = 0.14f) to StatusSuccess
+      CaseRoomStatus.NEEDS_PRACTICE -> scheme.errorContainer to scheme.onErrorContainer
+      CaseRoomStatus.AWAITING_REEVALUATION -> semantic.warningContainer to semantic.onWarningContainer
+      CaseRoomStatus.SOLVED -> semantic.successContainer to semantic.onSuccessContainer
     }
 
   Surface(modifier = modifier, shape = RoundedCornerShape(8.dp), color = bg) {
@@ -65,11 +65,12 @@ fun TopicMasteryChip(
   modifier: Modifier = Modifier,
 ) {
   val scheme = MaterialTheme.colorScheme
+  val semantic = AppTheme.semanticColors
   val (bg, fg) =
     when (status) {
-      TopicMasteryStatus.MASTERED -> StatusSuccess.copy(alpha = 0.14f) to StatusSuccess
-      TopicMasteryStatus.LEARNING -> StatusInfo.copy(alpha = 0.14f) to StatusInfo
-      TopicMasteryStatus.NEEDS_PRACTICE -> StatusError.copy(alpha = 0.14f) to StatusError
+      TopicMasteryStatus.MASTERED -> semantic.successContainer to semantic.onSuccessContainer
+      TopicMasteryStatus.LEARNING -> semantic.infoContainer to semantic.onInfoContainer
+      TopicMasteryStatus.NEEDS_PRACTICE -> scheme.errorContainer to scheme.onErrorContainer
       TopicMasteryStatus.NEEDS_REVIEW -> scheme.tertiaryContainer to scheme.onTertiaryContainer
       TopicMasteryStatus.NOT_STARTED -> scheme.surfaceVariant to scheme.onSurfaceVariant
     }
@@ -91,14 +92,15 @@ fun DifficultyTierBadge(
   modifier: Modifier = Modifier,
 ) {
   val scheme = MaterialTheme.colorScheme
+  val semantic = AppTheme.semanticColors
   val (bg, fg) =
     when (tier) {
       CrimeSceneDifficulty.SIMPLE_COMPUTATIONAL ->
-        StatusSuccess.copy(alpha = 0.12f) to StatusSuccess
+        semantic.successContainer to semantic.onSuccessContainer
       CrimeSceneDifficulty.SIGN_OR_PRIORITY ->
-        StatusInfo.copy(alpha = 0.12f) to StatusInfo
+        semantic.infoContainer to semantic.onInfoContainer
       CrimeSceneDifficulty.CONCEPTUAL_MISCONCEPTION ->
-        StatusWarning.copy(alpha = 0.15f) to StatusWarning
+        semantic.warningContainer to semantic.onWarningContainer
       CrimeSceneDifficulty.DOUBLE_ERROR ->
         scheme.errorContainer to scheme.onErrorContainer
     }
@@ -120,18 +122,19 @@ fun ConfidenceOutcomeBanner(
   modifier: Modifier = Modifier,
 ) {
   val scheme = MaterialTheme.colorScheme
+  val semantic = AppTheme.semanticColors
   val (bg, borderColor, titleColor) =
     when (cell) {
       ConfidenceOutcomeCell.CERTAIN_CORRECT ->
-        Triple(StatusSuccess.copy(alpha = 0.12f), StatusSuccess.copy(alpha = 0.45f), StatusSuccess)
+        Triple(semantic.successContainer, semantic.success.copy(alpha = 0.55f), semantic.onSuccessContainer)
       ConfidenceOutcomeCell.HESITANT_CORRECT ->
-        Triple(StatusInfo.copy(alpha = 0.12f), StatusInfo.copy(alpha = 0.45f), StatusInfo)
+        Triple(semantic.infoContainer, semantic.info.copy(alpha = 0.55f), semantic.onInfoContainer)
       ConfidenceOutcomeCell.GUESSING_CORRECT ->
-        Triple(scheme.tertiaryContainer, scheme.tertiary.copy(alpha = 0.5f), scheme.onTertiaryContainer)
+        Triple(scheme.tertiaryContainer, scheme.tertiary.copy(alpha = 0.55f), scheme.onTertiaryContainer)
       ConfidenceOutcomeCell.CERTAIN_WRONG ->
         Triple(scheme.errorContainer, scheme.error.copy(alpha = 0.6f), scheme.onErrorContainer)
       ConfidenceOutcomeCell.HESITANT_WRONG ->
-        Triple(StatusWarning.copy(alpha = 0.14f), StatusWarning.copy(alpha = 0.45f), StatusWarning)
+        Triple(semantic.warningContainer, semantic.warning.copy(alpha = 0.55f), semantic.onWarningContainer)
       ConfidenceOutcomeCell.GUESSING_WRONG ->
         Triple(scheme.surfaceVariant, scheme.outline, scheme.onSurfaceVariant)
     }
@@ -169,9 +172,10 @@ fun CircularProgressRing(
   ringColor: Color = MaterialTheme.colorScheme.primary,
 ) {
   val clamped = progress.coerceIn(0f, 1f)
-  val trackColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)
-  Box(modifier = modifier.size(86.dp), contentAlignment = Alignment.Center) {
-    Canvas(modifier = Modifier.size(86.dp)) {
+  val trackColor = AppTheme.semanticColors.chartGridLine
+  val ringSize = 98.dp
+  Box(modifier = modifier.size(ringSize), contentAlignment = Alignment.Center) {
+    Canvas(modifier = Modifier.size(ringSize)) {
       val stroke = 8.dp.toPx()
       drawArc(
         color = trackColor,
@@ -188,17 +192,25 @@ fun CircularProgressRing(
         style = Stroke(width = stroke, cap = StrokeCap.Round),
       )
     }
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(
+      modifier = Modifier.padding(horizontal = 12.dp),
+      horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
       Text(
         text = "${(clamped * 100).roundToInt()}٪",
         style = MaterialTheme.typography.titleMedium,
         fontWeight = FontWeight.Bold,
         color = MaterialTheme.colorScheme.onSurface,
+        maxLines = 1,
+        textAlign = TextAlign.Center,
       )
       Text(
         text = label,
         style = MaterialTheme.typography.labelSmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+        textAlign = TextAlign.Center,
       )
     }
   }
@@ -213,7 +225,7 @@ fun StatPill(
   Surface(
     modifier = modifier,
     shape = RoundedCornerShape(10.dp),
-    color = MaterialTheme.colorScheme.surface.copy(alpha = 0.9f),
+    color = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f),
   ) {
     Row(
       modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
@@ -231,6 +243,8 @@ fun StatPill(
         style = MaterialTheme.typography.labelMedium,
         fontWeight = FontWeight.SemiBold,
         color = MaterialTheme.colorScheme.onSurface,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
       )
     }
   }
